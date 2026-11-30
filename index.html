@@ -139,14 +139,33 @@ h1.t { font-size: 34px; margin-top: 12px; } h2.t { font-size: 28px; margin-top: 
 .chiprow .lb { font-size: 12px; color: var(--faint); }
 
 /* agents */
-.agent-demo { margin-top: 22px; --agent-phase-gap: 600ms; --agent-link-time: 430ms; --agent-ease: cubic-bezier(.35, 0, .24, 1); }
-.agent-spoke, .agent-connection, .agent-activity > li { --phase-start: calc(var(--phase) * var(--agent-phase-gap)); }
-.agent-demo .agent-demo-head { justify-content: space-between; flex-wrap: wrap; padding: 12px 16px; }
-.agent-demo-head label { font-size: 14px; font-weight: 700; }
-.agent-demo-head select {
-  max-width: 100%; min-height: 40px; padding: 6px 9px; border: 1px solid var(--line2);
-  border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; font-weight: 600;
+.agent-workspace { display: grid; gap: 26px; align-items: start; }
+.agent-selector { container-type: inline-size; min-width: 0; }
+.agent-preview { container: agent-preview / inline-size; min-width: 0; scroll-margin-block: 74px 16px; }
+.agent-choice-groups { display: grid; gap: 15px; margin-top: 24px; }
+.agent-choice-group { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.agent-choice-group h3 { margin-bottom: 2px; color: var(--body); font-size: 14px; font-weight: 500; }
+.agent-choice-group button {
+  display: grid; gap: 3px; min-width: 0; min-height: 56px; padding: 8px 11px;
+  border: 1px solid var(--line); border-radius: 9px; background: var(--bg); text-align: start;
+  transition: border-color .16s ease, background-color .16s ease;
 }
+.agent-choice-group button:is(:hover, [aria-pressed="true"]) { border-color: var(--teal); }
+.agent-choice-group button[aria-pressed="true"] { background: var(--teal-bg); }
+.agent-choice-group strong { font-size: 14px; font-weight: 650; }
+.agent-choice-group button span { color: var(--body); font-size: 13px; line-height: 1.35; }
+.agent-demo { --agent-phase-gap: 600ms; --agent-link-time: 430ms; --agent-ease: cubic-bezier(.35, 0, .24, 1); }
+.agent-spoke, .agent-connection, .agent-activity > li { --phase-start: calc(var(--phase) * var(--agent-phase-gap)); }
+.agent-demo .agent-demo-head { flex-wrap: wrap; padding: 12px 16px; }
+.agent-demo-head h3 { font-size: 15px; font-weight: 700; }
+@container (min-width: 480px) {
+  .agent-choice-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (min-width: 900px) {
+  .agent-workspace { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .agent-choice-group button { transition: none; } }
+
 .agent-story { display: grid; gap: 0; margin: 0; }
 .agent-story > div { padding: 10px 16px; border-bottom: 1px solid var(--line); }
 .agent-story > div:last-child { border: 0; background: #edf7f2; }
@@ -154,7 +173,7 @@ h1.t { font-size: 34px; margin-top: 12px; } h2.t { font-size: 28px; margin-top: 
 .agent-story dd { font-size: 14px; }
 .agent-production-details { border-top: 1px solid var(--line); }
 .agent-production-details summary { padding: 11px 16px; color: var(--teal-d); font-size: 14px; font-weight: 650; cursor: pointer; }
-@container (min-width: 720px) {
+@container agent-preview (min-width: 500px) {
   .agent-story { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .agent-story > div { border-bottom: 0; border-right: 1px solid var(--line); }
 }
@@ -567,21 +586,32 @@ details.card[open] p { animation: pop .35s ease; }
   <div class="logos"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div></section>
 
-<section class="sec" id="agents"><div class="wrap">
-  <h2 class="t">See an AI agent at work</h2>
-  <div class="win agent-demo">
-    <div class="top agent-demo-head">
-      <label for="agent-example">Agent examples</label>
-      <select id="agent-example">
-        <option value="order">Place and track orders</option>
-        <option value="follow">Coordinate departments</option>
-        <option value="third">Manage third parties</option>
-        <option value="stock">Track inventory</option>
-        <option value="entry">Enter production data</option>
-        <option value="inv">Purchase and sales invoices</option>
-      </select>
+<section class="sec" id="agents"><div class="wrap agent-workspace">
+  <div class="agent-selector">
+    <p class="eyebrow">AI agents</p>
+    <h2 class="t">Agents do the work.<br>You approve the result.</h2>
+    <p class="lead">Pick a job to watch an agent run it, start to finish.</p>
+    <div class="agent-choice-groups" id="agent-example-list">
+      <div class="agent-choice-group" role="group" aria-labelledby="agent-choice-0">
+        <h3 id="agent-choice-0">Orders and people</h3>
+        <button type="button" data-example="follow" aria-controls="agent-preview" aria-pressed="true"><strong>Coordinate departments</strong><span>From design to shipping, nobody waits</span></button>
+        <button type="button" data-example="order" aria-controls="agent-preview" aria-pressed="false"><strong>Place and track orders</strong><span>From a chat message to a delivery date</span></button>
+        <button type="button" data-example="third" aria-controls="agent-preview" aria-pressed="false"><strong>Manage third parties</strong><span>Suppliers and outside workshops, end to end</span></button>
+      </div>
+      <div class="agent-choice-group" role="group" aria-labelledby="agent-choice-1">
+        <h3 id="agent-choice-1">Stock and paperwork</h3>
+        <button type="button" data-example="stock" aria-controls="agent-preview" aria-pressed="false"><strong>Track inventory</strong><span>Every scan updates the stock</span></button>
+        <button type="button" data-example="entry" aria-controls="agent-preview" aria-pressed="false"><strong>Enter production data</strong><span>Workers report, the agent records</span></button>
+        <button type="button" data-example="inv" aria-controls="agent-preview" aria-pressed="false"><strong>Purchase and sales invoices</strong><span>Paperwork prepared for you</span></button>
+      </div>
     </div>
-    <div class="agent-canvas" role="group" aria-label="Agent connections for Place and track orders">
+  </div>
+  <section class="agent-preview" id="agent-preview" aria-labelledby="agent-preview-title">
+    <div class="win agent-demo">
+      <div class="top agent-demo-head">
+        <h3 id="agent-preview-title">Coordinate departments</h3>
+        <span>Agent run</span>
+      </div>    <div class="agent-canvas" role="group" aria-label="Agent connections for Coordinate departments">
       <svg class="agent-edges" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true">
         <g class="agent-spoke" style="--phase:0"><path d="M500 163.8L290 62.4" vector-effect="non-scaling-stroke"/><path class="agent-spoke-signal" d="M500 163.8L290 62.4" pathLength="1" vector-effect="non-scaling-stroke"/></g>
         <g class="agent-spoke" style="--phase:1"><path d="M500 163.8L710 62.4" vector-effect="non-scaling-stroke"/><path class="agent-spoke-signal" d="M500 163.8L710 62.4" pathLength="1" vector-effect="non-scaling-stroke"/></g>
@@ -590,28 +620,28 @@ details.card[open] p { animation: pop .35s ease; }
       </svg>
       <div class="agent-connection" style="--x:29%;--y:24%;--phase:0">
         <span class="agent-link-dot" aria-hidden="true"></span>
-        <div class="agent-node">Customer</div>
+        <div class="agent-node">Design &amp; tooling</div>
       </div>
       <div class="agent-connection" style="--x:71%;--y:24%;--phase:1">
         <span class="agent-link-dot" aria-hidden="true"></span>
-        <div class="agent-node">Stock</div>
+        <div class="agent-node">Wax &amp; casting</div>
       </div>
       <div class="agent-connection" style="--x:16%;--y:63%;--phase:2">
         <span class="agent-link-dot" aria-hidden="true"></span>
-        <div class="agent-node side">Purchasing</div>
+        <div class="agent-node side">Finishing &amp; QC</div>
       </div>
       <div class="agent-connection" style="--x:84%;--y:63%;--phase:3">
         <span class="agent-link-dot" aria-hidden="true"></span>
-        <div class="agent-node side">Supplier</div>
+        <div class="agent-node side">Packing &amp; shipping</div>
       </div>
       <div class="agent-hub">Agent<span class="agent-orbit" aria-hidden="true"></span></div>
     </div>
     <dl class="agent-story" aria-live="polite" aria-atomic="true">
-      <div><dt>What happened</dt><dd id="agent-trigger">A customer asks for 20 rings on LINE.</dd></div>
-      <div><dt>Agent action</dt><dd id="agent-action">The agent creates the order and checks gold stock.</dd></div>
-      <div><dt>Result</dt><dd id="agent-outcome">The customer gets a confirmed delivery date.</dd></div>
+      <div><dt>What happened</dt><dd id="agent-trigger">Casting reports a six-hour delay.</dd></div>
+      <div><dt>Agent action</dt><dd id="agent-action">The agent rebooks finishing and updates downstream teams.</dd></div>
+      <div><dt>Result</dt><dd id="agent-outcome">Quality control and shipping share the revised schedule.</dd></div>
     </dl>
-    <details class="agent-production-details" id="agent-production-details" hidden>
+    <details class="agent-production-details" id="agent-production-details">
       <summary>All 15 production steps and starting routes</summary>
 
     <ul class="agent-activity" role="list" aria-label="Production activity and starting routes">
@@ -661,8 +691,8 @@ details.card[open] p { animation: pop .35s ease; }
     </ul>
 
     </details>
-  </div>
-
+    </div>
+  </section>
 </div></section>
 <section class="sec alt" id="stock"><div class="wrap feat">
   <div>
@@ -909,19 +939,29 @@ details.card[open] p { animation: pop .35s ease; }
     productionDemo.classList.add("is-playing");
   }
   var agentExamples = {"order":[["Customer","Stock","Purchasing","Supplier"],"A customer asks for 20 rings on LINE.","The agent creates the order and checks gold stock.","The customer gets a confirmed delivery date."],"follow":[["Design & tooling","Wax & casting","Finishing & QC","Packing & shipping"],"Casting reports a six-hour delay.","The agent rebooks finishing and updates downstream teams.","Quality control and shipping share the revised schedule."],"third":[["Outside workshop","Weighing","Approver","Accounts"],"An outside setter returns 40 pieces and scrap.","The agent weighs the return against what was issued.","A 0.9 g shortfall is flagged for review."],"stock":[["QR scan","Vault","Bench","Purchasing"],"A worker scans a tray moving to Bench 2.","The agent logs 12 diamonds and checks stock levels.","Inventory is updated and a low-stock request is drafted."],"entry":[["Worker","Job card","Production","Metal loss"],"A worker sends a job-card photo on LINE.","The agent reads the item code, weights, and hours.","The confirmed entry and metal loss are recorded."],"inv":[["Supplier","Purchase order","Approver","Ledger"],"A supplier emails a bill.","The agent matches it to the purchase order and routes it for approval.","The approved bill is posted and the sales invoice is sent."]};
-  var examplePicker = $("agent-example");
+  var exampleList = $("agent-example-list");
   var exampleNodes = productionCanvas.querySelectorAll(".agent-node");
-  examplePicker.addEventListener("change", function () {
-    var example = agentExamples[examplePicker.value];
+  exampleList.addEventListener("click", function (event) {
+    var selected = event.target.closest("button[data-example]");
+    if (!selected) return;
+    var exampleKey = selected.dataset.example;
+    var example = agentExamples[exampleKey];
+    var title = selected.querySelector("strong").textContent;
+    exampleList.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
+    selected.setAttribute("aria-pressed", "true");
+    $("agent-preview-title").textContent = title;
     exampleNodes.forEach(function (node, index) { node.textContent = example[0][index]; });
     $("agent-trigger").textContent = example[1];
     $("agent-action").textContent = example[2];
     $("agent-outcome").textContent = example[3];
-    $("agent-production-details").hidden = examplePicker.value !== "follow";
-    productionCanvas.setAttribute("aria-label", "Agent connections for " + examplePicker.selectedOptions[0].textContent);
+    $("agent-production-details").hidden = exampleKey !== "follow";
+    productionCanvas.setAttribute("aria-label", "Agent connections for " + title);
     productionDemo.classList.remove("is-playing");
     void productionCanvas.offsetWidth;
     productionDemo.classList.add("is-playing");
+    if (event.detail && getComputedStyle(exampleList.closest(".agent-workspace")).gridTemplateColumns.split(" ").length === 1) {
+      $("agent-preview").scrollIntoView({ block: "start", behavior: "auto" });
+    }
   });
   /* stock: metal loss by worker, department, date or item code. Loss % is computed; the limit is per metal. */
   var limits = { Gold: 1.0, Platinum: 0.8, Silver: 1.5, Other: 2.0 };
