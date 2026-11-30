@@ -285,17 +285,56 @@ h1.t { font-size: 34px; margin-top: 12px; } h2.t { font-size: 28px; margin-top: 
 .gt.h { font-size: 12px; color: var(--faint); background: var(--soft); } .gt:last-child { border-bottom: 0; }
 .gt .iss { display: none; } .gt .n { text-align: right; }
 .sumline { padding: 12px 16px; font-size: 13px; color: var(--faint); background: var(--soft); border-top: 1px solid var(--line); }
-.erp-chat-log { min-height: 176px; max-height: 260px; overflow-y: auto; padding: 14px 16px; background: #f4f8fb; }
-.erp-chat-log p { width: fit-content; max-width: 88%; padding: 8px 11px; border-radius: 10px; font-size: 14px; overflow-wrap: anywhere; }
-.erp-chat-question { margin: 0 0 9px auto; background: var(--ink); color: #fff; }
-.erp-chat-reply { margin: 0; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
-.erp-chat-exchange { margin-top: 14px; animation: erp-chat-in .22s ease-out both; }
-@keyframes erp-chat-in { from { opacity: 0; transform: translateY(4px); } }
+.erp-chat-log { min-height: 200px; max-height: 268px; overflow-y: auto; padding: 14px 16px; background: #f4f8fb; }
+.erp-chat-sequence { display: grid; grid-template-columns: minmax(0, 1fr); --typing-delay: 260ms; --typing-time: 460ms; }
+.erp-chat-intro { --typing-delay: 330ms; --typing-time: 620ms; }
+.erp-chat-exchange { margin-top: 14px; }
+.erp-chat-question, .erp-chat-reply {
+  width: fit-content; max-width: 88%; padding: 8px 11px; border-radius: 10px; font-size: 14px; overflow-wrap: anywhere;
+}
+.erp-chat-question { grid-area: 1 / 1; justify-self: end; margin: 0 0 9px; background: var(--ink); color: #fff; }
+.erp-chat-reply { grid-area: 2 / 1; justify-self: start; margin: 0; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.erp-chat-typing {
+  grid-area: 2 / 1; align-self: start; justify-self: start; display: flex; gap: 4px;
+  padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); opacity: 0; visibility: hidden;
+}
+.erp-chat-typing i { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); }
+.erp-chat-typing i:nth-child(2) { --beat: 70ms; }
+.erp-chat-typing i:nth-child(3) { --beat: 140ms; }
+.erp-chat-status { min-width: min(220px, 100%); display: grid; gap: 3px; padding: 0; margin: 6px 0 0; list-style: none; }
+.erp-chat-status li { display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; font-size: 12px; }
+.erp-chat-intro.is-ready:not(.is-playing) :is(.erp-chat-question, .erp-chat-reply) { opacity: 0; }
+.erp-chat-sequence.is-playing > .erp-chat-question { animation: erp-chat-in .28s ease-out both; }
+.erp-chat-sequence.is-playing > .erp-chat-typing { animation: erp-chat-typing var(--typing-time) var(--typing-delay) ease-in-out both; }
+.erp-chat-sequence.is-playing .erp-chat-typing i {
+  animation: erp-chat-beat .4s calc(var(--typing-delay) + var(--beat, 0ms)) ease-in-out both;
+}
+.erp-chat-sequence.is-playing > .erp-chat-reply {
+  --reply-delay: calc(var(--typing-delay) + var(--typing-time));
+  animation: erp-chat-in .3s var(--reply-delay) ease-out both;
+}
+.erp-chat-sequence.is-playing .erp-chat-status li {
+  animation: erp-chat-in .24s calc(var(--reply-delay) + 130ms + var(--status-delay, 0ms)) ease-out both;
+}
+.erp-chat-status li:nth-child(2) { --status-delay: 70ms; }
+.erp-chat-status li:nth-child(3) { --status-delay: 140ms; }
+@keyframes erp-chat-in { from { opacity: 0; transform: translateY(5px); } }
+@keyframes erp-chat-typing {
+  0% { visibility: visible; opacity: 0; }
+  16%, 80% { opacity: 1; }
+  100% { visibility: hidden; opacity: 0; }
+}
+@keyframes erp-chat-beat { 50% { transform: translateY(-3px); opacity: .55; } }
 .erp-chat-prompts { padding: 10px 12px 0; }
 .erp-chat-form { display: flex; gap: 8px; padding: 10px 12px 12px; }
 .erp-chat-form .btn { flex: none; width: auto; }
 .erp-chat-form input { flex: 1; width: auto; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line2); border-radius: 8px; }
-@media (prefers-reduced-motion: reduce) { .erp-chat-exchange { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .erp-chat-sequence.is-playing :is(.erp-chat-question, .erp-chat-reply, .erp-chat-typing),
+  .erp-chat-sequence.is-playing .erp-chat-typing i,
+  .erp-chat-sequence.is-playing .erp-chat-status li { animation: none; }
+  .erp-chat-intro.is-ready:not(.is-playing) :is(.erp-chat-question, .erp-chat-reply) { opacity: 1; }
+}
 .tree { margin-top: 20px; display: grid; gap: 8px; }
 .tree p { padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font-size: 15px; color: var(--body); }
 .tree b { color: var(--ink); font-weight: 600; }
@@ -622,8 +661,18 @@ details.card[open] p { animation: pop .35s ease; }
   <div class="win erp-chat">
     <div class="top"><strong>XerpyAI Agent</strong><span>Sample data</span></div>
     <div class="erp-chat-log" id="erp-chat-log" role="log" aria-label="Sample conversation" tabindex="0">
-      <p class="erp-chat-question">What needs attention today?</p>
-      <p class="erp-chat-reply">Three work orders need attention. WO-0412 is at the bench, WO-0411 is in quality check, and WO-0409 is ready to ship.</p>
+      <div class="erp-chat-intro erp-chat-sequence">
+        <p class="erp-chat-question">What needs attention today?</p>
+        <span class="erp-chat-typing" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="erp-chat-reply">
+          <strong>3 work orders need attention</strong>
+          <ul class="erp-chat-status" role="list">
+            <li><span>WO-0412</span><span class="pill s-bench">At the bench</span></li>
+            <li><span>WO-0411</span><span class="pill s-qc">Quality check</span></li>
+            <li><span>WO-0409</span><span class="pill s-ship">Ready to ship</span></li>
+          </ul>
+        </div>
+      </div>
     </div>
     <div class="chips erp-chat-prompts" id="erp-chat-prompts" role="group" aria-label="Example questions">
       <button type="button" data-question="What needs attention today?">Pending work</button>
@@ -861,23 +910,41 @@ details.card[open] p { animation: pop .35s ease; }
 
   var erpChat = $("erp-chat-log");
   var chatInput = $("erp-chat-input");
+  var chatIntro = erpChat.querySelector(".erp-chat-intro");
+  var pendingReply = chatIntro.querySelector(".erp-chat-reply");
+  var chatTyping = chatIntro.querySelector(".erp-chat-typing");
+  var chatIntroObserver;
+  if (window.IntersectionObserver) {
+    chatIntro.classList.add("is-ready");
+    chatIntroObserver = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (entry) { return entry.intersectionRatio >= .25; })) return;
+      chatIntro.classList.add("is-playing");
+      chatIntroObserver.disconnect();
+    }, { root: frame, threshold: .25 });
+    chatIntroObserver.observe(erpChat);
+  }
+
   var chatTopics = [
     [/\b(costs?|expenses?|spent|spend|labor|labour|plating)\b/i, "WO-0412 cost ฿828 in this example. Labor was ฿720 for six hours at ฿120 per hour, and plating was ฿108 for 45 cm² at 3 microns."],
     [/\b(productiv\w*|output|shift|complet\w*|finished|performance|efficient|efficiency)\b/i, "The team completed 8 of 10 work orders in the sample shift. Two stayed open for the next shift."],
-    [/\b(pending|attention|open|left|outstanding|backlog|due|tasks?|to[- ]?do|priorit\w*)\b/i, "Three work orders need attention. WO-0412 is at the bench, WO-0411 is in quality check, and WO-0409 is ready to ship."]
+    [/\b(pending|attention|open|left|outstanding|backlog|due|tasks?|to[- ]?do|priorit\w*)\b/i, pendingReply]
   ];
   function askERP(question) {
     var topic = chatTopics.find(function (entry) { return entry[0].test(question); });
     var reply = topic ? topic[1] : "This sample can answer questions about pending work, team productivity, or job expenses. Try one of the examples below.";
+    chatIntroObserver?.disconnect();
+    chatIntro.classList.remove("is-ready", "is-playing");
     var exchange = document.createElement("div");
-    exchange.className = "erp-chat-exchange";
-    [question, reply].forEach(function (message, index) {
-      var bubble = document.createElement("p");
-      bubble.className = index ? "erp-chat-reply" : "erp-chat-question";
-      bubble.textContent = message;
-      exchange.appendChild(bubble);
-    });
+    exchange.className = "erp-chat-exchange erp-chat-sequence is-playing";
+    var prompt = document.createElement("p");
+    prompt.className = "erp-chat-question";
+    prompt.textContent = question;
+    var answer = typeof reply === "string" ? document.createElement("p") : reply.cloneNode(true);
+    if (typeof reply === "string") answer.textContent = reply;
+    answer.className = "erp-chat-reply";
+    exchange.append(prompt, chatTyping.cloneNode(true), answer);
     erpChat.appendChild(exchange);
+
     erpChat.scrollTop = erpChat.scrollHeight;
   }
   $("erp-chat-prompts").addEventListener("click", function (event) {
