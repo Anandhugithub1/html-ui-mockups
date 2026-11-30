@@ -287,7 +287,7 @@ h1.t { font-size: 34px; margin-top: 12px; } h2.t { font-size: 28px; margin-top: 
 .sumline { padding: 12px 16px; font-size: 13px; color: var(--faint); background: var(--soft); border-top: 1px solid var(--line); }
 .erp-chat-log { min-height: 200px; max-height: 268px; overflow-y: auto; padding: 14px 16px; background: #f4f8fb; }
 .erp-chat-sequence { display: grid; grid-template-columns: minmax(0, 1fr); --typing-delay: 260ms; --typing-time: 460ms; }
-.erp-chat-exchange { margin-top: 14px; }
+.erp-chat-exchange, .erp-chat-intro + .erp-chat-intro { margin-top: 14px; }
 .erp-chat-question, .erp-chat-reply {
   width: fit-content; max-width: 88%; padding: 8px 11px; border-radius: 10px; font-size: 14px; overflow-wrap: anywhere;
 }
@@ -346,24 +346,25 @@ h1.t { font-size: 34px; margin-top: 12px; } h2.t { font-size: 28px; margin-top: 
   background: var(--teal-d); animation: erp-chat-send .18s ease-in-out both;
 }
 @keyframes erp-chat-send { 50% { transform: scale(.94); } }
-.erp-chat:is([data-chat-stage="waiting"], [data-chat-stage="compose"], [data-chat-stage="sending"]) .erp-chat-intro { visibility: hidden; }
-.erp-chat:is([data-chat-stage="question"], [data-chat-stage="thinking"]) .erp-chat-intro .erp-chat-reply { visibility: hidden; }
+.erp-chat[data-chat-stage="waiting"] .erp-chat-intro,
+.erp-chat:is([data-chat-stage="compose"], [data-chat-stage="sending"]) .erp-chat-intro.is-current { display: none; }
+.erp-chat:is([data-chat-stage="question"], [data-chat-stage="thinking"]) .erp-chat-intro.is-current .erp-chat-reply { visibility: hidden; }
 .erp-chat[data-chat-stage] .erp-chat-exchange { display: none; }
-.erp-chat[data-chat-stage="question"] .erp-chat-intro .erp-chat-question,
-.erp-chat[data-chat-stage="thinking"] .erp-chat-intro .erp-chat-typing,
-.erp-chat[data-chat-stage="reply"] .erp-chat-intro .erp-chat-reply { animation: erp-chat-in .25s ease-out both; }
-.erp-chat[data-chat-stage="thinking"] .erp-chat-intro .erp-chat-typing { visibility: visible; opacity: 1; }
-.erp-chat[data-chat-stage="thinking"] .erp-chat-intro .erp-chat-typing i {
+.erp-chat[data-chat-stage="question"] .erp-chat-intro.is-current .erp-chat-question,
+.erp-chat[data-chat-stage="thinking"] .erp-chat-intro.is-current .erp-chat-typing,
+.erp-chat[data-chat-stage="reply"] .erp-chat-intro.is-current .erp-chat-reply { animation: erp-chat-in .25s ease-out both; }
+.erp-chat[data-chat-stage="thinking"] .erp-chat-intro.is-current .erp-chat-typing { visibility: visible; opacity: 1; }
+.erp-chat[data-chat-stage="thinking"] .erp-chat-intro.is-current .erp-chat-typing i {
   animation: erp-chat-beat .45s var(--beat, 0ms) ease-in-out both;
 }
-.erp-chat[data-chat-stage="reply"] .erp-chat-intro .erp-chat-status li {
+.erp-chat[data-chat-stage="reply"] .erp-chat-intro.is-current .erp-chat-status li {
   animation: erp-chat-in .24s calc(130ms + var(--status-delay, 0ms)) ease-out both;
 }
 @media (prefers-reduced-motion: reduce) {
   .erp-chat[data-chat-stage] .erp-chat-form .btn,
-  .erp-chat[data-chat-stage] .erp-chat-intro :is(.erp-chat-question, .erp-chat-reply, .erp-chat-typing),
-  .erp-chat[data-chat-stage] .erp-chat-intro .erp-chat-typing i,
-  .erp-chat[data-chat-stage] .erp-chat-intro .erp-chat-status li { animation: none; }
+  .erp-chat[data-chat-stage] .erp-chat-intro.is-current :is(.erp-chat-question, .erp-chat-reply, .erp-chat-typing),
+  .erp-chat[data-chat-stage] .erp-chat-intro.is-current .erp-chat-typing i,
+  .erp-chat[data-chat-stage] .erp-chat-intro.is-current .erp-chat-status li { animation: none; }
 }
 .tree { margin-top: 20px; display: grid; gap: 8px; }
 .tree p { padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font-size: 15px; color: var(--body); }
@@ -706,6 +707,17 @@ details.card[open] p { animation: pop .35s ease; }
           </ul>
         </div>
       </div>
+      <div class="erp-chat-intro erp-chat-sequence" hidden>
+        <p class="erp-chat-question">What did WO-0412 cost?</p>
+        <span class="erp-chat-typing" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="erp-chat-reply">
+          <strong>WO-0412 cost ฿828</strong>
+          <ul class="erp-chat-status" role="list" aria-label="Cost breakdown">
+            <li><span>Labor · 6 hours at ฿120</span><strong>฿720</strong></li>
+            <li><span>Plating · 45 cm² at 3 µm</span><strong>฿108</strong></li>
+          </ul>
+        </div>
+      </div>
     </div>
     <div class="chips erp-chat-prompts" id="erp-chat-prompts" role="group" aria-label="Example questions">
       <button type="button" data-question="What needs attention today?">Pending work</button>
@@ -946,34 +958,49 @@ details.card[open] p { animation: pop .35s ease; }
 
   var erpChat = $("erp-chat-log");
   var chatInput = $("erp-chat-input");
-  var chatIntro = erpChat.querySelector(".erp-chat-intro");
-  var pendingReply = chatIntro.querySelector(".erp-chat-reply");
-  var chatTyping = chatIntro.querySelector(".erp-chat-typing");
+  var chatScenes = Array.from(erpChat.querySelectorAll(".erp-chat-intro"));
+  var pendingReply = chatScenes[0].querySelector(".erp-chat-reply");
+  var costReply = chatScenes[1].querySelector(".erp-chat-reply");
+  var chatTyping = chatScenes[0].querySelector(".erp-chat-typing");
   var chatPanel = erpChat.closest(".erp-chat");
   var chatDraft = $("erp-chat-draft-text");
   var chatIntroObserver;
   var chatPlaybackTimer;
+  var currentChatScene;
   function stopChatDemo() {
     chatIntroObserver?.disconnect();
     clearTimeout(chatPlaybackTimer);
+    if (currentChatScene && currentChatScene !== chatScenes[0] && chatPanel.dataset.chatStage !== "reply") {
+      currentChatScene.hidden = true;
+    }
+    currentChatScene?.classList.remove("is-current");
+    currentChatScene = undefined;
     delete chatPanel.dataset.chatStage;
     chatDraft.textContent = "";
   }
 
-  function playChatDemo() {
-    stopChatDemo();
-    erpChat.scrollTop = 0;
+  function playChatScene(sceneIndex) {
+    currentChatScene?.classList.remove("is-current");
+    currentChatScene = chatScenes[sceneIndex];
+    currentChatScene.hidden = false;
+    currentChatScene.classList.add("is-current");
     chatPanel.dataset.chatStage = "compose";
-    var question = chatIntro.querySelector(".erp-chat-question").textContent;
+    chatDraft.textContent = "";
+    var question = currentChatScene.querySelector(".erp-chat-question").textContent;
     var length = 0;
     var cues = [["sending", 130], ["question", 180], ["thinking", 280], ["reply", 640]];
     function nextCue(index) {
       if (index === cues.length) {
-        chatPlaybackTimer = setTimeout(stopChatDemo, 560);
+        chatPlaybackTimer = setTimeout(function () {
+          if (sceneIndex + 1 < chatScenes.length) playChatScene(sceneIndex + 1);
+          else stopChatDemo();
+        }, 680);
         return;
       }
       chatPlaybackTimer = setTimeout(function () {
-        chatPanel.dataset.chatStage = cues[index][0];
+        var stage = cues[index][0];
+        chatPanel.dataset.chatStage = stage;
+        if (stage !== "sending") erpChat.scrollTop = erpChat.scrollHeight;
         nextCue(index + 1);
       }, cues[index][1]);
     }
@@ -985,6 +1012,12 @@ details.card[open] p { animation: pop .35s ease; }
     chatPlaybackTimer = setTimeout(typeNext, 170);
   }
 
+  function playChatDemo() {
+    stopChatDemo();
+    chatScenes[1].hidden = true;
+    erpChat.scrollTop = 0;
+    playChatScene(0);
+  }
   $("erp-chat-replay").addEventListener("click", playChatDemo);
   chatInput.addEventListener("focus", stopChatDemo);
   if (window.IntersectionObserver) {
@@ -998,7 +1031,7 @@ details.card[open] p { animation: pop .35s ease; }
 
 
   var chatTopics = [
-    [/\b(costs?|expenses?|spent|spend|labor|labour|plating)\b/i, "WO-0412 cost ฿828 in this example. Labor was ฿720 for six hours at ฿120 per hour, and plating was ฿108 for 45 cm² at 3 microns."],
+    [/\b(costs?|expenses?|spent|spend|labor|labour|plating)\b/i, costReply],
     [/\b(productiv\w*|output|shift|complet\w*|finished|performance|efficient|efficiency)\b/i, "The team completed 8 of 10 work orders in the sample shift. Two stayed open for the next shift."],
     [/\b(pending|attention|open|left|outstanding|backlog|due|tasks?|to[- ]?do|priorit\w*)\b/i, pendingReply]
   ];
