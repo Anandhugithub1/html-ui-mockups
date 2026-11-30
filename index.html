@@ -206,21 +206,22 @@ h1.t { font-size: 34px; margin-top: 12px; } h2.t { font-size: 28px; margin-top: 
 .agent-canvas {
   position: relative; height: clamp(190px, 24cqw, 224px); border-bottom: 3px solid #0f6e7f;
   background: radial-gradient(circle, #cfdbe5 1px, transparent 1.25px) 0 0 / 18px 18px, linear-gradient(#f9fbfd, #f1f6f9);
+  overflow: hidden; contain: layout paint;
 }
 .agent-hub {
   z-index: 2; left: 50%; top: 63%;
   display: grid; place-items: center; width: clamp(62px, 14cqw, 80px); aspect-ratio: 1; border-radius: 50%;
   color: #fff; background: var(--ink); font-size: clamp(14px, 3cqw, 17px); font-weight: 600;
-  box-shadow: 0 0 13px #0f6e7f48;
+  box-shadow: 0 0 13px #0f6e7f48; backface-visibility: hidden;
 }
 .agent-hub::before, .agent-hub::after {
   content: ""; position: absolute; border-radius: 50%; pointer-events: none;
 }
 .agent-hub::before { inset: -12px; border: 1px dashed #0f6e7f7a; }
-.agent-hub::after { inset: 0; opacity: 0; box-shadow: 0 0 18px 6px #0f6e7f48; }
+.agent-hub::after { inset: 0; opacity: 0; box-shadow: 0 0 20px 7px #0f6e7f48; will-change: opacity, transform; }
 .agent-orbit {
   position: absolute; z-index: 1; inset: -13px; border-radius: 50%; pointer-events: none;
-  opacity: 1; transform: rotate(-28deg);
+  opacity: 1; transform: rotate(-28deg); will-change: transform; backface-visibility: hidden;
 }
 .agent-orbit::before, .agent-orbit::after {
   content: ""; position: absolute; border-radius: 50%; transform: translate(-50%, -50%);
@@ -231,7 +232,7 @@ h1.t { font-size: 34px; margin-top: 12px; } h2.t { font-size: 28px; margin-top: 
 .agent-orbit::after {
   top: 86%; left: 15%; width: 6px; height: 6px; background: #c8a24a; box-shadow: 0 0 6px #c8a24a40;
 }
-.agent-demo.is-playing .agent-orbit { animation: agent-orbit-turn calc(4 * var(--agent-phase-gap)) linear both; }
+.agent-demo.is-playing .agent-orbit { animation: agent-orbit-turn calc(4 * var(--agent-phase-gap)) cubic-bezier(.42, 0, .58, 1) both; }
 @keyframes agent-orbit-turn {
   from { transform: rotate(-28deg); }
   to { transform: rotate(332deg); }
@@ -240,49 +241,51 @@ h1.t { font-size: 34px; margin-top: 12px; } h2.t { font-size: 28px; margin-top: 
 .agent-spoke path { fill: none; stroke: #b9c7d3; stroke-width: 2; stroke-dasharray: 4 6; stroke-linecap: round; }
 .agent-demo.is-playing .agent-spoke path:first-child { animation: agent-dash-flow var(--agent-phase-gap) linear 4; }
 @keyframes agent-dash-flow { to { stroke-dashoffset: -20; } }
-.agent-spoke .agent-spoke-signal { stroke: var(--teal); stroke-width: 2.6; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
-.agent-demo.is-playing .agent-spoke-signal { animation: agent-production-link var(--agent-link-time) var(--phase-start) ease-in-out both; }
+.agent-spoke .agent-spoke-signal { stroke: var(--teal); stroke-width: 2.6; stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; opacity: 0; will-change: stroke-dashoffset, opacity; }
+.agent-demo.is-playing .agent-spoke-signal { animation: agent-production-link var(--agent-link-time) var(--phase-start) var(--agent-ease) both; }
 .agent-demo.is-playing .agent-hub::after { animation: agent-production-pulse calc(4 * var(--agent-phase-gap)) ease-in-out; }
-.agent-demo.is-playing .agent-node { animation: agent-production-check .25s calc(var(--phase-start) + var(--agent-link-time) - 90ms) ease-in-out both; }
+.agent-demo.is-playing .agent-node { animation: agent-production-check .36s calc(var(--phase-start) + var(--agent-link-time) - 100ms) cubic-bezier(.22, 1, .36, 1) both; }
 .agent-node::after {
   content: ""; position: absolute; top: -7px; right: -6px; width: 20px; height: 20px; border-radius: 50%;
   background: #1f9d57 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8 2.5 2.5L12 5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat;
-  opacity: 0;
+  opacity: 0; transform: scale(.55); will-change: opacity, transform;
 }
-.agent-demo.is-playing .agent-node::after { animation: agent-production-badge .16s calc(var(--phase-start) + var(--agent-link-time)) ease-out both; }
+.agent-demo.is-playing .agent-node::after { animation: agent-production-badge .26s calc(var(--phase-start) + var(--agent-link-time) - 20ms) cubic-bezier(.34, 1.56, .64, 1) both; }
 .agent-connection { display: contents; }
 .agent-link-dot {
   position: absolute; z-index: 1; left: 50%; top: 63%; width: 10px; height: 10px;
-  transform: translate(-50%, -50%); border: 0; border-radius: 50%;
+  transform: translate3d(-50%, -50%, 0) scale(.6); border: 0; border-radius: 50%;
   background: var(--teal); box-shadow: 0 0 8px #0f6e7f8c; opacity: 0; pointer-events: none;
+  will-change: left, top, opacity, transform; backface-visibility: hidden;
 }
 .agent-demo.is-playing .agent-link-dot {
-  animation: agent-link-dot-travel var(--agent-link-time) var(--phase-start) ease-in-out both;
+  animation: agent-link-dot-travel var(--agent-link-time) var(--phase-start) var(--agent-ease) both;
 }
 @keyframes agent-link-dot-travel {
-  18%, 76% { opacity: 1; }
+  20%, 75% { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(1); }
   to {
     left: var(--x);
     top: var(--y);
     opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(.7);
   }
 }
 
 @keyframes agent-production-link {
   from { stroke-dashoffset: 1; opacity: 0; }
-  20%, 74% { opacity: .78; }
+  20%, 72% { opacity: .82; }
   to { stroke-dashoffset: 0; opacity: 0; }
 }
 @keyframes agent-production-pulse {
-  0%, 100% { opacity: 0; }
-  50% { opacity: .72; }
+  0%, 100% { opacity: 0; transform: scale(.96); }
+  50% { opacity: .72; transform: scale(1.06); }
 }
 @keyframes agent-production-check {
-  46% { scale: 1.045; background: var(--teal-bg); border-color: var(--teal); }
-  to { scale: 1; background: var(--bg); border-color: #1f9d57; }
+  42% { scale: 1.04; background: var(--teal-bg); border-color: var(--teal); box-shadow: 0 4px 14px #0f6e7f1f; }
+  to { scale: 1; background: var(--bg); border-color: #1f9d57; box-shadow: 0 2px 6px #1f9d5714; }
 }
 @keyframes agent-production-check-still { to { border-color: #1f9d57; } }
-@keyframes agent-production-badge { to { opacity: 1; } }
+@keyframes agent-production-badge { to { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) {
   .agent-demo.is-playing .agent-hub::after,
   .agent-demo.is-playing .agent-spoke path:first-child,
@@ -299,9 +302,11 @@ h1.t { font-size: 34px; margin-top: 12px; } h2.t { font-size: 28px; margin-top: 
   width: min(var(--node-width, 34%), 220px); min-height: 46px; padding: 6px 8px;
   border: 1px solid #a3b9c9; border-radius: 10px; background: var(--bg); color: var(--ink);
   font-size: clamp(12px, 2.65cqw, 17px); font-weight: 650; line-height: 1.25; text-align: center;
+  will-change: transform, border-color, background-color; backface-visibility: hidden;
+  transition: border-color .25s ease, box-shadow .25s ease;
 }
 .agent-node.side { --node-width: 27%; }
-.agent-edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.agent-edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; shape-rendering: geometricPrecision; }
 .replay { background: none; border: 1px solid var(--line2); border-radius: 6px; padding: 4px 10px; font-size: 13px; font-weight: 500; min-height: 32px; }
 .replay:hover { background: var(--soft); }
 @keyframes spin { to { transform: rotate(360deg); } }
