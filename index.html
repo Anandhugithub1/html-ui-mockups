@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<title>XerpyAI Interactive Design</title>
+<title>XerpyAI | AI-powered Jewelry ERP</title>
 <style>
 @font-face {
   font-family: 'DM Sans';
@@ -536,7 +536,7 @@ details.card[open] p { animation: pop .35s ease; }
 <header class="hd">
   <div class="wrap">
     <button class="logo" data-go="top" type="button">Xerpy<b>AI</b></button>
-    <nav class="links" aria-label="Main"><a data-go="agents">AI agents</a><a data-go="stock">Stock control</a><a href="#costs" data-go="costs">Ask AI</a><a data-go="modules">Modules</a><a data-go="integrations">Integrations</a><a data-go="faq">FAQ</a></nav>
+    <nav class="links" aria-label="Main"><a data-go="agents">AI agents</a><a data-go="stock">Stock control</a><a href="#costs" data-go="costs">Ask AI</a><a data-go="modules">Modules</a><a data-go="integrations">Integrations</a><a data-go="faq">FAQ</a><a href="#projects" data-go="projects">Projects</a></nav>
     <div class="right">
       <a class="login" href="https://ops.xerpyai.com/" target="_blank" rel="noopener">Login</a>
       <button class="btn" data-go="demo" type="button">Request a demo</button>
@@ -544,7 +544,7 @@ details.card[open] p { animation: pop .35s ease; }
     </div>
   </div>
   <nav class="mnav" id="mnav" aria-label="Mobile" hidden>
-    <a data-go="agents">AI agents</a><a data-go="stock">Stock control</a><a href="#costs" data-go="costs">Ask AI</a><a data-go="modules">Modules</a><a data-go="integrations">Integrations</a><a data-go="faq">FAQ</a>
+    <a data-go="agents">AI agents</a><a data-go="stock">Stock control</a><a href="#costs" data-go="costs">Ask AI</a><a data-go="modules">Modules</a><a data-go="integrations">Integrations</a><a data-go="faq">FAQ</a><a href="#projects" data-go="projects">Projects</a>
   </nav>
   <i class="sp" id="sp"></i>
   <p class="note">Sticky header, one primary action. Under 900px the links move into the menu, which closes after a tap.</p>
@@ -787,9 +787,10 @@ details.card[open] p { animation: pop .35s ease; }
   <div class="mq"><div class="track" id="mqt"></div></div>
 </div></section>
 
-<section class="quote alt" style="background:var(--soft);border-block:1px solid var(--line)"><div class="wrap">
-  <p class="q">[CUSTOMER QUOTE: one or two sentences about what changed for them. Use only with the customer's written permission.]</p>
-  <p class="small" style="margin-top:16px">[Name, role, company]</p>
+<section class="sec alt" id="projects" aria-labelledby="projects-title"><div class="wrap">
+  <h2 class="t" id="projects-title">Projects</h2>
+  <p class="lead">Explore Pass or Match, a separate dating app from XerpyAI.</p>
+  <div class="actions"><a class="btn ghost" href="https://passormatch.com/">Visit Pass or Match</a></div>
 </div></section>
 
 <section class="sec" id="faq"><div class="wrap">
@@ -808,7 +809,7 @@ details.card[open] p { animation: pop .35s ease; }
     <p class="lead">Tell us about your business and we will show you the agents on your own process.</p>
     <ul><li>A walkthrough of the agents and modules you care about</li><li>Answers to your questions on setup</li></ul>
   </div>
-  <div id="formHost"></div>
+  <div class="actions"><a class="btn lg" href="mailto:developer@xerpyai.com?subject=Jewelry%20ERP%20demo">Email us to request a demo</a></div>
 </div></section>
 
 <footer class="ft"><div class="wrap"><span>© 2026 XerpyAI</span><a href="https://ops.xerpyai.com/" target="_blank" rel="noopener">Customer login</a></div></footer>
@@ -820,7 +821,7 @@ details.card[open] p { animation: pop .35s ease; }
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var frame = $("frame");
-  var reduce = false; /* demo: always animate, even if the OS turns animations off. The hero has a Pause button. For the live site, restore: matchMedia('(prefers-reduced-motion: reduce)').matches */
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
   function chips(el, defs, cur) {
     el.innerHTML = defs.map(function (c) { return '<button type="button" data-v="' + c[0] + '" aria-pressed="' + (c[0] === cur) + '">' + esc(c[1]) + "</button>"; }).join("");
@@ -1139,35 +1140,6 @@ details.card[open] p { animation: pop .35s ease; }
   var tools = ["Bangkok Bank", "KBank", "Xero", "QuickBooks", "Salesforce", "HubSpot", "Zoho CRM", "Stripe", "Shopify"], tg = tools.map(function (t) { return '<span class="tag">' + t + "</span>"; }).join("");
   $("mqt").innerHTML = tg + tg;
 
-  /* demo form: validates, never sends */
-  var host = $("formHost");
-  function showForm(v, msg) {
-    v = v || {};
-    host.innerHTML = '<form class="card" id="demoForm" novalidate><div class="fields">' +
-      '<div><label for="f-name">Full name<input id="f-name" name="name" autocomplete="name"></label></div>' +
-      '<div><label for="f-email">Work email<input id="f-email" name="email" type="email" autocomplete="email"></label></div>' +
-      '<div><label for="f-co">Company<input id="f-co" name="company" autocomplete="organization"></label></div>' +
-      '<div><label for="f-ph">Phone <em>(optional)</em><input id="f-ph" name="phone" type="tel" autocomplete="tel"></label></div></div>' +
-      '<label class="full" for="f-msg">What would you like to see? <em>(optional)</em><textarea id="f-msg" name="message" rows="4"></textarea></label>' +
-      '<p class="err" id="err" aria-live="polite"></p><button class="btn lg" type="submit" id="send">Request a demo</button></form>';
-    var f = $("demoForm");
-    ["name", "email", "company", "phone", "message"].forEach(function (k) { if (v[k]) f.elements[k].value = v[k]; });
-    if (msg) $("err").textContent = msg;
-    f.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var x = {}; ["name", "email", "company", "phone", "message"].forEach(function (k) { x[k] = f.elements[k].value.trim(); });
-      var bad = [];
-      if (!x.name) bad.push("name"); if (!/^\S+@\S+\.\S+$/.test(x.email)) bad.push("email"); if (!x.company) bad.push("company");
-      ["name", "email", "company"].forEach(function (k) { f.elements[k].setAttribute("aria-invalid", String(bad.indexOf(k) > -1)); });
-      if (bad.length) { $("err").textContent = "Enter your name, a valid work email and your company."; f.elements[bad[0]].focus(); return; }
-      var b = $("send"); b.disabled = true; b.textContent = "Sending…";
-      setTimeout(function () {
-        host.innerHTML = '<div class="ok" role="status"><h3>Request received</h3><p>Thank you. We will contact you by email to arrange the demo.</p><p style="font-size:13px;opacity:.85">Prototype only: nothing was sent.</p><button type="button" id="again">Try the form again</button></div>';
-        $("again").addEventListener("click", function () { showForm(); });
-      }, 700);
-    });
-  }
-  showForm();
 })();
 </script>
 </body>
