@@ -518,8 +518,8 @@ details.card[open] p { animation: pop .35s ease; }
   .login { display: block; } .logos { grid-template-columns: repeat(6, 1fr); } .actions { flex-direction: row; }
   .orow .mt { display: block; } .gt { grid-template-columns: 1.4fr .9fr .9fr .9fr 1.2fr; } .gt .iss { display: block; }
 }
-@container (min-width: 720px) { .menu { display: none; } .mnav { display: none; } h1.t { font-size: 44px; } h2.t { font-size: 34px; } }
-@container (min-width: 900px) { .links { display: flex; } }
+@container (min-width: 720px) { h1.t { font-size: 44px; } h2.t { font-size: 34px; } }
+@container (min-width: 900px) { .links { display: flex; } .menu, .mnav { display: none; } }
 @container (min-width: 960px) {
   .hero .wrap { grid-template-columns: 0.95fr 1.05fr; padding-block: 72px 80px; gap: 48px; } h1.t { font-size: 52px; } .lead { font-size: 18px; }
   .mgrid { grid-template-columns: repeat(3, 1fr); } .groups { grid-template-columns: repeat(3, 1fr); }
@@ -536,7 +536,7 @@ details.card[open] p { animation: pop .35s ease; }
 <header class="hd">
   <div class="wrap">
     <button class="logo" data-go="top" type="button">Xerpy<b>AI</b></button>
-    <nav class="links" aria-label="Main"><a data-go="agents">AI agents</a><a data-go="stock">Stock control</a><a href="#costs" data-go="costs">Ask AI</a><a data-go="modules">Modules</a><a data-go="integrations">Integrations</a><a data-go="faq">FAQ</a><a href="#projects" data-go="projects">Projects</a></nav>
+    <nav class="links" aria-label="Main"><a data-go="agents">AI agents</a><a data-go="stock">Stock control</a><a href="#costs" data-go="costs">Ask AI</a><a data-go="modules">Modules</a><a data-go="integrations">Integrations</a><a data-go="faq">FAQ</a><a href="/projects/">Projects</a></nav>
     <div class="right">
       <a class="login" href="https://ops.xerpyai.com/" target="_blank" rel="noopener">Login</a>
       <button class="btn" data-go="demo" type="button">Request a demo</button>
@@ -544,7 +544,7 @@ details.card[open] p { animation: pop .35s ease; }
     </div>
   </div>
   <nav class="mnav" id="mnav" aria-label="Mobile" hidden>
-    <a data-go="agents">AI agents</a><a data-go="stock">Stock control</a><a href="#costs" data-go="costs">Ask AI</a><a data-go="modules">Modules</a><a data-go="integrations">Integrations</a><a data-go="faq">FAQ</a><a href="#projects" data-go="projects">Projects</a>
+    <a data-go="agents">AI agents</a><a data-go="stock">Stock control</a><a href="#costs" data-go="costs">Ask AI</a><a data-go="modules">Modules</a><a data-go="integrations">Integrations</a><a data-go="faq">FAQ</a><a href="/projects/">Projects</a>
   </nav>
   <i class="sp" id="sp"></i>
   <p class="note">Sticky header, one primary action. Under 900px the links move into the menu, which closes after a tap.</p>
@@ -785,12 +785,6 @@ details.card[open] p { animation: pop .35s ease; }
   </dl>
   <p class="small" style="margin-top:36px">Your existing tools</p>
   <div class="mq"><div class="track" id="mqt"></div></div>
-</div></section>
-
-<section class="sec alt" id="projects" aria-labelledby="projects-title"><div class="wrap">
-  <h2 class="t" id="projects-title">Projects</h2>
-  <p class="lead">Explore Pass or Match, a separate dating app from XerpyAI.</p>
-  <div class="actions"><a class="btn ghost" href="https://passormatch.com/">Visit Pass or Match</a></div>
 </div></section>
 
 <section class="sec" id="faq"><div class="wrap">
