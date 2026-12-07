@@ -266,32 +266,53 @@ h1.t { font-size: 34px; margin-top: 12px; } h2.t { font-size: 28px; margin-top: 
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .agent-demo.is-playing:has(.agent-production-details:not([hidden])) {
+    /* The reference holds at each arrival before the next 750ms glide. */
+    --agent-reference-glide: linear(0, .0078125, .0625, .2109375, .5, .7890625, .9375, .9921875, 1);
+  }
   .agent-demo.is-playing:has(.agent-production-details:not([hidden])) .agent-canvas::after {
     content: ""; position: absolute; z-index: 3; left: 50%; top: 63%;
-    width: 13px; height: 13px; border: 2px solid var(--bg); border-radius: 50%;
-    background: var(--teal); box-shadow: 0 0 12px #0f6e7f9c;
+    width: 16px; height: 16px; border: 2px solid var(--bg); border-radius: 50%;
+    background: var(--teal); box-shadow: 0 0 12px #0f6e7fb3;
     pointer-events: none; translate: -50% -50%;
-    animation: agent-department-tour 4.5s var(--agent-ease) both;
+    animation: agent-department-tour 12s linear both;
   }
-  .agent-demo.is-playing:has(.agent-production-details:not([hidden])) .agent-link-dot { animation: none; }
+  .agent-demo.is-playing:has(.agent-production-details:not([hidden])) :is(.agent-link-dot, .agent-spoke-signal),
+  .agent-demo.is-playing:has(.agent-production-details:not([hidden])) .agent-hub::after { animation: none; }
   .agent-demo.is-playing:has(.agent-production-details:not([hidden])) .agent-node {
-    animation: agent-department-arrival .45s calc(700ms + var(--phase) * 1s) ease-out both;
+    --agent-arrival: calc(1250ms + var(--phase) * 3200ms);
+    animation: agent-department-arrival .55s var(--agent-arrival) cubic-bezier(.2, 1.6, .4, 1) both;
+  }
+  .agent-demo.is-playing:has(.agent-production-details:not([hidden])) .agent-connection[style*="--phase:0"] .agent-node { --agent-arrival: 1950ms; }
+  .agent-demo.is-playing:has(.agent-production-details:not([hidden])) .agent-node::before {
+    content: ""; position: absolute; inset: 50% auto auto 50%; width: 34px; aspect-ratio: 1;
+    border: 2px solid var(--teal); border-radius: 50%; pointer-events: none;
+    translate: -50% -50%;
+    opacity: 0; animation: agent-department-ripple .9s var(--agent-arrival) ease-out forwards;
   }
   .agent-demo.is-playing:has(.agent-production-details:not([hidden])) .agent-node::after {
-    animation-delay: calc(800ms + var(--phase) * 1s);
+    animation-delay: var(--agent-arrival);
   }
   @keyframes agent-department-tour {
     0% { opacity: 0; }
-    4% { opacity: 1; }
-    16%, 22% { left: 29%; top: 24%; }
-    38%, 44% { left: 71%; top: 24%; }
-    60%, 66% { left: 16%; top: 63%; }
-    82%, 94% { left: 84%; top: 63%; opacity: 1; }
-    100% { left: 84%; top: 63%; opacity: 0; }
+    4.16667% { opacity: 1; }
+    10% { left: 50%; top: 63%; animation-timing-function: var(--agent-reference-glide); }
+    16.25% { left: 29%; top: 24%; }
+    30.83333% { left: 29%; top: 24%; animation-timing-function: var(--agent-reference-glide); }
+    37.08333% { left: 71%; top: 24%; }
+    57.5% { left: 71%; top: 24%; animation-timing-function: var(--agent-reference-glide); }
+    63.75% { left: 16%; top: 63%; }
+    84.16667% { left: 16%; top: 63%; animation-timing-function: var(--agent-reference-glide); }
+    90.41667% { left: 84%; top: 63%; }
+    100% { left: 84%; top: 63%; opacity: 1; }
   }
   @keyframes agent-department-arrival {
-    40% { scale: 1.04; background: var(--teal-bg); border-color: var(--teal); box-shadow: 0 0 0 6px #0f6e7f24; }
-    to { scale: 1; background: var(--bg); border-color: #1f9d57; box-shadow: 0 2px 6px #1f9d5714; }
+    40% { scale: 1.04; }
+    to { scale: 1; background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  }
+  @keyframes agent-department-ripple {
+    0% { opacity: .55; scale: .45; }
+    100% { opacity: 0; scale: 1.8; }
   }
 }
 
