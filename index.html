@@ -319,12 +319,13 @@ h1.t { font-size: 34px; margin-top: 12px; } h2.t { font-size: 28px; margin-top: 
   .agent-demo.is-playing .agent-node::after { animation-timing-function: step-end; }
 }
 
-.agent-flow-marker, .agent-log-typed { display: none; }
+.agent-flow-marker, .agent-flow-progress, .agent-log-typed { display: none; }
 .agent-demo.has-playback.is-reference-flow :is(.agent-node, .agent-spoke) { opacity: 1; animation: none; }
 .agent-demo.is-reference-flow .agent-canvas { border-color: var(--line); }
-.agent-demo.is-reference-flow .agent-canvas::after {
-  content: ""; position: absolute; inset: auto 0 0; height: 3px;
-  background: var(--teal); transform: scaleX(var(--flow-progress, 0)); transform-origin: left;
+.agent-demo.is-reference-flow .agent-flow-progress {
+  display: block; position: absolute; inset: auto 0 0; height: 3px; pointer-events: none;
+  background: var(--teal); transform: scaleX(0); transform-origin: left;
+  will-change: transform;
 }
 .agent-demo.is-reference-flow :is(.agent-link-dot, .agent-spoke path),
 .agent-demo.is-reference-flow .agent-connection::before,
@@ -333,7 +334,7 @@ h1.t { font-size: 34px; margin-top: 12px; } h2.t { font-size: 28px; margin-top: 
 .agent-demo.is-reference-flow .agent-hub::after { animation: none; }
 .agent-demo.is-reference-flow.is-playing .agent-flow-marker {
   display: grid; place-items: center; position: absolute; z-index: 4;
-  left: var(--flow-x, 50%); top: var(--flow-y, 63%); translate: -50% -50%;
+  left: 0; top: 0; translate: -50% -50%; will-change: transform;
   width: 30px; aspect-ratio: 1; border: 2px solid var(--bg); border-radius: 50%;
   background: var(--teal); color: var(--bg); box-shadow: 0 0 12px #0f6e7f85;
   font-size: 11px; font-weight: 700; pointer-events: none;
@@ -345,12 +346,13 @@ h1.t { font-size: 34px; margin-top: 12px; } h2.t { font-size: 28px; margin-top: 
 .agent-demo.is-reference-flow.is-playing .agent-node::before { animation: none; }
 .agent-demo.is-reference-flow.is-playing .agent-node.is-visited::before { animation: agent-arrival-ripple .9s ease-out forwards; }
 .agent-demo.is-reference-flow.is-playing .agent-node.is-visited::after { opacity: 1; transform: none; }
-.agent-demo.is-reference-flow.is-playing .agent-story > div { animation: none; }
+.agent-demo.is-reference-flow.is-playing .agent-story > div { animation: none; transition: opacity .22s ease-out; }
 .agent-demo.is-reference-flow .agent-story > .is-log-visible { opacity: 1; }
 .agent-demo.is-reference-flow .agent-story dd { display: grid; }
 .agent-demo.is-reference-flow :is(.agent-log-copy, .agent-log-typed) { grid-area: 1 / 1; }
 .agent-demo.is-reference-flow .agent-log-copy { opacity: 0; }
 .agent-demo.is-reference-flow .agent-log-typed { display: block; }
+.agent-log-untyped { visibility: hidden; }
 @keyframes agent-flow-arrival { 40% { scale: 1.04; } }
 @media (prefers-reduced-motion: reduce) {
   .agent-demo.is-reference-flow.is-playing .agent-flow-marker { display: none; }
@@ -981,13 +983,28 @@ details.card[open] p { animation: pop .35s ease; }
     copy.textContent = row.textContent;
     typed.className = "agent-log-typed";
     typed.setAttribute("aria-hidden", "true");
+    var prefix = document.createTextNode("");
+    var suffix = document.createElement("span");
+    suffix.className = "agent-log-untyped";
+    typed.append(prefix, suffix);
     row.replaceChildren(copy, typed);
-    return { row: row.parentElement, copy: copy, typed: typed };
+    return { row: row.parentElement, copy: copy, prefix: prefix, suffix: suffix };
   });
   var agentMarker = productionCanvas.appendChild(document.createElement("span"));
   agentMarker.className = "agent-flow-marker";
   agentMarker.setAttribute("aria-hidden", "true");
   agentMarker.textContent = "AI";
+  var agentProgress = productionCanvas.appendChild(document.createElement("span"));
+  agentProgress.className = "agent-flow-progress";
+  agentProgress.setAttribute("aria-hidden", "true");
+  var canvasWidth = productionCanvas.clientWidth;
+  var canvasHeight = productionCanvas.clientHeight;
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      canvasWidth = productionCanvas.clientWidth;
+      canvasHeight = productionCanvas.clientHeight;
+    }).observe(productionCanvas);
+  }
   var departmentFrame;
 
   function playDepartmentFlow() {
@@ -996,39 +1013,51 @@ details.card[open] p { animation: pop .35s ease; }
       var position = node.parentElement.style;
       return [parseFloat(position.getPropertyValue("--x")), parseFloat(position.getPropertyValue("--y"))];
     }));
-    var starts = [1200, 3700, 6900, 10100];
-    var logStarts = [500, 3700, 11000];
-    var total = logStarts[2] + agentLogs[2].copy.textContent.length * 14 + 250;
+    var firstGlide = 600;
+    var interval = 1650;
+    var glideTime = 900;
+    var logStarts = [400, 2250, firstGlide + (nodes.length - 1) * interval + glideTime + 140];
+    var msPerCharacter = 17;
+    var total = logStarts[2] + agentLogs[2].copy.textContent.length * msPerCharacter + 200;
     var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     nodes.forEach(function (node) { node.classList.remove("is-visited"); });
-    agentLogs.forEach(function (log) {
+    var logs = agentLogs.map(function (log, index) {
+      var text = log.copy.textContent;
       log.row.classList.remove("is-log-visible");
-      log.typed.textContent = "";
+      log.prefix.data = "";
+      log.suffix.textContent = text;
+      return { log: log, text: text, startAt: logStarts[index], shown: 0 };
     });
+    canvasWidth = productionCanvas.clientWidth;
+    canvasHeight = productionCanvas.clientHeight;
 
     var start = performance.now();
+    var visited = 0;
     function draw(now) {
       if (!productionDemo.classList.contains("is-playing")) return;
       var elapsed = Math.max(0, now - start);
-      var x = points[0][0], y = points[0][1], lift = 0;
-      starts.forEach(function (departure, index) {
-        var progress = Math.max(0, Math.min(1, (elapsed - departure) / 750));
-        if (!progress) return;
-        var eased = progress < .5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
-        x = points[index][0] + (points[index + 1][0] - points[index][0]) * eased;
-        y = points[index][1] + (points[index + 1][1] - points[index][1]) * eased;
-        lift = index === 0 ? 24 * eased : 24;
-        if (progress === 1) nodes[index].classList.add("is-visited");
-      });
-      productionCanvas.style.setProperty("--flow-x", x + "%");
-      productionCanvas.style.setProperty("--flow-y", "calc(" + y + "% - " + lift + "px)");
-      productionCanvas.style.setProperty("--flow-progress", Math.min(1, elapsed / total));
-      agentLogs.forEach(function (log, index) {
-        if (elapsed < logStarts[index]) return;
-        log.row.classList.add("is-log-visible");
-        var length = still ? log.copy.textContent.length : Math.floor((elapsed - logStarts[index]) / 14) + 1;
-        var text = log.copy.textContent.slice(0, length);
-        if (text !== log.typed.textContent) log.typed.textContent = text;
+      var phase = Math.min(nodes.length - 1, Math.max(0, Math.floor((elapsed - firstGlide) / interval)));
+      var timeInGlide = elapsed - firstGlide - phase * interval;
+      var progress = Math.max(0, Math.min(1, timeInGlide / glideTime));
+      var completed = phase + (progress === 1 ? 1 : 0);
+      while (visited < completed) nodes[visited++].classList.add("is-visited");
+
+      if (!still) {
+        var eased = progress ** 3 * (progress * (progress * 6 - 15) + 10);
+        var from = points[phase], to = points[phase + 1];
+        var x = (from[0] + (to[0] - from[0]) * eased) * canvasWidth / 100;
+        var y = (from[1] + (to[1] - from[1]) * eased) * canvasHeight / 100 - (phase === 0 ? 24 * eased : 24);
+        agentMarker.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+      }
+      agentProgress.style.transform = "scaleX(" + Math.min(1, elapsed / total) + ")";
+      logs.forEach(function (entry) {
+        if (elapsed < entry.startAt || entry.shown === entry.text.length) return;
+        var count = still ? entry.text.length : Math.min(entry.text.length, Math.floor((elapsed - entry.startAt) / msPerCharacter) + 1);
+        if (count === entry.shown) return;
+        if (entry.shown === 0) entry.log.row.classList.add("is-log-visible");
+        entry.shown = count;
+        entry.log.prefix.data = entry.text.slice(0, count);
+        entry.log.suffix.textContent = entry.text.slice(count);
       });
       if (elapsed < total) departmentFrame = requestAnimationFrame(draw);
     }
