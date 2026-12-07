@@ -318,6 +318,46 @@ h1.t { font-size: 34px; margin-top: 12px; } h2.t { font-size: 28px; margin-top: 
   .agent-demo.is-playing .agent-spoke-signal { animation: none; }
   .agent-demo.is-playing .agent-node::after { animation-timing-function: step-end; }
 }
+
+.agent-flow-marker, .agent-log-typed { display: none; }
+.agent-demo.has-playback.is-reference-flow :is(.agent-node, .agent-spoke) { opacity: 1; animation: none; }
+.agent-demo.is-reference-flow .agent-canvas { border-color: var(--line); }
+.agent-demo.is-reference-flow .agent-canvas::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 3px;
+  background: var(--teal); transform: scaleX(var(--flow-progress, 0)); transform-origin: left;
+}
+.agent-demo.is-reference-flow :is(.agent-link-dot, .agent-spoke path),
+.agent-demo.is-reference-flow .agent-connection::before,
+.agent-demo.is-reference-flow .agent-connection::after,
+.agent-demo.is-reference-flow .agent-node::after,
+.agent-demo.is-reference-flow .agent-hub::after { animation: none; }
+.agent-demo.is-reference-flow.is-playing .agent-flow-marker {
+  display: grid; place-items: center; position: absolute; z-index: 4;
+  left: var(--flow-x, 50%); top: var(--flow-y, 63%); translate: -50% -50%;
+  width: 30px; aspect-ratio: 1; border: 2px solid var(--bg); border-radius: 50%;
+  background: var(--teal); color: var(--bg); box-shadow: 0 0 12px #0f6e7f85;
+  font-size: 11px; font-weight: 700; pointer-events: none;
+}
+.agent-demo.is-reference-flow.is-playing .agent-node.is-visited {
+  background: var(--ink); color: var(--bg); border-color: var(--ink);
+  animation: agent-flow-arrival .55s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+.agent-demo.is-reference-flow.is-playing .agent-node::before { animation: none; }
+.agent-demo.is-reference-flow.is-playing .agent-node.is-visited::before { animation: agent-arrival-ripple .9s ease-out forwards; }
+.agent-demo.is-reference-flow.is-playing .agent-node.is-visited::after { opacity: 1; transform: none; }
+.agent-demo.is-reference-flow.is-playing .agent-story > div { animation: none; }
+.agent-demo.is-reference-flow .agent-story > .is-log-visible { opacity: 1; }
+.agent-demo.is-reference-flow .agent-story dd { display: grid; }
+.agent-demo.is-reference-flow :is(.agent-log-copy, .agent-log-typed) { grid-area: 1 / 1; }
+.agent-demo.is-reference-flow .agent-log-copy { opacity: 0; }
+.agent-demo.is-reference-flow .agent-log-typed { display: block; }
+@keyframes agent-flow-arrival { 40% { scale: 1.04; } }
+@media (prefers-reduced-motion: reduce) {
+  .agent-demo.is-reference-flow.is-playing .agent-flow-marker { display: none; }
+  .agent-demo.is-reference-flow.is-playing .agent-node.is-visited,
+  .agent-demo.is-reference-flow.is-playing .agent-node.is-visited::before { animation: none; }
+}
+
 .agent-node, .agent-hub { position: absolute; transform: translate(-50%, -50%); }
 .agent-node {
   z-index: 2; left: var(--x); top: var(--y); display: grid; place-items: center;
@@ -933,24 +973,88 @@ details.card[open] p { animation: pop .35s ease; }
 
   var productionDemo = document.querySelector(".agent-demo");
   var productionCanvas = productionDemo.querySelector(".agent-canvas");
+
+  var agentLogs = Array.from(productionDemo.querySelectorAll(".agent-story dd"), function (row) {
+    var copy = document.createElement("span");
+    var typed = document.createElement("span");
+    copy.className = "agent-log-copy";
+    copy.textContent = row.textContent;
+    typed.className = "agent-log-typed";
+    typed.setAttribute("aria-hidden", "true");
+    row.replaceChildren(copy, typed);
+    return { row: row.parentElement, copy: copy, typed: typed };
+  });
+  var agentMarker = productionCanvas.appendChild(document.createElement("span"));
+  agentMarker.className = "agent-flow-marker";
+  agentMarker.setAttribute("aria-hidden", "true");
+  agentMarker.textContent = "AI";
+  var departmentFrame;
+
+  function playDepartmentFlow() {
+    var nodes = Array.from(productionCanvas.querySelectorAll(".agent-node"));
+    var points = [[50, 63]].concat(nodes.map(function (node) {
+      var position = node.parentElement.style;
+      return [parseFloat(position.getPropertyValue("--x")), parseFloat(position.getPropertyValue("--y"))];
+    }));
+    var starts = [1200, 3700, 6900, 10100];
+    var logStarts = [500, 3700, 11000];
+    var total = logStarts[2] + agentLogs[2].copy.textContent.length * 14 + 250;
+    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    nodes.forEach(function (node) { node.classList.remove("is-visited"); });
+    agentLogs.forEach(function (log) {
+      log.row.classList.remove("is-log-visible");
+      log.typed.textContent = "";
+    });
+
+    var start = performance.now();
+    function draw(now) {
+      if (!productionDemo.classList.contains("is-playing")) return;
+      var elapsed = Math.max(0, now - start);
+      var x = points[0][0], y = points[0][1], lift = 0;
+      starts.forEach(function (departure, index) {
+        var progress = Math.max(0, Math.min(1, (elapsed - departure) / 750));
+        if (!progress) return;
+        var eased = progress < .5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
+        x = points[index][0] + (points[index + 1][0] - points[index][0]) * eased;
+        y = points[index][1] + (points[index + 1][1] - points[index][1]) * eased;
+        lift = index === 0 ? 24 * eased : 24;
+        if (progress === 1) nodes[index].classList.add("is-visited");
+      });
+      productionCanvas.style.setProperty("--flow-x", x + "%");
+      productionCanvas.style.setProperty("--flow-y", "calc(" + y + "% - " + lift + "px)");
+      productionCanvas.style.setProperty("--flow-progress", Math.min(1, elapsed / total));
+      agentLogs.forEach(function (log, index) {
+        if (elapsed < logStarts[index]) return;
+        log.row.classList.add("is-log-visible");
+        var length = still ? log.copy.textContent.length : Math.floor((elapsed - logStarts[index]) / 14) + 1;
+        var text = log.copy.textContent.slice(0, length);
+        if (text !== log.typed.textContent) log.typed.textContent = text;
+      });
+      if (elapsed < total) departmentFrame = requestAnimationFrame(draw);
+    }
+    draw(start);
+  }
+
   function playAgentWalkthrough() {
+    cancelAnimationFrame(departmentFrame);
     productionDemo.classList.remove("is-playing");
     void productionCanvas.offsetWidth;
     productionDemo.classList.add("is-playing");
+    if (productionDemo.classList.contains("is-reference-flow")) playDepartmentFlow();
   }
   var agentReplay = $("agent-replay");
   agentReplay.hidden = false;
   agentReplay.addEventListener("click", playAgentWalkthrough);
-  productionDemo.classList.add("has-playback");
+  productionDemo.classList.add("has-playback", "is-reference-flow");
   if (window.IntersectionObserver) {
     new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.intersectionRatio >= .75) productionDemo.classList.add("is-playing");
+        if (entry.intersectionRatio >= .75 && !productionDemo.classList.contains("is-playing")) playAgentWalkthrough();
         else if (!entry.isIntersecting) productionDemo.classList.remove("is-playing");
       });
     }, { root: frame, threshold: [0, .75] }).observe(productionCanvas);
   } else {
-    productionDemo.classList.add("is-playing");
+    playAgentWalkthrough();
   }
   var agentExamples = {"order":[["Customer","Stock","Purchasing","Supplier"],"A customer asks for 20 rings on LINE.","The agent creates the order and checks gold stock.","The customer gets a confirmed delivery date."],"follow":[["Design & tooling","Wax & casting","Finishing & QC","Packing & shipping"],"Casting reports a six-hour delay.","The agent rebooks finishing and updates downstream teams.","Quality control and shipping share the revised schedule."],"third":[["Outside workshop","Weighing","Approver","Accounts"],"An outside setter returns 40 pieces and scrap.","The agent weighs the return against what was issued.","A 0.9 g shortfall is flagged for review."],"stock":[["QR scan","Vault","Bench","Purchasing"],"A worker scans a tray moving to Bench 2.","The agent logs 12 diamonds and checks stock levels.","Inventory is updated and a low-stock request is drafted."],"entry":[["Worker","Job card","Production","Metal loss"],"A worker sends a job-card photo on LINE.","The agent reads the item code, weights, and hours.","The confirmed entry and metal loss are recorded."],"inv":[["Supplier","Purchase order","Approver","Ledger"],"A supplier emails a bill.","The agent matches it to the purchase order and routes it for approval.","The approved bill is posted and the sales invoice is sent."]};
   var exampleList = $("agent-example-list");
@@ -972,9 +1076,8 @@ details.card[open] p { animation: pop .35s ease; }
       node.parentElement.style.setProperty("--phase", phase);
       exampleSpokes[index].style.setProperty("--phase", phase);
     });
-    $("agent-trigger").textContent = example[1];
-    $("agent-action").textContent = example[2];
-    $("agent-outcome").textContent = example[3];
+    agentLogs.forEach(function (log, index) { log.copy.textContent = example[index + 1]; });
+    productionDemo.classList.toggle("is-reference-flow", exampleKey === "follow");
     $("agent-production-details").hidden = exampleKey !== "follow";
     productionCanvas.setAttribute("aria-label", "Agent connections for " + title);
     playAgentWalkthrough();
