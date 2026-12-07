@@ -137,6 +137,30 @@ h1.t { font-size: 34px; margin-top: 12px; } h2.t { font-size: 28px; margin-top: 
 .agent-demo { --agent-phase-gap: 600ms; --agent-link-time: 430ms; --agent-ease: cubic-bezier(.35, 0, .24, 1); }
 .agent-spoke, .agent-connection, .agent-activity > li { --phase-start: calc(var(--phase) * var(--agent-phase-gap)); }
 .agent-demo .agent-demo-head { flex-wrap: wrap; padding: 12px 16px; }
+
+.agent-demo-head button[hidden] { display: none; }
+.production-flow { overflow-x: auto; background: radial-gradient(circle, var(--line2) 1px, transparent 1.5px) 0 0 / 16px 16px, var(--canvas); }
+.production-flow svg { display: block; width: 100%; min-width: 640px; }
+.production-flow .flow-edge { fill: none; stroke: #94a3b8; stroke-width: 1.5; }
+.production-flow .flow-node rect { fill: var(--soft); stroke: var(--line2); stroke-width: 1.5; }
+.production-flow .flow-node.p rect { fill: #efecfb; stroke: #9b8fe6; }
+.production-flow .flow-node.t rect { fill: var(--teal-bg); stroke: #6bb5c3; }
+.production-flow .flow-node.o rect { fill: #fdeee6; stroke: #e5a07d; }
+.production-flow .flow-title { font: 600 16px var(--font); fill: var(--ink); }
+.production-flow .flow-note { font: 400 13px var(--font); fill: var(--body); }
+.production-flow .flow-node.is-skipped { opacity: .5; }
+.production-flow .flow-node.is-skipped rect { stroke-dasharray: 4 4; }
+.production-flow .flow-node.is-visited rect { fill: var(--ink); stroke: var(--ink); }
+.production-flow .flow-node.is-visited .flow-title { fill: var(--bg); }
+.production-flow .flow-node.is-visited .flow-note { fill: var(--line); }
+.production-flow .flow-badge { display: none; }
+.production-flow .flow-node.is-visited .flow-badge { display: inline; }
+.production-flow .flow-badge circle, .production-flow .flow-agent circle { fill: var(--teal); stroke: var(--bg); stroke-width: 2; }
+.production-flow .flow-badge text, .production-flow .flow-agent text { font: 700 13px var(--font); fill: var(--bg); }
+.production-flow .flow-agent circle { filter: drop-shadow(0 0 5px var(--teal)); }
+.production-flow .flow-pulse { fill: none; stroke: var(--teal); stroke-width: 2; pointer-events: none; }
+@container (min-width: 1040px) { .agent-workspace { grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr); } }
+
 .agent-demo-head h3 { font-size: 15px; font-weight: 700; }
 @container (min-width: 480px) {
   .agent-choice-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -587,8 +611,13 @@ details.card[open] p { animation: pop .35s ease; }
     <div class="win agent-demo">
       <div class="top agent-demo-head">
         <h3 id="agent-preview-title">Coordinate departments</h3>
-        <span>Agent run</span>
-      </div>    <div class="agent-canvas" role="group" aria-label="Agent connections for Coordinate departments">
+        <span id="agent-run-label" hidden>Agent run</span>
+        <button class="replay" id="production-flow-replay" type="button">Replay</button>
+      </div>
+      <div class="production-flow" id="production-flow" tabindex="0" role="region" aria-label="Scrollable production flow. Text version follows below.">
+        <svg id="production-flow-scene" viewBox="0 0 990 470" aria-hidden="true"></svg>
+      </div>
+      <div class="agent-canvas" hidden role="group" aria-label="Agent connections">
       <svg class="agent-edges" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true">
         <g class="agent-spoke" style="--phase:0"><path d="M500 163.8L290 62.4" vector-effect="non-scaling-stroke"/><path class="agent-spoke-signal" d="M500 163.8L290 62.4" pathLength="1" vector-effect="non-scaling-stroke"/></g>
         <g class="agent-spoke" style="--phase:1"><path d="M500 163.8L710 62.4" vector-effect="non-scaling-stroke"/><path class="agent-spoke-signal" d="M500 163.8L710 62.4" pathLength="1" vector-effect="non-scaling-stroke"/></g>
@@ -898,6 +927,101 @@ details.card[open] p { animation: pop .35s ease; }
     productionDemo.classList.add("is-playing");
   }
   var agentExamples = {"order":[["Customer","Stock","Purchasing","Supplier"],"A customer asks for 20 rings on LINE.","The agent creates the order and checks gold stock.","The customer gets a confirmed delivery date."],"follow":[["Design & tooling","Wax & casting","Finishing & QC","Packing & shipping"],"Casting reports a six-hour delay.","The agent rebooks finishing and updates downstream teams.","Quality control and shipping share the revised schedule."],"third":[["Outside workshop","Weighing","Approver","Accounts"],"An outside setter returns 40 pieces and scrap.","The agent weighs the return against what was issued.","A 0.9 g shortfall is flagged for review."],"stock":[["QR scan","Vault","Bench","Purchasing"],"A worker scans a tray moving to Bench 2.","The agent logs 12 diamonds and checks stock levels.","Inventory is updated and a low-stock request is drafted."],"entry":[["Worker","Job card","Production","Metal loss"],"A worker sends a job-card photo on LINE.","The agent reads the item code, weights, and hours.","The confirmed entry and metal loss are recorded."],"inv":[["Supplier","Purchase order","Approver","Ledger"],"A supplier emails a bill.","The agent matches it to the purchase order and routes it for approval.","The approved bill is posted and the sales invoice is sent."]};
+
+  var flowPanel = $("production-flow");
+  var flowScene = $("production-flow-scene");
+  var flowReplay = $("production-flow-replay");
+  var flowNodes = [];
+  var flowFrame = 0;
+  var flowStarted = false;
+  var flowVisit = [[17, ""], [4, 1], [7, 2], [9, 3], [10, 4], [11, 4], [12, 5], [13, 5], [14, 5]];
+  var flowColumns = [122.5, 367.5, 612.5, 857.5];
+  var flowRows = [39, 129, 229, 329, 429];
+  function flowElement(tag, attrs, parent, value) {
+    var node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.keys(attrs).forEach(function (key) { node.setAttribute(key, attrs[key]); });
+    if (value !== undefined) node.textContent = value;
+    parent.appendChild(node);
+    return node;
+  }
+  var flowArrow = flowElement("marker", { id: "flow-arrow", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto" }, flowElement("defs", {}, flowScene));
+  flowElement("path", { d: "M0 0L10 5L0 10z", fill: "#94a3b8" }, flowArrow);
+  var flowEdges = ["M122.5 70V98", "M225.0 129.0H265.0", "M470.0 129.0H510.0", "M715.0 129.0H755.0", "M612.5 70V86H857.5V98", "M960.0 39.0H978V229.0H960.0", "M857.5 160V198", "M755.0 229.0H715.0", "M510.0 229.0H470.0", "M265.0 229.0H225.0", "M122.5 260V298", "M225.0 329.0H265.0", "M470.0 329.0H510.0", "M715.0 329.0H755.0", "M857.5 360V398", "M755.0 429.0H715.0", "M510.0 429.0H470.0"];
+  flowEdges.forEach(function (d) {
+    flowElement("path", { d: d, class: "flow-edge", "marker-end": "url(#flow-arrow)" }, flowScene);
+  });
+  var flowDepartments = [[0, 1, "CAD", "3D design", "p"], [1, 1, "3D printing", "1 wax pc per SKU", "p"], [2, 1, "Master model", "Silver / brass", "p"], [3, 1, "Rubber mold", "From master", "p"], [3, 2, "Wax injection", "~100 wax pcs", "t"], [2, 2, "Wax setting", "Before tree", "t"], [1, 2, "Wax tree", "Assemble", "t"], [0, 2, "Casting", "Cast + post-cast", "t"], [0, 3, "Tree cutting", "Cut from tree", "t"], [1, 3, "Finishing", "Filing, tumbling, polish", "o"], [2, 3, "Stone setting", "Stones, diamonds", "o"], [3, 3, "Plating", "Color, rhodium", "o"], [3, 4, "QC", "Quality check", "o"], [2, 4, "Pack + tag", "Final prep", "o"], [1, 4, "Shipping", "To customer", "o"], [0, 0, "New SKU", "Start at step 1", "g"], [2, 0, "Master exists", "Start at step 4", "g"], [3, 0, "Rubber exists", "Reorder: step 5", "g"]];
+  flowDepartments.forEach(function (department, index) {
+    var x = flowColumns[department[0]], y = flowRows[department[1]];
+    var node = flowElement("g", { class: "flow-node " + department[4], transform: "translate(" + x + " " + y + ")" }, flowScene);
+    flowElement("rect", { x: -102.5, y: -31, width: 205, height: 62, rx: 11 }, node);
+    var label = (index < 15 ? (index + 1) + ". " : "") + department[2];
+    flowElement("text", { class: "flow-title", y: -3, "text-anchor": "middle" }, node, label);
+    flowElement("text", { class: "flow-note", y: 16, "text-anchor": "middle" }, node, department[3]);
+    var badge = flowElement("g", { class: "flow-badge", transform: "translate(98 -29)" }, node);
+    flowElement("circle", { r: 12 }, badge);
+    var number = flowElement("text", { y: 4.5, "text-anchor": "middle" }, badge);
+    if (index >= 15) badge.remove();
+    flowNodes.push({ node: node, number: number, x: x, y: y });
+  });
+  var flowPulse = flowElement("circle", { class: "flow-pulse", opacity: 0 }, flowScene);
+  var flowAgent = flowElement("g", { class: "flow-agent", transform: "translate(763.5 10)" }, flowScene);
+  flowElement("circle", { r: 16 }, flowAgent);
+  flowElement("text", { y: 4.5, "text-anchor": "middle" }, flowAgent, "AI");
+
+  function playProductionFlow() {
+    cancelAnimationFrame(flowFrame);
+    flowStarted = true;
+    flowNodes.forEach(function (point, index) {
+      point.node.classList.remove("is-visited");
+      point.node.classList.toggle("is-skipped", index < 4);
+    });
+    var stepTime = 1020;
+    var previousStep = -1;
+    function draw(elapsed) {
+      var last = flowVisit.length - 1;
+      var step = Math.min(last, Math.floor(elapsed / stepTime));
+      for (var visited = previousStep + 1; visited <= step; visited++) {
+        var point = flowNodes[flowVisit[visited][0]];
+        point.node.classList.add("is-visited");
+        point.number.textContent = flowVisit[visited][1];
+      }
+      previousStep = step;
+      var from = flowNodes[flowVisit[step][0]];
+      var to = flowNodes[flowVisit[Math.min(step + 1, last)][0]];
+      var phase = (elapsed - step * stepTime) / stepTime;
+      var travel = Math.max(0, Math.min(1, (phase - .27) / .73));
+      var eased = travel * travel * (3 - 2 * travel);
+      var x = from.x + (to.x - from.x) * eased - 94;
+      var y = from.y + (to.y - from.y) * eased - 29;
+      flowAgent.setAttribute("transform", "translate(" + x + " " + y + ")");
+      flowPulse.setAttribute("cx", from.x);
+      flowPulse.setAttribute("cy", from.y);
+      flowPulse.setAttribute("r", 28 + 64 * phase);
+      flowPulse.setAttribute("opacity", Math.max(0, .65 - 2 * phase));
+    }
+    if (reduce) { draw(flowVisit.length * stepTime); return; }
+    draw(0);
+    var startedAt;
+    function tick(now) {
+      if (startedAt === undefined) startedAt = now;
+      var elapsed = now - startedAt;
+      draw(elapsed);
+      if (elapsed < (flowVisit.length - .5) * stepTime) flowFrame = requestAnimationFrame(tick);
+    }
+    flowFrame = requestAnimationFrame(tick);
+  }
+  flowReplay.addEventListener("click", playProductionFlow);
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function (entries, observer) {
+      if (!entries[0].isIntersecting) return;
+      observer.disconnect();
+      if (!flowStarted) playProductionFlow();
+    }, { root: frame, threshold: .25 }).observe(flowPanel);
+  } else {
+    playProductionFlow();
+  }
+
   var exampleList = $("agent-example-list");
   var exampleNodes = productionCanvas.querySelectorAll(".agent-node");
   exampleList.addEventListener("click", function (event) {
@@ -913,7 +1037,14 @@ details.card[open] p { animation: pop .35s ease; }
     $("agent-trigger").textContent = example[1];
     $("agent-action").textContent = example[2];
     $("agent-outcome").textContent = example[3];
-    $("agent-production-details").hidden = exampleKey !== "follow";
+    var isProduction = exampleKey === "follow";
+    $("agent-production-details").hidden = !isProduction;
+    flowPanel.hidden = !isProduction;
+    flowReplay.hidden = !isProduction;
+    $("agent-run-label").hidden = isProduction;
+    productionCanvas.hidden = isProduction;
+    if (isProduction) playProductionFlow();
+    else cancelAnimationFrame(flowFrame);
     productionCanvas.setAttribute("aria-label", "Agent connections for " + title);
     productionDemo.classList.remove("is-playing");
     void productionCanvas.offsetWidth;
