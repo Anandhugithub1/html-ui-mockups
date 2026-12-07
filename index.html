@@ -135,7 +135,7 @@ h1.t { font-size: 34px; margin-top: 12px; } h2.t { font-size: 28px; margin-top: 
 .agent-choice-group strong { font-size: 14px; font-weight: 650; }
 .agent-choice-group button span { color: var(--body); font-size: 13px; line-height: 1.35; }
 .agent-demo { --agent-phase-gap: 2100ms; --agent-link-time: 750ms; --agent-ease: cubic-bezier(.45, 0, .55, 1); }
-.agent-spoke, .agent-connection, .agent-activity > li { --phase-start: calc(500ms + var(--phase) * var(--agent-phase-gap)); }
+.agent-spoke, .agent-connection { --phase-start: calc(500ms + var(--phase) * var(--agent-phase-gap)); }
 .agent-demo .agent-demo-head { flex-wrap: wrap; padding: 12px 16px; }
 .agent-demo-head h3 { font-size: 15px; font-weight: 700; }
 .agent-demo-meta { display: flex; align-items: center; gap: 10px; }
@@ -160,34 +160,6 @@ h1.t { font-size: 34px; margin-top: 12px; } h2.t { font-size: 28px; margin-top: 
 .agent-story > div:nth-child(2) dt { background: var(--teal-bg); color: var(--teal-d); }
 .agent-story > div:last-child dt { background: transparent; color: inherit; }
 .agent-story dd { font-size: 14px; }
-.agent-production-details { border-top: 1px solid var(--line); }
-.agent-production-details summary { padding: 11px 16px; color: var(--teal-d); font-size: 14px; font-weight: 650; cursor: pointer; }
-
-.agent-activity { margin: 0; padding: 0; list-style: none; }
-.agent-activity > li { display: flex; align-items: baseline; gap: 10px; padding: 8px 16px; border-bottom: 1px solid var(--line); }
-.agent-activity > li > span {
-  flex: none; min-width: 72px; padding: 3px 7px; border-radius: 999px; background: #eaf0f5;
-  color: #42566c; text-align: center; font-size: 12px; font-weight: 650;
-}
-.agent-activity .is-agent { background: var(--teal-bg); color: var(--teal-d); }
-.agent-step-details, .agent-routes-detail {
-  flex: 1; min-width: 0; display: grid; gap: 5px 18px; margin: 0;
-  color: var(--body); font-size: 14px; line-height: 1.4;
-}
-.agent-step-details { padding-inline-start: 1.7em; }
-.agent-step-details li::marker { color: var(--faint); font-variant-numeric: tabular-nums; }
-.agent-routes-detail { padding: 0; list-style: none; }
-.agent-activity :is(.agent-step-details, .agent-routes-detail) strong { color: var(--ink); font-weight: 650; }
-@container (min-width: 720px) {
-  .agent-step-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .agent-routes-detail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-@container (min-width: 1040px) {
-  .agent-step-details { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-.agent-demo.is-playing .agent-activity > li[style] { animation: agent-log-update 1.16s calc(var(--phase-start) + 250ms) var(--agent-ease) both; }
-@keyframes agent-log-update { 24%, 73% { background: #eef7f9; } }
 .agent-canvas {
   position: relative; height: clamp(202px, 38cqw, 250px); border-bottom: 3px solid #0f6e7f;
   background: radial-gradient(circle, #cfdbe5 1px, transparent 1.25px) 0 0 / 18px 18px, linear-gradient(#f9fbfd, #f1f6f9);
@@ -314,7 +286,6 @@ h1.t { font-size: 34px; margin-top: 12px; } h2.t { font-size: 28px; margin-top: 
   .agent-demo { --agent-reveal-rise: 0px; }
   .agent-demo.is-playing .agent-node { animation-name: agent-fade-up, agent-production-check-still; }
   .agent-demo .agent-orbit { animation: none; }
-  .agent-demo.is-playing .agent-activity > li[style] { animation: none; }
   .agent-demo.is-playing .agent-spoke-signal { animation: none; }
   .agent-demo.is-playing .agent-node::after { animation-timing-function: step-end; }
 }
@@ -702,60 +673,12 @@ details.card[open] p { animation: pop .35s ease; }
       <div class="agent-hub">Agent<span class="agent-orbit" aria-hidden="true"></span></div>
     </div>
     <dl class="agent-story" aria-live="polite" aria-atomic="true">
-      <div><dt>What happened</dt><dd id="agent-trigger">Casting reports a six-hour delay.</dd></div>
-      <div><dt>Agent action</dt><dd id="agent-action">The agent rebooks finishing and updates downstream teams.</dd></div>
-      <div><dt>Result</dt><dd id="agent-outcome">Quality control and shipping share the revised schedule.</dd></div>
+      <div><dt>Step 1</dt><dd>Casting reports a six-hour delay.</dd></div>
+      <div><dt>Step 2</dt><dd>The agent checks which departments the delay affects.</dd></div>
+      <div><dt>Step 3</dt><dd>The agent rebooks finishing.</dd></div>
+      <div><dt>Step 4</dt><dd>The agent updates quality control and shipping.</dd></div>
+      <div><dt>5. Result</dt><dd>Quality control and shipping share the revised schedule.</dd></div>
     </dl>
-    <details class="agent-production-details" id="agent-production-details">
-      <summary>All 15 production steps and starting routes</summary>
-
-    <ul class="agent-activity" role="list" aria-label="Production activity and starting routes">
-      <li>
-        <span>Routing</span>
-        <ul class="agent-routes-detail" role="list" aria-label="Starting routes">
-          <li><strong>New SKU</strong><span> · Step 1, CAD</span></li>
-          <li><strong>Master exists</strong><span> · Step 4, rubber mold</span></li>
-          <li><strong>Rubber mold exists</strong><span> · Step 5, wax injection (reorder)</span></li>
-        </ul>
-      </li>
-      <li style="--phase:0">
-        <span class="is-agent">Design</span>
-        <ol class="agent-step-details" start="1" aria-label="Design steps">
-          <li><strong>CAD</strong><span> · 3D design</span></li>
-          <li><strong>3D printing</strong><span> · One wax print per SKU</span></li>
-          <li><strong>Master model</strong><span> · Silver or brass</span></li>
-          <li><strong>Rubber mold</strong><span> · From the master</span></li>
-        </ol>
-      </li>
-      <li style="--phase:1">
-        <span>Casting</span>
-        <ol class="agent-step-details" start="5" aria-label="Casting steps">
-          <li><strong>Wax injection</strong><span> · About 100 wax pieces</span></li>
-          <li><strong>Wax setting</strong><span> · Prepare wax pieces</span></li>
-          <li><strong>Wax tree</strong><span> · Assemble wax pieces</span></li>
-          <li><strong>Casting</strong><span> · Cast and clean</span></li>
-          <li><strong>Tree cutting</strong><span> · Separate the cast pieces</span></li>
-        </ol>
-      </li>
-      <li style="--phase:2">
-        <span class="is-agent">Finishing</span>
-        <ol class="agent-step-details" start="10" aria-label="Finishing steps">
-          <li><strong>Finishing</strong><span> · File, tumble, pre-polish, polish</span></li>
-          <li><strong>Stone setting</strong><span> · Set stones and diamonds</span></li>
-          <li><strong>Plating</strong><span> · Color or rhodium finish</span></li>
-          <li><strong>Quality control</strong><span> · Inspect finished pieces</span></li>
-        </ol>
-      </li>
-      <li style="--phase:3">
-        <span>Dispatch</span>
-        <ol class="agent-step-details" start="14" aria-label="Dispatch steps">
-          <li><strong>Packing &amp; tagging</strong><span> · Prepare for dispatch</span></li>
-          <li><strong>Shipping</strong><span> · Send to the customer</span></li>
-        </ol>
-      </li>
-    </ul>
-
-    </details>
     </div>
   </section>
 </div></section>
@@ -1019,9 +942,10 @@ details.card[open] p { animation: pop .35s ease; }
     var firstGlide = 600;
     var interval = 1650;
     var glideTime = 900;
-    var logStarts = [400, 2250, firstGlide + (nodes.length - 1) * interval + glideTime + 140];
+    var resultIndex = agentLogs.length - 1;
+    var resultStarts = firstGlide + (nodes.length - 1) * interval + glideTime + 140;
     var msPerCharacter = 17;
-    var total = logStarts[2] + agentLogs[2].copy.textContent.length * msPerCharacter + 200;
+    var total = resultStarts + agentLogs[resultIndex].copy.textContent.length * msPerCharacter + 200;
     var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     nodes.forEach(function (node) { node.classList.remove("is-visited"); });
     var logs = agentLogs.map(function (log, index) {
@@ -1029,7 +953,8 @@ details.card[open] p { animation: pop .35s ease; }
       log.row.classList.remove("is-log-visible");
       log.prefix.data = "";
       log.suffix.textContent = text;
-      return { log: log, text: text, startAt: logStarts[index], shown: 0 };
+      var startAt = index === resultIndex ? resultStarts : firstGlide + index * interval - (index === 0 ? 200 : 0);
+      return { log: log, text: text, startAt: startAt, shown: 0 };
     });
     canvasWidth = productionCanvas.clientWidth;
     canvasHeight = productionCanvas.clientHeight;
@@ -1088,7 +1013,68 @@ details.card[open] p { animation: pop .35s ease; }
   } else {
     playAgentWalkthrough();
   }
-  var agentExamples = {"order":[["Customer","Stock","Purchasing","Supplier"],"A customer asks for 20 rings on LINE.","The agent creates the order and checks gold stock.","The customer gets a confirmed delivery date."],"follow":[["Design & tooling","Wax & casting","Finishing & QC","Packing & shipping"],"Casting reports a six-hour delay.","The agent rebooks finishing and updates downstream teams.","Quality control and shipping share the revised schedule."],"third":[["Outside workshop","Weighing","Approver","Accounts"],"An outside setter returns 40 pieces and scrap.","The agent weighs the return against what was issued.","A 0.9 g shortfall is flagged for review."],"stock":[["QR scan","Vault","Bench","Purchasing"],"A worker scans a tray moving to Bench 2.","The agent logs 12 diamonds and checks stock levels.","Inventory is updated and a low-stock request is drafted."],"entry":[["Worker","Job card","Production","Metal loss"],"A worker sends a job-card photo on LINE.","The agent reads the item code, weights, and hours.","The confirmed entry and metal loss are recorded."],"inv":[["Supplier","Purchase order","Approver","Ledger"],"A supplier emails a bill.","The agent matches it to the purchase order and routes it for approval.","The approved bill is posted and the sales invoice is sent."]};
+  var agentExamples = {
+    order: {
+      nodes: ["Customer", "Stock", "Purchasing", "Supplier"],
+      steps: [
+        "A customer asks for 20 rings on LINE.",
+        "The agent creates the order.",
+        "The agent checks whether enough gold is in stock.",
+        "The agent follows up with the supplier for a delivery date.",
+        "The customer gets a confirmed delivery date."
+      ]
+    },
+    follow: {
+      nodes: ["Design & tooling", "Wax & casting", "Finishing & QC", "Packing & shipping"],
+      steps: [
+        "Casting reports a six-hour delay.",
+        "The agent checks which departments the delay affects.",
+        "The agent rebooks finishing.",
+        "The agent updates quality control and shipping.",
+        "Quality control and shipping share the revised schedule."
+      ]
+    },
+    third: {
+      nodes: ["Outside workshop", "Weighing", "Approver", "Accounts"],
+      steps: [
+        "An outside setter returns 40 pieces and scrap.",
+        "The agent records the returned pieces and scrap.",
+        "The agent weighs the return against what was issued.",
+        "The agent sends the discrepancy for review.",
+        "A 0.9 g shortfall is flagged for review."
+      ]
+    },
+    stock: {
+      nodes: ["QR scan", "Vault", "Bench", "Purchasing"],
+      steps: [
+        "A worker scans a tray moving to Bench 2.",
+        "The agent records the tray movement.",
+        "The agent logs 12 diamonds and checks stock levels.",
+        "The agent drafts a request to replenish low stock.",
+        "Inventory is updated and a low-stock request is drafted."
+      ]
+    },
+    entry: {
+      nodes: ["Worker", "Job card", "Production", "Metal loss"],
+      steps: [
+        "A worker sends a job-card photo on LINE.",
+        "The agent reads the item code from the job card.",
+        "The agent extracts the reported weights and hours.",
+        "The agent confirms the figures before posting the entry.",
+        "The confirmed entry and metal loss are recorded."
+      ]
+    },
+    inv: {
+      nodes: ["Supplier", "Purchase order", "Approver", "Ledger"],
+      steps: [
+        "A supplier emails a bill.",
+        "The agent matches the bill to the purchase order.",
+        "The agent routes the matched bill for approval.",
+        "The agent prepares the approved bill and sales invoice for posting.",
+        "The approved bill is posted and the sales invoice is sent."
+      ]
+    }
+  };
   var exampleList = $("agent-example-list");
   var exampleNodes = productionCanvas.querySelectorAll(".agent-node");
   var exampleSpokes = productionCanvas.querySelectorAll(".agent-spoke");
@@ -1104,12 +1090,11 @@ details.card[open] p { animation: pop .35s ease; }
     var slotOrder = exampleKey === "entry" ? [1, 3, 0, 2] : [0, 1, 2, 3];
     exampleNodes.forEach(function (node, index) {
       var phase = slotOrder[index];
-      node.textContent = example[0][phase];
+      node.textContent = example.nodes[phase];
       node.parentElement.style.setProperty("--phase", phase);
       exampleSpokes[index].style.setProperty("--phase", phase);
     });
-    agentLogs.forEach(function (log, index) { log.copy.textContent = example[index + 1]; });
-    $("agent-production-details").hidden = exampleKey !== "follow";
+    agentLogs.forEach(function (log, index) { log.copy.textContent = example.steps[index]; });
     productionCanvas.setAttribute("aria-label", "Agent connections for " + title);
     playAgentWalkthrough();
     if (event.detail && getComputedStyle(exampleList.closest(".agent-workspace")).gridTemplateColumns.split(" ").length === 1) {
