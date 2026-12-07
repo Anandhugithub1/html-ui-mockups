@@ -285,6 +285,24 @@ h1.t { font-size: 34px; margin-top: 12px; } h2.t { font-size: 28px; margin-top: 
   to { scale: 1; background: var(--bg); border-color: #1f9d57; box-shadow: 0 2px 6px #1f9d5714; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .agent-demo.has-playback :is(.agent-node, .agent-spoke, .agent-story > div) { opacity: 0; }
+  .agent-demo.is-playing .agent-spoke { animation: agent-fade-up .35s var(--phase-start) ease-out both; }
+  .agent-demo.is-playing .agent-node {
+    animation: agent-fade-up .35s var(--phase-start) ease-out both,
+      agent-production-check .55s calc(var(--phase-start) + 1s) cubic-bezier(.2, 1.6, .4, 1) both;
+  }
+  .agent-demo.is-playing .agent-story > div {
+    animation: agent-fade-up .4s calc(1750ms + var(--story-phase, 0) * var(--agent-phase-gap)) ease-out both;
+  }
+  .agent-story > div:nth-child(2) { --story-phase: 1; }
+  .agent-story > div:last-child { --story-phase: 3; }
+  @keyframes agent-fade-up {
+    from { opacity: 0; translate: 0 7px; }
+    to { opacity: 1; translate: 0; }
+  }
+}
+
 @keyframes agent-production-check-still { to { border-color: #1f9d57; } }
 @keyframes agent-production-badge { to { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) {
@@ -911,6 +929,7 @@ details.card[open] p { animation: pop .35s ease; }
 
   var productionDemo = document.querySelector(".agent-demo");
   var productionCanvas = productionDemo.querySelector(".agent-canvas");
+  productionDemo.classList.add("has-playback");
   if (window.IntersectionObserver) {
     new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
