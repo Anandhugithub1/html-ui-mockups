@@ -1005,10 +1005,13 @@ details.card[open] p { animation: pop .35s ease; }
       canvasHeight = productionCanvas.clientHeight;
     }).observe(productionCanvas);
   }
-  var departmentFrame;
+  var agentPlaybackFrame;
 
-  function playDepartmentFlow() {
-    var nodes = Array.from(productionCanvas.querySelectorAll(".agent-node"));
+  function playAgentFlow() {
+    var nodes = Array.from(productionCanvas.querySelectorAll(".agent-node")).sort(function (a, b) {
+      return Number(a.parentElement.style.getPropertyValue("--phase")) -
+        Number(b.parentElement.style.getPropertyValue("--phase"));
+    });
     var points = [[50, 63]].concat(nodes.map(function (node) {
       var position = node.parentElement.style;
       return [parseFloat(position.getPropertyValue("--x")), parseFloat(position.getPropertyValue("--y"))];
@@ -1059,17 +1062,17 @@ details.card[open] p { animation: pop .35s ease; }
         entry.log.prefix.data = entry.text.slice(0, count);
         entry.log.suffix.textContent = entry.text.slice(count);
       });
-      if (elapsed < total) departmentFrame = requestAnimationFrame(draw);
+      if (elapsed < total) agentPlaybackFrame = requestAnimationFrame(draw);
     }
     draw(start);
   }
 
   function playAgentWalkthrough() {
-    cancelAnimationFrame(departmentFrame);
+    cancelAnimationFrame(agentPlaybackFrame);
     productionDemo.classList.remove("is-playing");
     void productionCanvas.offsetWidth;
     productionDemo.classList.add("is-playing");
-    if (productionDemo.classList.contains("is-reference-flow")) playDepartmentFlow();
+    playAgentFlow();
   }
   var agentReplay = $("agent-replay");
   agentReplay.hidden = false;
@@ -1106,7 +1109,6 @@ details.card[open] p { animation: pop .35s ease; }
       exampleSpokes[index].style.setProperty("--phase", phase);
     });
     agentLogs.forEach(function (log, index) { log.copy.textContent = example[index + 1]; });
-    productionDemo.classList.toggle("is-reference-flow", exampleKey === "follow");
     $("agent-production-details").hidden = exampleKey !== "follow";
     productionCanvas.setAttribute("aria-label", "Agent connections for " + title);
     playAgentWalkthrough();
