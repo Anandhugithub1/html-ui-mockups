@@ -119,232 +119,55 @@ h1.t { font-size: 34px; margin-top: 12px; } h2.t { font-size: 28px; margin-top: 
 .chiprow .lb { font-size: 12px; color: var(--faint); }
 
 /* agents */
-.agent-workspace { display: grid; gap: 26px; align-items: start; }
-.agent-selector { container-type: inline-size; min-width: 0; }
-.agent-preview { container: agent-preview / inline-size; min-width: 0; scroll-margin-block: 74px 16px; }
-.agent-choice-groups { display: grid; gap: 15px; margin-top: 24px; }
-.agent-choice-group { display: grid; gap: 6px; align-content: start; min-width: 0; }
-.agent-choice-group h3 { margin-bottom: 2px; color: var(--body); font-size: 14px; font-weight: 500; }
-.agent-choice-group button {
-  display: grid; gap: 4px; min-width: 0; min-height: 64px; padding: 10px 13px;
-  border: 1px solid var(--line); border-radius: 9px; background: var(--bg); text-align: start;
-  transition: border-color .16s ease, background-color .16s ease;
-}
-.agent-choice-group button:is(:hover, [aria-pressed="true"]) { border-color: var(--teal); }
-.agent-choice-group button[aria-pressed="true"] { background: var(--teal-bg); }
-.agent-choice-group strong { font-size: 14px; font-weight: 650; }
-.agent-choice-group button span { color: var(--body); font-size: 13px; line-height: 1.35; }
-.agent-demo { --agent-phase-gap: 2100ms; --agent-link-time: 750ms; --agent-ease: cubic-bezier(.45, 0, .55, 1); }
-.agent-spoke, .agent-connection { --phase-start: calc(500ms + var(--phase) * var(--agent-phase-gap)); }
-.agent-demo .agent-demo-head { flex-wrap: wrap; padding: 12px 16px; }
-.agent-demo-head h3 { font-size: 15px; font-weight: 700; }
-.agent-demo-meta { display: flex; align-items: center; gap: 10px; }
-@container (min-width: 480px) {
-  .agent-choice-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@container (min-width: 900px) {
-  .agent-workspace { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px; }
-}
-@media (prefers-reduced-motion: reduce) { .agent-choice-group button { transition: none; } }
+.agents { display: grid; gap: 20px; margin-top: 28px; align-items: start; }
+.jobs { display: grid; gap: 20px; }
+.scene svg { max-width: 720px; margin: 0 auto; }
+.scn { display: flex; flex-wrap: wrap; gap: 6px; }
+.scn button { text-align: left; border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 10px 14px; min-height: 44px; font-size: 14px; font-weight: 500; color: var(--body); transition: border-color .15s; }
+.scn button:hover { border-color: var(--teal); }
+.scn button[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-bg); color: var(--ink); }
+.scn button small { display: none; font-weight: 400; color: var(--faint); font-size: 13px; margin-top: 2px; }
+.step { display: flex; align-items: flex-start; gap: 12px; padding: 13px 16px; border-bottom: 1px solid #eef2f6; font-size: 14px; opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; }
+.step:last-child { border-bottom: 0; } .step.on { opacity: 1; transform: none; }
+.step .who { flex: 0 0 84px; font-size: 12px; font-weight: 500; padding: 3px 0; border-radius: 999px; text-align: center; background: var(--slate-bg); color: var(--slate); }
+.step .who.ai { background: var(--teal-bg); color: var(--teal-d); }
+.step .tx { flex: 1 1 0; min-width: 0; }
+.outcome { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: var(--green-bg); color: var(--green); font-size: 14px; font-weight: 500; border-top: 1px solid var(--line); }
+.outcome.pop { animation: pop .5s ease; }
+.okck { stroke-dasharray: 26; stroke-dashoffset: 26; animation: draw .5s .15s ease forwards; }
+.prog { height: 3px; background: var(--line); } .prog i { display: block; height: 100%; width: 0; background: var(--teal); }
 
-.agent-story { display: grid; gap: 0; margin: 0; }
-.agent-story > div {
-  display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; align-items: center;
-  min-height: 48px; padding: 10px 16px; border-bottom: 1px solid var(--line);
-}
-.agent-story > div:last-child { border: 0; background: var(--green-bg); color: var(--green); }
-.agent-story dt {
-  border-radius: 999px; background: var(--slate-bg); padding: 3px 5px;
-  color: var(--slate); font-size: 12px; font-weight: 650; text-align: center;
-}
-.agent-story > div:nth-child(2) dt { background: var(--teal-bg); color: var(--teal-d); }
-.agent-story > div:last-child dt { background: transparent; color: inherit; }
-.agent-story dd { font-size: 14px; }
-.agent-canvas {
-  position: relative; height: clamp(202px, 38cqw, 250px); border-bottom: 3px solid #0f6e7f;
-  background: radial-gradient(circle, #cfdbe5 1px, transparent 1.25px) 0 0 / 18px 18px, linear-gradient(#f9fbfd, #f1f6f9);
-  overflow: hidden; contain: layout paint;
-}
-.agent-hub {
-  z-index: 2; left: 50%; top: 63%;
-  display: grid; place-items: center; width: clamp(60px, 13cqw, 84px); aspect-ratio: 1; border-radius: 50%;
-  color: #fff; background: var(--ink); font-size: clamp(14px, 3cqw, 17px); font-weight: 600;
-  box-shadow: 0 0 13px #0f6e7f48; backface-visibility: hidden;
-}
-.agent-hub::before, .agent-hub::after {
-  content: ""; position: absolute; border-radius: 50%; pointer-events: none;
-}
-.agent-hub::before { inset: -12px; border: 1px dashed #0f6e7f7a; }
-.agent-hub::after { inset: 0; opacity: 0; box-shadow: 0 0 20px 7px #0f6e7f48; will-change: opacity, transform; }
-.agent-orbit {
-  position: absolute; z-index: 1; inset: -12px; border-radius: 50%; pointer-events: none;
-  opacity: 1; transform: rotate(-28deg); will-change: transform; backface-visibility: hidden;
-  animation: agent-orbit-turn 9s linear infinite;
-}
-.agent-orbit::before, .agent-orbit::after {
-  content: ""; position: absolute; border-radius: 50%; transform: translate(-50%, -50%);
-}
-.agent-orbit::before {
-  top: 0; left: 50%; width: 8px; height: 8px; background: var(--teal); box-shadow: 0 0 7px #0f6e7f48;
-}
-.agent-orbit::after {
-  top: 86%; left: 15%; width: 6px; height: 6px; background: #c8a24a; box-shadow: 0 0 6px #c8a24a40;
-}
-@keyframes agent-orbit-turn {
-  from { transform: rotate(-28deg); }
-  to { transform: rotate(332deg); }
-}
-
-.agent-spoke path { fill: none; stroke: #b9c7d3; stroke-width: 2; stroke-dasharray: 4 6; stroke-linecap: round; }
-.agent-demo.is-playing .agent-spoke path:first-child { animation: agent-dash-flow 1.2s linear infinite; }
-@keyframes agent-dash-flow { to { stroke-dashoffset: -20; } }
-.agent-spoke .agent-spoke-signal { stroke: var(--teal); stroke-width: 2.6; stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; opacity: 0; will-change: stroke-dashoffset, opacity; }
-.agent-demo.is-playing .agent-spoke-signal { animation: agent-production-link var(--agent-link-time) calc(var(--phase-start) + 250ms) var(--agent-ease) both; }
-.agent-demo.is-playing .agent-hub::after { animation: agent-production-pulse calc(4 * var(--agent-phase-gap)) ease-in-out infinite; }
-.agent-demo.is-playing .agent-node { animation: agent-production-check .55s calc(var(--phase-start) + 1s) cubic-bezier(.2, 1.6, .4, 1) both; }
-.agent-node::after {
-  content: ""; position: absolute; top: -7px; right: -6px; width: 20px; height: 20px; border-radius: 50%;
-  background: #1f9d57 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8 2.5 2.5L12 5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat;
-  opacity: 0; transform: scale(.55); will-change: opacity, transform;
-}
-.agent-demo.is-playing .agent-node::after { animation: agent-production-badge .3s calc(var(--phase-start) + 1.25s) cubic-bezier(.34, 1.56, .64, 1) both; }
-.agent-connection { display: contents; }
-.agent-link-dot, .agent-connection::before, .agent-connection::after {
-  position: absolute; z-index: 1; left: 50%; top: 63%; width: 10px; aspect-ratio: 1;
-  translate: -50% -50%; border-radius: 50%; background: var(--teal); opacity: 0;
-  pointer-events: none; --trail-delay: 0ms; --trail-opacity: 1;
-}
-.agent-link-dot { box-shadow: 0 0 8px #0f6e7f8c; }
-.agent-connection::before, .agent-connection::after { content: ""; }
-.agent-connection::before { width: 7px; --trail-delay: 52ms; --trail-opacity: .5; }
-.agent-connection::after { width: 4px; --trail-delay: 105ms; --trail-opacity: .25; }
-.agent-demo.is-playing .agent-link-dot,
-.agent-demo.is-playing .agent-connection::before,
-.agent-demo.is-playing .agent-connection::after {
-  animation: agent-link-dot-travel var(--agent-link-time) calc(var(--phase-start) + 250ms + var(--trail-delay)) var(--agent-ease) both;
-}
-.agent-workspace:has([data-example="entry"][aria-pressed="true"]) .agent-connection:nth-of-type(3) .agent-link-dot,
-.agent-workspace:has([data-example="entry"][aria-pressed="true"]) .agent-connection:nth-of-type(3)::before,
-.agent-workspace:has([data-example="entry"][aria-pressed="true"]) .agent-connection:nth-of-type(3)::after,
-.agent-workspace:has([data-example="entry"][aria-pressed="true"]) .agent-spoke:nth-child(3) .agent-spoke-signal {
-  animation-direction: reverse;
-}
-@keyframes agent-link-dot-travel {
-  15%, 83% { opacity: var(--trail-opacity); }
-  to { left: var(--x); top: var(--y); opacity: 0; }
-}
-.agent-demo.is-playing .agent-node::before {
-  content: ""; position: absolute; left: 50%; top: 50%; width: 38px; aspect-ratio: 1;
-  border: 2px solid var(--teal); border-radius: 50%; opacity: 0;
-  translate: -50% -50%; pointer-events: none;
-  animation: agent-arrival-ripple .9s calc(var(--phase-start) + 1s) ease-out forwards;
-}
-@keyframes agent-arrival-ripple {
-  from { opacity: .5; scale: .6; }
-  to { opacity: 0; scale: 2.1; }
-}
-
-@keyframes agent-production-link {
-  from { stroke-dashoffset: 1; opacity: 0; }
-  20%, 72% { opacity: .82; }
-  to { stroke-dashoffset: 0; opacity: 0; }
-}
-@keyframes agent-production-pulse {
-  0%, 100% { opacity: 0; transform: scale(.96); }
-  50% { opacity: .72; transform: scale(1.06); }
-}
-@keyframes agent-production-check {
-  42% { scale: 1.04; background: var(--teal-bg); border-color: var(--teal); box-shadow: 0 4px 14px #0f6e7f1f; }
-  to { scale: 1; background: var(--bg); border-color: #1f9d57; box-shadow: 0 2px 6px #1f9d5714; }
-}
-
-.agent-demo.has-playback :is(.agent-node, .agent-spoke, .agent-story > div) { opacity: 0; }
-.agent-demo.is-playing .agent-spoke { animation: agent-fade-up .35s var(--phase-start) ease-out both; }
-.agent-demo.is-playing .agent-node {
-  animation: agent-fade-up .35s var(--phase-start) ease-out both,
-    agent-production-check .55s calc(var(--phase-start) + 1s) cubic-bezier(.2, 1.6, .4, 1) both;
-}
-.agent-demo.is-playing .agent-story > div {
-  animation: agent-fade-up .4s calc(1750ms + var(--story-phase, 0) * var(--agent-phase-gap)) ease-out both;
-}
-.agent-story > div:nth-child(2) { --story-phase: 1; }
-.agent-story > div:last-child { --story-phase: 3; }
-@keyframes agent-fade-up {
-  from { opacity: 0; translate: 0 var(--agent-reveal-rise, 7px); }
-  to { opacity: 1; translate: 0; }
-}
-
-@keyframes agent-production-check-still { to { border-color: #1f9d57; } }
-@keyframes agent-production-badge { to { opacity: 1; transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) {
-  .agent-demo.is-playing .agent-hub::after,
-  .agent-demo.is-playing .agent-spoke path:first-child,
-  .agent-demo.is-playing .agent-link-dot,
-  .agent-demo.is-playing .agent-connection::before,
-  .agent-demo.is-playing .agent-connection::after,
-  .agent-demo.is-playing .agent-node::before { animation: none; }
-  .agent-demo { --agent-reveal-rise: 0px; }
-  .agent-demo.is-playing .agent-node { animation-name: agent-fade-up, agent-production-check-still; }
-  .agent-demo .agent-orbit { animation: none; }
-  .agent-demo.is-playing .agent-spoke-signal { animation: none; }
-  .agent-demo.is-playing .agent-node::after { animation-timing-function: step-end; }
-}
-
-.agent-flow-marker, .agent-flow-progress, .agent-log-typed { display: none; }
-.agent-demo.has-playback.is-reference-flow :is(.agent-node, .agent-spoke) { opacity: 1; animation: none; }
-.agent-demo.is-reference-flow .agent-canvas { border-color: var(--line); }
-.agent-demo.is-reference-flow .agent-flow-progress {
-  display: block; position: absolute; inset: auto 0 0; height: 3px; pointer-events: none;
-  background: var(--teal); transform: scaleX(0); transform-origin: left;
-  will-change: transform;
-}
-.agent-demo.is-reference-flow :is(.agent-link-dot, .agent-spoke path),
-.agent-demo.is-reference-flow .agent-connection::before,
-.agent-demo.is-reference-flow .agent-connection::after,
-.agent-demo.is-reference-flow .agent-node::after,
-.agent-demo.is-reference-flow .agent-hub::after { animation: none; }
-.agent-demo.is-reference-flow.is-playing .agent-flow-marker {
-  display: grid; place-items: center; position: absolute; z-index: 4;
-  left: 0; top: 0; translate: -50% -50%; will-change: transform;
-  width: 30px; aspect-ratio: 1; border: 2px solid var(--bg); border-radius: 50%;
-  background: var(--teal); color: var(--bg); box-shadow: 0 0 12px #0f6e7f85;
-  font-size: 11px; font-weight: 700; pointer-events: none;
-}
-.agent-demo.is-reference-flow.is-playing .agent-node.is-visited {
-  background: var(--ink); color: var(--bg); border-color: var(--ink);
-  animation: agent-flow-arrival .55s cubic-bezier(.2, 1.6, .4, 1) both;
-}
-.agent-demo.is-reference-flow.is-playing .agent-node::before { animation: none; }
-.agent-demo.is-reference-flow.is-playing .agent-node.is-visited::before { animation: agent-arrival-ripple .9s ease-out forwards; }
-.agent-demo.is-reference-flow.is-playing .agent-node.is-visited::after { opacity: 1; transform: none; }
-.agent-demo.is-reference-flow.is-playing .agent-story > div { animation: none; transition: opacity .22s ease-out; }
-.agent-demo.is-reference-flow .agent-story > .is-log-visible { opacity: 1; }
-.agent-demo.is-reference-flow .agent-story dd { display: grid; }
-.agent-demo.is-reference-flow :is(.agent-log-copy, .agent-log-typed) { grid-area: 1 / 1; }
-.agent-demo.is-reference-flow .agent-log-copy { opacity: 0; }
-.agent-demo.is-reference-flow .agent-log-typed { display: block; }
-.agent-log-untyped { visibility: hidden; }
-@keyframes agent-flow-arrival { 40% { scale: 1.04; } }
-@media (prefers-reduced-motion: reduce) {
-  .agent-demo.is-reference-flow.is-playing .agent-flow-marker { display: none; }
-  .agent-demo.is-reference-flow.is-playing .agent-node.is-visited,
-  .agent-demo.is-reference-flow.is-playing .agent-node.is-visited::before { animation: none; }
-}
-
-.agent-node, .agent-hub { position: absolute; transform: translate(-50%, -50%); }
-.agent-node {
-  z-index: 2; left: var(--x); top: var(--y); display: grid; place-items: center;
-  width: min(var(--node-width, 34%), 166px); min-height: 48px; padding: 6px 8px;
-  border: 1px solid #a3b9c9; border-radius: 10px; background: var(--bg); color: var(--ink);
-  font-size: clamp(12px, 2.95cqw, 19px); font-weight: 600; line-height: 1.25; text-align: center;
-  will-change: transform, border-color, background-color; backface-visibility: hidden;
-  transition: border-color .25s ease, box-shadow .25s ease;
-}
-.agent-node.side { --node-width: 27%; }
-.agent-edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; shape-rendering: geometricPrecision; }
-.replay { background: none; border: 1px solid var(--line2); border-radius: 6px; padding: 4px 10px; font-size: 13px; font-weight: 500; min-height: 32px; }
-.replay:hover { background: var(--soft); }
+/* agent scene */
+.scene { background: radial-gradient(circle, #cfdbe5 1px, transparent 1.2px) 0 0 / 18px 18px, linear-gradient(#f9fbfd, #f1f6f9); border-bottom: 1px solid var(--line); }
+.scene svg { display: block; width: 100%; height: auto; }
+.scene .edge { stroke: #b9c7d3; stroke-width: 2; stroke-dasharray: 5 7; animation: flow 1.2s linear infinite; }
+.scene .edge.hot { stroke: var(--teal); stroke-width: 3; }
+.scene .nbox rect { fill: #fff; stroke: var(--line2); stroke-width: 1.5; transition: fill .3s, stroke .3s; }
+.scene .nbox text { font: 500 19px var(--font); fill: var(--ink); }
+.scene .node.hot .nbox rect { fill: var(--teal-bg); stroke: var(--teal); stroke-width: 2.5; }
+.scene .node.done .nbox rect { stroke: #1f9d57; }
+.scene .nbox { transform-box: view-box; }
+.scene .node.pop .nbox { animation: npop .55s cubic-bezier(.2,1.6,.4,1); }
+.scene .badge { opacity: 0; transform-box: fill-box; transition: opacity .3s; } .scene .badge circle { fill: #1f9d57; }
+.scene .badge .ck { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.scene .node.done .badge { opacity: 1; }
+.scene .core { fill: var(--ink); filter: drop-shadow(0 0 14px rgba(15,110,127,.55)); animation: breathe 2.4s ease-in-out infinite; transform-origin: 320px 145px; }
+.scene .hubt { font: 600 20px var(--head); fill: #fff; }
+.scene .ring { fill: none; stroke: var(--teal); stroke-width: 1.5; stroke-dasharray: 3 9; opacity: .7; }
+.scene .orb { animation: spin 9s linear infinite; } .scene .sat { fill: var(--teal); } .scene .sat2 { fill: #c8a24a; }
+.scene .rip { fill: none; stroke: var(--teal); stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: ripple .9s ease-out forwards; }
+.scene .rip.ext { stroke: #64748b; }
+.scene .pk0 { fill: var(--teal); filter: drop-shadow(0 0 6px var(--teal)); } .scene .pk1 { fill: var(--teal); opacity: .5; } .scene .pk2 { fill: var(--teal); opacity: .25; }
+.scene .bit { fill: #c8a24a; animation: burst .95s ease-out forwards; }
+@keyframes flow { to { stroke-dashoffset: -24; } }
 @keyframes spin { to { transform: rotate(360deg); } }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes ripple { from { transform: scale(1); opacity: .7; } to { transform: scale(2.1); opacity: 0; } }
+@keyframes npop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes burst { from { transform: translate(0,0) scale(1); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .scene .edge, .scene .core, .scene .orb { animation: none; } }
+
 /* stock + cost tables */
 .feat { display: grid; gap: 28px; align-items: center; }
 .feat ul { list-style: none; padding: 0; margin-top: 20px; display: grid; gap: 10px; color: var(--body); font-size: 16px; line-height: 1.5; }
@@ -352,100 +175,32 @@ h1.t { font-size: 34px; margin-top: 12px; } h2.t { font-size: 28px; margin-top: 
 .gt.h { font-size: 12px; color: var(--faint); background: var(--soft); } .gt:last-child { border-bottom: 0; }
 .gt .iss { display: none; } .gt .n { text-align: right; }
 .sumline { padding: 12px 16px; font-size: 13px; color: var(--faint); background: var(--soft); border-top: 1px solid var(--line); }
-.erp-chat-log { min-height: 200px; max-height: 268px; overflow-y: auto; padding: 14px 16px; background: #f4f8fb; }
-.erp-chat-sequence { display: grid; grid-template-columns: minmax(0, 1fr); --typing-delay: 260ms; --typing-time: 460ms; }
-.erp-chat-exchange, .erp-chat-intro + .erp-chat-intro { margin-top: 14px; }
-.erp-chat-question, .erp-chat-reply {
-  width: fit-content; max-width: 88%; padding: 8px 11px; border-radius: 10px; font-size: 14px; overflow-wrap: anywhere;
-}
-.erp-chat-question { grid-area: 1 / 1; justify-self: end; margin: 0 0 9px; background: var(--ink); color: #fff; }
-.erp-chat-reply { grid-area: 2 / 1; justify-self: start; margin: 0; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
-.erp-chat-typing {
-  grid-area: 2 / 1; align-self: start; justify-self: start; display: flex; gap: 4px;
-  padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); opacity: 0; visibility: hidden;
-}
-.erp-chat-typing i { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); }
-.erp-chat-typing i:nth-child(2) { --beat: 70ms; }
-.erp-chat-typing i:nth-child(3) { --beat: 140ms; }
-.erp-chat-status { min-width: min(220px, 100%); display: grid; gap: 3px; padding: 0; margin: 6px 0 0; list-style: none; }
-.erp-chat-status li { display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; font-size: 12px; }
-.erp-chat-sequence.is-playing > .erp-chat-question { animation: erp-chat-in .28s ease-out both; }
-.erp-chat-sequence.is-playing > .erp-chat-typing { animation: erp-chat-typing var(--typing-time) var(--typing-delay) ease-in-out both; }
-.erp-chat-sequence.is-playing .erp-chat-typing i {
-  animation: erp-chat-beat .4s calc(var(--typing-delay) + var(--beat, 0ms)) ease-in-out both;
-}
-.erp-chat-sequence.is-playing > .erp-chat-reply {
-  --reply-delay: calc(var(--typing-delay) + var(--typing-time));
-  animation: erp-chat-in .3s var(--reply-delay) ease-out both;
-}
-.erp-chat-sequence.is-playing .erp-chat-status li {
-  animation: erp-chat-in .24s calc(var(--reply-delay) + 130ms + var(--status-delay, 0ms)) ease-out both;
-}
-.erp-chat-status li:nth-child(2) { --status-delay: 70ms; }
-.erp-chat-status li:nth-child(3) { --status-delay: 140ms; }
-@keyframes erp-chat-in { from { opacity: 0; transform: translateY(5px); } }
-@keyframes erp-chat-typing {
-  0% { visibility: visible; opacity: 0; }
-  16%, 80% { opacity: 1; }
-  100% { visibility: hidden; opacity: 0; }
-}
-@keyframes erp-chat-beat { 50% { transform: translateY(-3px); opacity: .55; } }
-.erp-chat-prompts { padding: 10px 12px 0; }
-.erp-chat-form { display: flex; gap: 8px; padding: 10px 12px 12px; }
-.erp-chat-form .btn { flex: none; width: auto; }
-.erp-chat-form input { flex: 1; width: auto; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line2); border-radius: 8px; }
-@media (prefers-reduced-motion: reduce) {
-  .erp-chat-sequence.is-playing :is(.erp-chat-question, .erp-chat-reply, .erp-chat-typing),
-  .erp-chat-sequence.is-playing .erp-chat-typing i,
-  .erp-chat-sequence.is-playing .erp-chat-status li { animation: none; }
-}
-.erp-chat > .top { flex-wrap: wrap; }
-.erp-chat-header-actions { display: flex; align-items: center; gap: 8px; }
-.erp-chat-composer { position: relative; flex: 1; min-width: 0; display: flex; }
-.erp-chat-draft {
-  display: none; position: absolute; inset: 0; align-items: center; padding: 6px 10px; overflow: hidden;
-  border: 1px solid var(--teal); border-radius: 8px; background: var(--bg); color: var(--ink);
-  font-size: clamp(13px, 3.7cqw, 15px); line-height: 1.2; pointer-events: none;
-}
-.erp-chat-draft span::after { content: ""; display: inline-block; height: .9em; margin-left: 2px; border-left: 1px solid var(--teal); }
-.erp-chat:is([data-chat-stage="compose"], [data-chat-stage="sending"]) .erp-chat-draft { display: flex; }
-.erp-chat[data-chat-stage="sending"] .erp-chat-form .btn {
-  background: var(--teal-d); animation: erp-chat-send .18s ease-in-out both;
-}
-@keyframes erp-chat-send { 50% { transform: scale(.94); } }
-.erp-chat[data-chat-stage="waiting"] .erp-chat-intro,
-.erp-chat:is([data-chat-stage="compose"], [data-chat-stage="sending"]) .erp-chat-intro.is-current { display: none; }
-.erp-chat:is([data-chat-stage="question"], [data-chat-stage="thinking"]) .erp-chat-intro.is-current .erp-chat-reply { visibility: hidden; }
-.erp-chat[data-chat-stage] .erp-chat-exchange { display: none; }
-.erp-chat[data-chat-stage="question"] .erp-chat-intro.is-current .erp-chat-question,
-.erp-chat[data-chat-stage="thinking"] .erp-chat-intro.is-current .erp-chat-typing,
-.erp-chat[data-chat-stage="reply"] .erp-chat-intro.is-current .erp-chat-reply { animation: erp-chat-in .25s ease-out both; }
-.erp-chat[data-chat-stage="thinking"] .erp-chat-intro.is-current .erp-chat-typing { visibility: visible; opacity: 1; }
-.erp-chat[data-chat-stage="thinking"] .erp-chat-intro.is-current .erp-chat-typing i {
-  animation: erp-chat-beat .45s var(--beat, 0ms) ease-in-out both;
-}
-.erp-chat[data-chat-stage="reply"] .erp-chat-intro.is-current .erp-chat-status li {
-  animation: erp-chat-in .24s calc(130ms + var(--status-delay, 0ms)) ease-out both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .erp-chat[data-chat-stage] .erp-chat-form .btn,
-  .erp-chat[data-chat-stage] .erp-chat-intro.is-current :is(.erp-chat-question, .erp-chat-reply, .erp-chat-typing),
-  .erp-chat[data-chat-stage] .erp-chat-intro.is-current .erp-chat-typing i,
-  .erp-chat[data-chat-stage] .erp-chat-intro.is-current .erp-chat-status li { animation: none; }
-}
-.erp-chat-reply::before { content: "Agent"; display: block; margin-bottom: 3px; font-size: 11px; font-weight: 500; color: var(--teal-d); }
-.erp-chat-status { gap: 0; }
-.erp-chat-status li { padding: 6px 0; border-top: 1px solid #eef2f6; }
-.erp-chat-src { margin: 8px 0 0; font-size: 11px; color: var(--faint); }
-@keyframes erp-chat-pill { from { opacity: 0; transform: scale(.5); } }
-.erp-chat[data-chat-stage="reply"] .erp-chat-intro.is-current .erp-chat-status .pill,
-.erp-chat-sequence.is-playing .erp-chat-status .pill { animation: erp-chat-pill .4s calc(var(--reply-delay, 0ms) + 330ms + var(--status-delay, 0ms)) cubic-bezier(.2, 1.6, .4, 1) both; }
-.erp-chat[data-chat-stage="reply"] .erp-chat-intro.is-current .erp-chat-src,
-.erp-chat-sequence.is-playing .erp-chat-src { animation: erp-chat-in .3s calc(var(--reply-delay, 0ms) + 600ms) ease-out both; }
-@media (prefers-reduced-motion: reduce) {
-  .erp-chat[data-chat-stage="reply"] .erp-chat-intro.is-current :is(.erp-chat-status .pill, .erp-chat-src),
-  .erp-chat-sequence.is-playing :is(.erp-chat-status .pill, .erp-chat-src) { animation: none; }
-}
+/* ask your ERP */
+.chiprow2 { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.chat { padding: 16px; min-height: 250px; display: flex; flex-direction: column; gap: 10px; background: var(--soft); }
+.chat .b { max-width: 88%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.5; animation: pop .3s ease; }
+.chat .u { align-self: flex-end; background: var(--ink); color: #fff; border-bottom-right-radius: 4px; animation: slideR .4s cubic-bezier(.2,.8,.2,1); }
+.chat .a { align-self: flex-start; background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 4px; animation: slideL .45s cubic-bezier(.2,.8,.2,1); }
+.chat .a::before { content: "Agent"; display: block; font-size: 11px; font-weight: 500; color: var(--teal-d); margin-bottom: 4px; }
+.chat .a .r { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 8px 0; border-top: 1px solid #eef2f6; color: var(--body); font-variant-numeric: tabular-nums; animation: rowin .5s cubic-bezier(.2,.7,.2,1) var(--d, 0s) both; }
+.chat .a .r:first-of-type { margin-top: 8px; }
+.chat .a .r.t { border-top: 1px solid var(--line); color: var(--ink); font-weight: 600; }
+.chat .a .r:nth-of-type(1) { --d: .2s; } .chat .a .r:nth-of-type(2) { --d: .35s; } .chat .a .r:nth-of-type(3) { --d: .5s; }
+.chat .a .r .pill { animation: pillpop .5s cubic-bezier(.2,1.6,.4,1) calc(var(--d, 0s) + .25s) both; }
+.chat .a > b { display: block; animation: rowin .5s cubic-bezier(.2,.7,.2,1) .05s both; }
+.chat .a .src { margin-top: 10px; font-size: 12px; color: var(--faint); animation: rowin .5s ease .8s both; }
+.chat .a .ths { margin-left: 8px; font-size: 12px; color: var(--faint); }
+@keyframes slideR { from { opacity: 0; transform: translateX(24px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes slideL { from { opacity: 0; transform: translateX(-16px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes pillpop { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: none; } }
+.chatbar .fake:not(:empty)::after { content: ""; flex: none; width: 2px; height: 1.1em; margin-left: 2px; background: var(--teal); animation: blink 1s steps(1) infinite; }
+.chatbar .fake:empty::before { content: "Ask anything about your factory\2026"; color: var(--faint); }
+.chatbar .send.sent { animation: sendpress .5s ease; }
+@keyframes sendpress { 0% { transform: scale(1); } 30% { transform: scale(.9); background: var(--teal); } 100% { transform: scale(1); } }
+.chatbar { display: flex; gap: 10px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--line); }
+.chatbar .fake { flex: 1 1 0; min-width: 0; min-height: 40px; padding: 9px 14px; border: 1px solid var(--line2); border-radius: 999px; font-size: 14px; color: var(--ink); white-space: nowrap; overflow: hidden; display: flex; align-items: center; }
+.chatbar .send { background: var(--ink); color: #fff; border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .chat .b, .chat .a .r, .chat .a .r .pill, .chat .a > b, .chat .a .src { animation: none; } }
 .tree { margin-top: 20px; display: grid; gap: 8px; }
 .tree p { padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font-size: 15px; color: var(--body); }
 .tree b { color: var(--ink); font-weight: 600; }
@@ -575,6 +330,11 @@ details.card[open] p { animation: pop .35s ease; }
   .demo { grid-template-columns: 0.8fr 1.2fr; gap: 64px; } .sec { padding-block: 88px; }
   .hrow { grid-template-columns: 1fr 250px; }
 }
+@container (min-width: 600px) { .scn button small { display: block; } }
+@container (min-width: 960px) {
+  .agents { grid-template-columns: 0.8fr 1.2fr; gap: 32px; } .jobs { grid-template-columns: 1fr; gap: 16px; } .scn { flex-direction: column; flex-wrap: nowrap; }
+  .feat.rev { grid-template-columns: 1.2fr 0.8fr; } .feat.rev > :first-child { order: 2; }
+}
 </style>
 </head>
 <body>
@@ -631,70 +391,25 @@ details.card[open] p { animation: pop .35s ease; }
   </div>
 </section>
 
-<section class="sec" id="agents"><div class="wrap agent-workspace">
-  <div class="agent-selector">
-    <p class="eyebrow">AI agents</p>
-    <h2 class="t">Agents do the work.<br>You approve the result.</h2>
-    <p class="lead">Pick a job to watch an agent run it, start to finish.</p>
-    <div class="agent-choice-groups" id="agent-example-list">
-      <div class="agent-choice-group" role="group" aria-labelledby="agent-choice-0">
-        <h3 id="agent-choice-0">Orders and people</h3>
-        <button type="button" data-example="follow" aria-controls="agent-preview" aria-pressed="true"><strong>Coordinate departments</strong><span>From design to shipping, nobody waits</span></button>
-        <button type="button" data-example="order" aria-controls="agent-preview" aria-pressed="false"><strong>Place and track orders</strong><span>From a chat message to a delivery date</span></button>
-        <button type="button" data-example="third" aria-controls="agent-preview" aria-pressed="false"><strong>Manage third parties</strong><span>Suppliers and outside workshops, end to end</span></button>
-      </div>
-      <div class="agent-choice-group" role="group" aria-labelledby="agent-choice-1">
-        <h3 id="agent-choice-1">Stock and paperwork</h3>
-        <button type="button" data-example="stock" aria-controls="agent-preview" aria-pressed="false"><strong>Track inventory</strong><span>Every scan updates the stock</span></button>
-        <button type="button" data-example="entry" aria-controls="agent-preview" aria-pressed="false"><strong>Enter production data</strong><span>Workers report, the agent records</span></button>
-        <button type="button" data-example="inv" aria-controls="agent-preview" aria-pressed="false"><strong>Purchase and sales invoices</strong><span>Paperwork prepared for you</span></button>
-      </div>
+<section class="sec" id="agents"><div class="wrap">
+  <p class="eyebrow">AI agents</p>
+  <h2 class="t" style="max-width:680px">Agents do the work. You approve the result.</h2>
+  <p class="lead" style="max-width:620px">Pick a job to watch an agent run it, start to finish.</p>
+  <div class="agents">
+    <div class="jobs">
+      <div><p class="small" style="margin-bottom:8px">Orders and people</p><div class="scn" id="scnA"></div></div>
+      <div><p class="small" style="margin-bottom:8px">Stock and paperwork</p><div class="scn" id="scnB"></div></div>
+    </div>
+    <div class="win">
+      <div class="top"><b style="font-weight:500" id="runTitle"></b><button class="replay" id="replay" type="button">Replay</button></div>
+      <div class="scene"><svg id="scene" viewBox="0 0 640 296" role="img" aria-label="The agent in the middle, exchanging messages with the people and systems this job involves"></svg></div>
+      <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+      <div id="steps" role="list"></div>
+      <p class="outcome" id="outcome"></p>
     </div>
   </div>
-  <section class="agent-preview" id="agent-preview" aria-labelledby="agent-preview-title">
-    <div class="win agent-demo">
-      <div class="top agent-demo-head">
-        <h3 id="agent-preview-title">Coordinate departments</h3>
-        <div class="agent-demo-meta">
-          <span>Agent run</span>
-          <button class="replay" id="agent-replay" type="button" aria-label="Replay agent walkthrough" hidden>Replay</button>
-        </div>
-      </div>
-      <div class="agent-canvas" role="group" aria-label="Agent connections for Coordinate departments">
-      <svg class="agent-edges" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true">
-        <g class="agent-spoke" style="--phase:0"><path d="M500 163.8L290 62.4" vector-effect="non-scaling-stroke"/><path class="agent-spoke-signal" d="M500 163.8L290 62.4" pathLength="1" vector-effect="non-scaling-stroke"/></g>
-        <g class="agent-spoke" style="--phase:1"><path d="M500 163.8L710 62.4" vector-effect="non-scaling-stroke"/><path class="agent-spoke-signal" d="M500 163.8L710 62.4" pathLength="1" vector-effect="non-scaling-stroke"/></g>
-        <g class="agent-spoke" style="--phase:2"><path d="M500 163.8H160" vector-effect="non-scaling-stroke"/><path class="agent-spoke-signal" d="M500 163.8H160" pathLength="1" vector-effect="non-scaling-stroke"/></g>
-        <g class="agent-spoke" style="--phase:3"><path d="M500 163.8H840" vector-effect="non-scaling-stroke"/><path class="agent-spoke-signal" d="M500 163.8H840" pathLength="1" vector-effect="non-scaling-stroke"/></g>
-      </svg>
-      <div class="agent-connection" style="--x:29%;--y:24%;--phase:0">
-        <span class="agent-link-dot" aria-hidden="true"></span>
-        <div class="agent-node">Design &amp; tooling</div>
-      </div>
-      <div class="agent-connection" style="--x:71%;--y:24%;--phase:1">
-        <span class="agent-link-dot" aria-hidden="true"></span>
-        <div class="agent-node">Wax &amp; casting</div>
-      </div>
-      <div class="agent-connection" style="--x:16%;--y:63%;--phase:2">
-        <span class="agent-link-dot" aria-hidden="true"></span>
-        <div class="agent-node side">Finishing &amp; QC</div>
-      </div>
-      <div class="agent-connection" style="--x:84%;--y:63%;--phase:3">
-        <span class="agent-link-dot" aria-hidden="true"></span>
-        <div class="agent-node side">Packing &amp; shipping</div>
-      </div>
-      <div class="agent-hub">Agent<span class="agent-orbit" aria-hidden="true"></span></div>
-    </div>
-    <dl class="agent-story" aria-live="polite" aria-atomic="true">
-      <div><dt>Step 1</dt><dd>Casting reports a six-hour delay.</dd></div>
-      <div><dt>Step 2</dt><dd>The agent checks which departments the delay affects.</dd></div>
-      <div><dt>Step 3</dt><dd>The agent rebooks finishing.</dd></div>
-      <div><dt>Step 4</dt><dd>The agent updates quality control and shipping.</dd></div>
-      <div><dt>5. Result</dt><dd>Quality control and shipping share the revised schedule.</dd></div>
-    </dl>
-    </div>
-  </section>
 </div></section>
+
 <section class="sec alt" id="stock"><div class="wrap feat">
   <div>
     <p class="eyebrow gold">Stock control</p>
@@ -715,8 +430,17 @@ details.card[open] p { animation: pop .35s ease; }
   </div>
 </div></section>
 
-<section class="sec" id="costs"><div class="wrap feat">
+<section class="sec" id="costs"><div class="wrap feat rev">
+  <div class="win">
+    <div class="top"><b style="font-weight:500">Ask your ERP</b><button class="replay" id="chrep" type="button">Replay demo</button></div>
+    <div class="chips chiprow2" id="chtabs" role="group" aria-label="Question"></div>
+    <div class="prog" aria-hidden="true"><i id="chprog"></i></div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="chatbar"><span class="fake" id="chin"></span><span class="send" id="chsend">Send</span></div>
+    <p class="sumline">Sample data</p>
+  </div>
   <div>
+    <p class="eyebrow">Ask AI</p>
     <h2 class="t">Ask your ERP.</h2>
     <p class="lead">Find out what needs attention, see how the team is doing, or ask what a job cost.</p>
     <div class="tree">
@@ -725,66 +449,7 @@ details.card[open] p { animation: pop .35s ease; }
       <p><b>Job expenses:</b> labor, plating and metal cost per work order</p>
     </div>
   </div>
-  <div class="win erp-chat">
-    <div class="top">
-      <strong>XerpyAI Agent</strong>
-      <div class="erp-chat-header-actions"><span>Sample data</span><button class="replay" id="erp-chat-replay" type="button">Replay demo</button></div>
-    </div>
-    <div class="erp-chat-log" id="erp-chat-log" role="log" aria-label="Sample conversation" tabindex="0">
-      <div class="erp-chat-intro erp-chat-sequence">
-        <p class="erp-chat-question">What needs attention today?</p>
-        <span class="erp-chat-typing" aria-hidden="true"><i></i><i></i><i></i></span>
-        <div class="erp-chat-reply">
-          <strong>3 things need you today</strong>
-          <ul class="erp-chat-status" role="list">
-            <li><span>WO-0411 waiting at plating</span><span class="pill s-bench">2 days</span></li>
-            <li><span>Worker 15, gold loss</span><span class="pill s-over">1.88% · over 1.0%</span></li>
-            <li><span>Platinum stock</span><span class="pill s-over">Below minimum</span></li>
-          </ul>
-          <p class="erp-chat-src">From work orders, metal loss and stock levels</p>
-        </div>
-      </div>
-      <div class="erp-chat-intro erp-chat-sequence" hidden>
-        <p class="erp-chat-question">How productive was the team this shift?</p>
-        <span class="erp-chat-typing" aria-hidden="true"><i></i><i></i><i></i></span>
-        <div class="erp-chat-reply">
-          <strong>Finishing completed 38 pieces this shift</strong>
-          <ul class="erp-chat-status" role="list" aria-label="Output by department">
-            <li><span>Finishing</span><span class="pill s-ok">+12%</span></li>
-            <li><span>Casting</span><span class="pill s-over">6 hours behind</span></li>
-            <li><span>Stone setting</span><span class="pill s-ok">On plan</span></li>
-          </ul>
-          <p class="erp-chat-src">From production entries and attendance</p>
-        </div>
-      </div>
-      <div class="erp-chat-intro erp-chat-sequence" hidden>
-        <p class="erp-chat-question">What did WO-0412 cost?</p>
-        <span class="erp-chat-typing" aria-hidden="true"><i></i><i></i><i></i></span>
-        <div class="erp-chat-reply">
-          <strong>WO-0412 cost ฿828</strong>
-          <ul class="erp-chat-status" role="list" aria-label="Cost breakdown">
-            <li><span>Labor · 6 hours at ฿120</span><strong>฿720</strong></li>
-            <li><span>Plating · 45 cm² at 3 µm</span><strong>฿108</strong></li>
-          </ul>
-          <p class="erp-chat-src">From WO-0412 labor and plating entries</p>
-        </div>
-      </div>
-    </div>
-    <div class="chips erp-chat-prompts" id="erp-chat-prompts" role="group" aria-label="Example questions">
-      <button type="button" data-question="What needs attention today?">Pending work</button>
-      <button type="button" data-question="How productive was the team this shift?">Productivity</button>
-      <button type="button" data-question="What did WO-0412 cost?">Job expenses</button>
-    </div>
-    <form class="erp-chat-form" id="erp-chat-form">
-      <div class="erp-chat-composer">
-        <input id="erp-chat-input" type="text" aria-label="Ask the ERP agent" placeholder="Ask anything about your factory…" maxlength="180" required>
-        <div class="erp-chat-draft" aria-hidden="true"><span id="erp-chat-draft-text"></span></div>
-      </div>
-      <button class="btn" type="submit">Send</button>
-    </form>
-  </div>
 </div></section>
-
 
 <section class="sec alt" id="modules"><div class="wrap">
   <h2 class="t" style="margin-top:0;max-width:640px">One system under the agents</h2>
@@ -929,211 +594,129 @@ details.card[open] p { animation: pop .35s ease; }
   pp.addEventListener("click", function () { paused = !paused; label(); if (paused) clearTimeout(loopT); else run(); });
   restart(); label(); run();
 
-  var productionDemo = document.querySelector(".agent-demo");
-  var productionCanvas = productionDemo.querySelector(".agent-canvas");
-
-  var agentLogs = Array.from(productionDemo.querySelectorAll(".agent-story dd"), function (row) {
-    var copy = document.createElement("span");
-    var typed = document.createElement("span");
-    copy.className = "agent-log-copy";
-    copy.textContent = row.textContent;
-    typed.className = "agent-log-typed";
-    typed.setAttribute("aria-hidden", "true");
-    var prefix = document.createTextNode("");
-    var suffix = document.createElement("span");
-    suffix.className = "agent-log-untyped";
-    typed.append(prefix, suffix);
-    row.replaceChildren(copy, typed);
-    return { row: row.parentElement, copy: copy, prefix: prefix, suffix: suffix };
-  });
-  var agentMarker = productionCanvas.appendChild(document.createElement("span"));
-  agentMarker.className = "agent-flow-marker";
-  agentMarker.setAttribute("aria-hidden", "true");
-  agentMarker.textContent = "AI";
-  var agentProgress = productionCanvas.appendChild(document.createElement("span"));
-  agentProgress.className = "agent-flow-progress";
-  agentProgress.setAttribute("aria-hidden", "true");
-  var canvasWidth = productionCanvas.clientWidth;
-  var canvasHeight = productionCanvas.clientHeight;
-  if (window.ResizeObserver) {
-    new ResizeObserver(function () {
-      canvasWidth = productionCanvas.clientWidth;
-      canvasHeight = productionCanvas.clientHeight;
-    }).observe(productionCanvas);
-  }
-  var agentPlaybackFrame;
-
-  function playAgentFlow() {
-    var nodes = Array.from(productionCanvas.querySelectorAll(".agent-node")).sort(function (a, b) {
-      return Number(a.parentElement.style.getPropertyValue("--phase")) -
-        Number(b.parentElement.style.getPropertyValue("--phase"));
-    });
-    var points = [[50, 63]].concat(nodes.map(function (node) {
-      var position = node.parentElement.style;
-      return [parseFloat(position.getPropertyValue("--x")), parseFloat(position.getPropertyValue("--y"))];
-    }));
-    var firstGlide = 600;
-    var interval = 1650;
-    var glideTime = 900;
-    var resultIndex = agentLogs.length - 1;
-    var resultStarts = firstGlide + (nodes.length - 1) * interval + glideTime + 140;
-    var msPerCharacter = 17;
-    var total = resultStarts + agentLogs[resultIndex].copy.textContent.length * msPerCharacter + 200;
-    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    nodes.forEach(function (node) { node.classList.remove("is-visited"); });
-    var logs = agentLogs.map(function (log, index) {
-      var text = log.copy.textContent;
-      log.row.classList.remove("is-log-visible");
-      log.prefix.data = "";
-      log.suffix.textContent = text;
-      var startAt = index === resultIndex ? resultStarts : firstGlide + index * interval - (index === 0 ? 200 : 0);
-      return { log: log, text: text, startAt: startAt, shown: 0 };
-    });
-    canvasWidth = productionCanvas.clientWidth;
-    canvasHeight = productionCanvas.clientHeight;
-
-    var start = performance.now();
-    var visited = 0;
-    function draw(now) {
-      if (!productionDemo.classList.contains("is-playing")) return;
-      var elapsed = Math.max(0, now - start) * 1.35;
-      var phase = Math.min(nodes.length - 1, Math.max(0, Math.floor((elapsed - firstGlide) / interval)));
-      var timeInGlide = elapsed - firstGlide - phase * interval;
-      var progress = Math.max(0, Math.min(1, timeInGlide / glideTime));
-      var completed = phase + (progress === 1 ? 1 : 0);
-      while (visited < completed) nodes[visited++].classList.add("is-visited");
-
-      if (!still) {
-        var eased = progress ** 3 * (progress * (progress * 6 - 15) + 10);
-        var from = points[phase], to = points[phase + 1];
-        var x = (from[0] + (to[0] - from[0]) * eased) * canvasWidth / 100;
-        var y = (from[1] + (to[1] - from[1]) * eased) * canvasHeight / 100 - (phase === 0 ? 24 * eased : 24);
-        agentMarker.style.transform = "translate3d(" + x + "px," + y + "px,0)";
-      }
-      agentProgress.style.transform = "scaleX(" + Math.min(1, elapsed / total) + ")";
-      logs.forEach(function (entry) {
-        if (elapsed < entry.startAt || entry.shown === entry.text.length) return;
-        var count = still ? entry.text.length : Math.min(entry.text.length, Math.floor((elapsed - entry.startAt) / msPerCharacter) + 1);
-        if (count === entry.shown) return;
-        if (entry.shown === 0) entry.log.row.classList.add("is-log-visible");
-        entry.shown = count;
-        entry.log.prefix.data = entry.text.slice(0, count);
-        entry.log.suffix.textContent = entry.text.slice(count);
-      });
-      if (elapsed < total) agentPlaybackFrame = requestAnimationFrame(draw);
-    }
-    draw(start);
-  }
-
-  function playAgentWalkthrough() {
-    cancelAnimationFrame(agentPlaybackFrame);
-    productionDemo.classList.remove("is-playing");
-    void productionCanvas.offsetWidth;
-    productionDemo.classList.add("is-playing");
-    playAgentFlow();
-  }
-  var agentReplay = $("agent-replay");
-  agentReplay.hidden = false;
-  agentReplay.addEventListener("click", playAgentWalkthrough);
-  productionDemo.classList.add("has-playback", "is-reference-flow");
-  if (window.IntersectionObserver) {
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.intersectionRatio >= .75 && !productionDemo.classList.contains("is-playing")) playAgentWalkthrough();
-        else if (!entry.isIntersecting) productionDemo.classList.remove("is-playing");
-      });
-    }, { root: frame, threshold: [0, .75] }).observe(productionCanvas);
-  } else {
-    playAgentWalkthrough();
-  }
-  var agentExamples = {
-    order: {
-      nodes: ["Customer", "Stock", "Purchasing", "Supplier"],
-      steps: [
-        "A customer asks for 20 rings on LINE.",
-        "The agent creates the order.",
-        "The agent checks whether enough gold is in stock.",
-        "The agent follows up with the supplier for a delivery date.",
-        "The customer gets a confirmed delivery date."
-      ]
-    },
-    follow: {
-      nodes: ["Design & tooling", "Wax & casting", "Finishing & QC", "Packing & shipping"],
-      steps: [
-        "Casting reports a six-hour delay.",
-        "The agent checks which departments the delay affects.",
-        "The agent rebooks finishing.",
-        "The agent updates quality control and shipping.",
-        "Quality control and shipping share the revised schedule."
-      ]
-    },
-    third: {
-      nodes: ["Outside workshop", "Weighing", "Approver", "Accounts"],
-      steps: [
-        "An outside setter returns 40 pieces and scrap.",
-        "The agent records the returned pieces and scrap.",
-        "The agent weighs the return against what was issued.",
-        "The agent sends the discrepancy for review.",
-        "A 0.9 g shortfall is flagged for review."
-      ]
-    },
-    stock: {
-      nodes: ["QR scan", "Vault", "Bench", "Purchasing"],
-      steps: [
-        "A worker scans a tray moving to Bench 2.",
-        "The agent records the tray movement.",
-        "The agent logs 12 diamonds and checks stock levels.",
-        "The agent drafts a request to replenish low stock.",
-        "Inventory is updated and a low-stock request is drafted."
-      ]
-    },
-    entry: {
-      nodes: ["Worker", "Job card", "Production", "Metal loss"],
-      steps: [
-        "A worker sends a job-card photo on LINE.",
-        "The agent reads the item code from the job card.",
-        "The agent extracts the reported weights and hours.",
-        "The agent confirms the figures before posting the entry.",
-        "The confirmed entry and metal loss are recorded."
-      ]
-    },
-    inv: {
-      nodes: ["Supplier", "Purchase order", "Approver", "Ledger"],
-      steps: [
-        "A supplier emails a bill.",
-        "The agent matches the bill to the purchase order.",
-        "The agent routes the matched bill for approval.",
-        "The agent prepares the approved bill and sales invoice for posting.",
-        "The approved bill is posted and the sales invoice is sent."
-      ]
-    }
+  /* agents: the agent sits in the middle; data packets fly between it and the people and systems it works with. */
+  var NS = "http://www.w3.org/2000/svg", HUB = [320, 145];
+  var SLOT = { L: [92, 145], TL: [190, 46], TR: [450, 46], R: [548, 145], B: [320, 252] };
+  /* step: [who, text, node index]. Not "Agent" = the node sends to the agent; "Agent" = the agent acts on the node. */
+  var jobs = {
+    order: ["Place and track orders", "From a chat message to a delivery date",
+      [["Customer", "L"], ["Stock", "TL"], ["Purchasing", "TR"], ["Supplier", "R"]],
+      [["Customer", "Asks for 100 rings", 0], ["Agent", "Creates sales order SO-1042 and checks metal and stone stock", 1],
+       ["Agent", "Places an order to metal Supplier via Whatsapp for the missing 24K gold", 2], ["Supplier", "Confirms delivery for Thursday", 3],
+       ["Agent", "Updates the customer about delivery via Email or Whatsapp", 0]], "Order placed and tracked. Nobody typed it in."],
+    follow: ["Follow up with departments", "Stuck work gets chased",
+      [["Wax injection", "L"], ["Casting", "TL"], ["Finishing", "TR"], ["Setting, plating", "R"], ["QC, shipping", "B"]],
+      [["Agent", "Sees the rubber mold already exists, so this reorder starts at wax injection", 0], ["Department", "Casting reports it is 6 hours behind", 1],
+       ["Agent", "Moves finishing to Wednesday morning", 2], ["Agent", "Books the stone setting and plating slots for the new date", 3],
+       ["Agent", "Updates QC and shipping so the customer gets the right date", 4]], "Every department knows the new date. Nobody waits."],
+    third: ["Manage third parties", "Suppliers and outside workshops, end to end",
+      [["Outside setter", "L"], ["Weighing", "TL"], ["Approver", "TR"], ["Accounts", "R"]],
+      [["Agent", "Sends 40 pieces to the outside setter, with a metal weight", 0], ["Supplier", "Returns 40 pieces and scrap by QR scan", 0],
+       ["Agent", "Weighs in and compares with what was issued", 1], ["Agent", "Flags a 0.9 g shortfall for review", 2],
+       ["Agent", "Raises the setter's invoice after you approve", 3]], "Outside work reconciled to the gram."],
+    stock: ["Track inventory", "Every scan updates the stock",
+      [["Worker (QR)", "L"], ["Vault A", "TL"], ["Stock level", "TR"], ["Purchasing", "R"], ["Manager", "B"]],
+      [["Worker", "Scans a QR code on tray 3", 0], ["Agent", "Moves 12 diamonds from Vault A to Bench 2", 1],
+       ["Agent", "Sees platinum below the minimum level", 2], ["Agent", "Drafts a purchase request", 3], ["Manager", "Approves it with one tap", 4]], "Stock always matches the shelf."],
+    entry: ["Enter production data", "Workers report, the agent records",
+      [["Worker (LINE)", "L"], ["Job card", "TL"], ["Production", "R"]],
+      [["Worker", "Sends a photo of the job card on LINE", 0], ["Agent", "Reads the item code, weights and hours", 1],
+       ["Agent", "Asks the worker to confirm two numbers", 0], ["Worker", "Replies yes", 0], ["Agent", "Posts the production entry and the metal loss", 2]], "Production data entered in under a minute."],
+    inv: ["Purchase and sales invoices", "Paperwork prepared for you",
+      [["Supplier", "L"], ["Purchase order", "TL"], ["Approver", "TR"], ["Ledger", "R"]],
+      [["Supplier", "Emails a bill as a PDF", 0], ["Agent", "Reads it and matches it to the purchase order", 1],
+       ["Agent", "Routes it to the approver", 2], ["Manager", "Approves", 2], ["Agent", "Posts the bill and sends the sales invoice for WO-0409", 3]], "Invoices ready without manual entry."]
   };
-  var exampleList = $("agent-example-list");
-  var exampleNodes = productionCanvas.querySelectorAll(".agent-node");
-  var exampleSpokes = productionCanvas.querySelectorAll(".agent-spoke");
-  exampleList.addEventListener("click", function (event) {
-    var selected = event.target.closest("button[data-example]");
-    if (!selected) return;
-    var exampleKey = selected.dataset.example;
-    var example = agentExamples[exampleKey];
-    var title = selected.querySelector("strong").textContent;
-    exampleList.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
-    selected.setAttribute("aria-pressed", "true");
-    $("agent-preview-title").textContent = title;
-    var slotOrder = exampleKey === "entry" ? [1, 3, 0, 2] : [0, 1, 2, 3];
-    exampleNodes.forEach(function (node, index) {
-      var phase = slotOrder[index];
-      node.textContent = example.nodes[phase];
-      node.parentElement.style.setProperty("--phase", phase);
-      exampleSpokes[index].style.setProperty("--phase", phase);
+  var jobA = ["order", "follow", "third"], jobB = ["stock", "entry", "inv"], cur = "order", timers = [], pk = 0, scene = $("scene"), pos = [], nodeEls = [], edgeEls = [], hubG = null, layer = null;
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function btns(keys) { return keys.map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === cur) + '">' + esc(jobs[k][0]) + "<small>" + esc(jobs[k][1]) + "</small></button>"; }).join(""); }
+  function buildScene(nodes) {
+    scene.innerHTML = ""; pos = []; nodeEls = []; edgeEls = [];
+    scene.setAttribute("viewBox", "0 0 640 " + (nodes.some(function (n) { return n[1] === "B"; }) ? 296 : 238));
+    var gE = el("g", {}, scene); layer = el("g", {}, scene); var gN = el("g", {}, scene); hubG = el("g", {}, scene);
+    nodes.forEach(function (n) {
+      var p = SLOT[n[1]]; pos.push(p);
+      edgeEls.push(el("line", { x1: HUB[0], y1: HUB[1], x2: p[0], y2: p[1], class: "edge" }, gE));
+      var g = el("g", { class: "node" }, gN), box = el("g", { class: "nbox", style: "transform-origin:" + p[0] + "px " + p[1] + "px" }, g);
+      el("rect", { x: p[0] - 80, y: p[1] - 24, width: 160, height: 48, rx: 12 }, box);
+      var t = el("text", { x: p[0], y: p[1] + 6, "text-anchor": "middle" }, box); t.textContent = n[0];
+      var b = el("g", { class: "badge", transform: "translate(" + (p[0] + 72) + "," + (p[1] - 24) + ")" }, g);
+      el("circle", { r: 11 }, b); el("path", { d: "M-5 0l3.5 3.5L5.5 -3.5", class: "ck" }, b);
+      nodeEls.push(g);
     });
-    agentLogs.forEach(function (log, index) { log.copy.textContent = example.steps[index]; });
-    productionCanvas.setAttribute("aria-label", "Agent connections for " + title);
-    playAgentWalkthrough();
-    if (event.detail && getComputedStyle(exampleList.closest(".agent-workspace")).gridTemplateColumns.split(" ").length === 1) {
-      $("agent-preview").scrollIntoView({ block: "start", behavior: "auto" });
+    el("circle", { cx: HUB[0], cy: HUB[1], r: 54, class: "ring" }, hubG);
+    var orb = el("g", { class: "orb", style: "transform-origin:" + HUB[0] + "px " + HUB[1] + "px" }, hubG);
+    el("circle", { cx: HUB[0] + 54, cy: HUB[1], r: 5, class: "sat" }, orb); el("circle", { cx: HUB[0] - 54, cy: HUB[1], r: 4, class: "sat2" }, orb);
+    el("circle", { cx: HUB[0], cy: HUB[1], r: 40, class: "core" }, hubG);
+    var h = el("text", { x: HUB[0], y: HUB[1] + 6, "text-anchor": "middle", class: "hubt" }, hubG); h.textContent = "Agent";
+  }
+  function ripple(p, cls) { var c = el("circle", { cx: p[0], cy: p[1], r: 40, class: "rip " + (cls || "") }, layer); c.addEventListener("animationend", function () { c.remove(); }); }
+  function burst() {
+    for (var i = 0; i < 14; i++) {
+      var a = i / 14 * Math.PI * 2, d = 70 + (i % 3) * 22, c = el("circle", { cx: HUB[0], cy: HUB[1], r: 3 + (i % 2), class: "bit", style: "--dx:" + Math.cos(a) * d + "px;--dy:" + Math.sin(a) * d + "px" }, layer);
+      c.addEventListener("animationend", function () { this.remove(); });
     }
-  });
+  }
+  function packet(from, to, ms, cb) {
+    var trail = [0, 1, 2].map(function (i) { return el("circle", { r: 7 - i * 2, class: "pk" + i }, layer); });
+    var t0 = null;
+    pk = requestAnimationFrame(function f(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / ms);
+      trail.forEach(function (c, i) {
+        var q = Math.max(0, k - i * 0.07), e = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
+        c.setAttribute("cx", from[0] + (to[0] - from[0]) * e); c.setAttribute("cy", from[1] + (to[1] - from[1]) * e);
+      });
+      if (k < 1) pk = requestAnimationFrame(f); else { trail.forEach(function (c) { c.remove(); }); cb(); }
+    });
+  }
+  function typeInto(node, text) {
+    var n = 0; (function f() { node.textContent = text.slice(0, ++n); if (n < text.length) timers.push(setTimeout(f, 14)); })();
+  }
+  function doneMark(i) { nodeEls[i].classList.remove("hot"); nodeEls[i].classList.add("done"); }
+  function outcomeOn(j) {
+    $("outcome").innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="okck" d="M4 12l5 5 11-11"/></svg> ' + esc(j[4]);
+    $("outcome").style.visibility = "visible"; $("outcome").classList.remove("pop"); void $("outcome").offsetWidth; $("outcome").classList.add("pop");
+  }
+  function play(first) {
+    timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(pk);
+    var j = jobs[cur], steps = j[3], instant = first === true || reduce;
+    $("runTitle").textContent = "Agent run · " + j[0];
+    buildScene(j[2]);
+    $("steps").innerHTML = steps.map(function (s) { return '<div class="step' + (instant ? " on" : "") + '" role="listitem"><span class="who' + (s[0] === "Agent" ? " ai" : "") + '">' + s[0] + '</span><span class="tx">' + (instant ? esc(s[1]) : "") + "</span></div>"; }).join("");
+    $("scnA").innerHTML = btns(jobA); $("scnB").innerHTML = btns(jobB);
+    var prog = $("prog"), STEP = 2100, total = 500 + steps.length * STEP;
+    prog.style.transition = "none"; prog.style.width = instant ? "100%" : "0";
+    if (instant) { nodeEls.forEach(function (g) { g.classList.add("done"); }); outcomeOn(j); return; }
+    $("outcome").style.visibility = "hidden";
+    void prog.offsetWidth; prog.style.transition = "width " + total + "ms linear"; prog.style.width = "100%";
+    var rows = $("steps").children;
+    steps.forEach(function (s, i) {
+      timers.push(setTimeout(function () {
+        var ni = s[2], from, to, agent = s[0] === "Agent";
+        from = agent ? HUB : pos[ni]; to = agent ? pos[ni] : HUB;
+        edgeEls[ni].classList.add("hot"); ripple(agent ? HUB : pos[ni], agent ? "" : "ext");
+        timers.push(setTimeout(function () {
+          packet(from, to, 750, function () {
+            edgeEls[ni].classList.remove("hot");
+            ripple(agent ? pos[ni] : HUB, agent ? "" : "ext"); nodeEls[ni].classList.add("hot"); nodeEls[ni].classList.remove("pop"); void nodeEls[ni].getBoundingClientRect(); nodeEls[ni].classList.add("pop");
+            timers.push(setTimeout(function () { doneMark(ni); }, 900));
+            rows[i].classList.add("on"); typeInto(rows[i].lastChild, s[1]);
+          });
+        }, 250));
+      }, 500 + i * STEP));
+    });
+    timers.push(setTimeout(function () { burst(); outcomeOn(j); }, total - 300));
+  }
+  function pick(e) { var b = e.target.closest("button"); if (b) { cur = b.dataset.k; play(); } }
+  $("scnA").addEventListener("click", pick); $("scnB").addEventListener("click", pick); $("replay").addEventListener("click", function () { play(); });
+  var started = false;
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function (en, ob) { if (en[0].isIntersecting && !started) { started = true; play(); ob.disconnect(); } }, { root: frame, threshold: 0.35 }).observe($("agents"));
+  }
+  /* drawn finished first, so nothing is blank before the section scrolls into view */
+  play(true);
+
   /* stock: metal loss by worker, department, date or item code. Loss % is computed; the limit is per metal. */
   var limits = { Gold: 1.0, Platinum: 0.8, Silver: 1.5, Other: 2.0 };
   var rows = [
@@ -1167,115 +750,40 @@ details.card[open] p { animation: pop .35s ease; }
   $("gchips").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { dim = b.dataset.v; renderStock(); } });
   renderStock();
 
-  var erpChat = $("erp-chat-log");
-  var chatInput = $("erp-chat-input");
-  var chatScenes = Array.from(erpChat.querySelectorAll(".erp-chat-intro"));
-  var pendingReply = chatScenes[0].querySelector(".erp-chat-reply");
-  var prodReply = chatScenes[1].querySelector(".erp-chat-reply");
-  var costReply = chatScenes[2].querySelector(".erp-chat-reply");
-  var chatTyping = chatScenes[0].querySelector(".erp-chat-typing");
-  var chatPanel = erpChat.closest(".erp-chat");
-  var chatDraft = $("erp-chat-draft-text");
-  var chatIntroObserver;
-  var chatPlaybackTimer;
-  var currentChatScene;
-  function stopChatDemo() {
-    chatIntroObserver?.disconnect();
-    clearTimeout(chatPlaybackTimer);
-    if (currentChatScene && currentChatScene !== chatScenes[0] && chatPanel.dataset.chatStage !== "reply") {
-      currentChatScene.hidden = true;
+  /* ask your ERP: pick a question, it types, thinks, answers */
+  var QA = {
+    pend: ["Pending work", "What needs attention today?", '<b>3 things need you today.</b><div class="r"><span>WO-0411 waiting at plating</span><span class="pill s-bench">2 days</span></div><div class="r"><span>Worker 15, gold loss</span><span class="pill s-over">1.88% \u00b7 over 1.0%</span></div><div class="r"><span>Platinum stock</span><span class="pill s-over">Below minimum</span></div><p class="src">From work orders, metal loss and stock levels</p>'],
+    prod: ["Productivity", "How is the team doing this week?", '<b>Finishing completed 38 pieces this week.</b><div class="r"><span>Finishing</span><span class="pill s-ok">+12%</span></div><div class="r"><span>Casting</span><span class="pill s-over">6 hours behind</span></div><div class="r"><span>Stone setting</span><span class="pill s-ok">On plan</span></div><p class="src">From production entries and attendance</p>'],
+    exp: ["Job expenses", "What did WO-0412 cost?", '<b>WO-0412 cost \u0e3f828</b><div class="r"><span>Labor, 6 hours at \u0e3f120</span><span>\u0e3f720</span></div><div class="r"><span>Plating, 45 cm\u00b2 at 3 \u00b5m</span><span>\u0e3f108</span></div><div class="r t"><span>Total</span><span>\u0e3f828</span></div><p class="src">From work order WO-0412 labor and plating entries</p>']
+  };
+  var qk = "exp", qt = [], chManual = false;
+  /* after an answer, move to the next question on its own until the visitor picks one */
+  function cycle() {
+    if (chManual) return;
+    var p = $("chprog"); p.style.transition = "none"; p.style.width = "0"; void p.offsetWidth; p.style.transition = "width 4.5s linear"; p.style.width = "100%";
+    qt.push(setTimeout(function () { var ks = Object.keys(QA); qk = ks[(ks.indexOf(qk) + 1) % ks.length]; runChat(); }, 4500));
+  }
+  function runChat() {
+    qt.forEach(clearTimeout); qt = []; var cp = $("chprog"); cp.style.transition = "none"; cp.style.width = "0";
+    chips($("chtabs"), Object.keys(QA).map(function (k) { return [k, QA[k][0]]; }), qk);
+    var q = QA[qk], chat = $("chat"), inp = $("chin"); chat.innerHTML = ""; inp.textContent = "";
+    if (reduce) { chat.innerHTML = '<div class="b u">' + esc(q[1]) + '</div><div class="b a">' + q[2] + "</div>"; return; }
+    var n = 0;
+    (function type() { inp.textContent = q[1].slice(0, ++n); if (n < q[1].length) qt.push(setTimeout(type, 32)); else qt.push(setTimeout(ask, 350)); })();
+    function ask() {
+      inp.textContent = ""; chat.innerHTML = '<div class="b u">' + esc(q[1]) + '</div><div class="b a" id="th"><span class="dots"><i></i><i></i><i></i></span><small class="ths">Checking your data</small></div>';
+      var sb = $("chsend"); sb.classList.remove("sent"); void sb.offsetWidth; sb.classList.add("sent");
+      qt.push(setTimeout(function () { var t = $("th"); t.removeAttribute("id"); t.innerHTML = q[2]; cycle(); }, 1400));
     }
-    currentChatScene?.classList.remove("is-current");
-    currentChatScene = undefined;
-    delete chatPanel.dataset.chatStage;
-    chatDraft.textContent = "";
   }
+  $("chtabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { chManual = true; qk = b.dataset.v; runChat(); } });
+  $("chrep").addEventListener("click", function () { chManual = false; runChat(); });
+  var chStarted = false;
+  if (window.IntersectionObserver) new IntersectionObserver(function (en, ob) { if (en[0].isIntersecting && !chStarted) { chStarted = true; runChat(); ob.disconnect(); } }, { root: frame, threshold: 0.4 }).observe($("costs"));
+  else runChat();
+  chips($("chtabs"), Object.keys(QA).map(function (k) { return [k, QA[k][0]]; }), qk);
+  $("chat").innerHTML = '<div class="b u">' + esc(QA.exp[1]) + '</div><div class="b a">' + QA.exp[2] + "</div>";
 
-  function playChatScene(sceneIndex) {
-    currentChatScene?.classList.remove("is-current");
-    currentChatScene = chatScenes[sceneIndex];
-    currentChatScene.hidden = false;
-    currentChatScene.classList.add("is-current");
-    chatPanel.dataset.chatStage = "compose";
-    chatDraft.textContent = "";
-    var question = currentChatScene.querySelector(".erp-chat-question").textContent;
-    var length = 0;
-    var cues = [["sending", 130], ["question", 180], ["thinking", 280], ["reply", 640]];
-    function nextCue(index) {
-      if (index === cues.length) {
-        chatPlaybackTimer = setTimeout(function () {
-          if (sceneIndex + 1 < chatScenes.length) playChatScene(sceneIndex + 1);
-          else stopChatDemo();
-        }, 680);
-        return;
-      }
-      chatPlaybackTimer = setTimeout(function () {
-        var stage = cues[index][0];
-        chatPanel.dataset.chatStage = stage;
-        if (stage !== "sending") erpChat.scrollTop = erpChat.scrollHeight;
-        nextCue(index + 1);
-      }, cues[index][1]);
-    }
-    function typeNext() {
-      chatDraft.textContent = question.slice(0, ++length);
-      if (length < question.length) chatPlaybackTimer = setTimeout(typeNext, 34);
-      else nextCue(0);
-    }
-    chatPlaybackTimer = setTimeout(typeNext, 170);
-  }
-
-  function playChatDemo() {
-    stopChatDemo();
-    chatScenes.slice(1).forEach(function (scene) { scene.hidden = true; });
-    erpChat.scrollTop = 0;
-    playChatScene(0);
-  }
-  $("erp-chat-replay").addEventListener("click", playChatDemo);
-  chatInput.addEventListener("focus", stopChatDemo);
-  if (window.IntersectionObserver) {
-    chatPanel.dataset.chatStage = "waiting";
-    chatIntroObserver = new IntersectionObserver(function (entries) {
-      if (chatPanel.dataset.chatStage === "waiting" &&
-          entries.some(function (entry) { return entry.intersectionRatio >= .45; })) playChatDemo();
-    }, { root: frame, threshold: .45 });
-    chatIntroObserver.observe(chatPanel);
-  }
-
-
-  var chatTopics = [
-    [/\b(costs?|expenses?|spent|spend|labor|labour|plating)\b/i, costReply],
-    [/\b(productiv\w*|output|shift|complet\w*|finished|performance|efficient|efficiency)\b/i, prodReply],
-    [/\b(pending|attention|open|left|outstanding|backlog|due|tasks?|to[- ]?do|priorit\w*)\b/i, pendingReply]
-  ];
-  function askERP(question) {
-    var topic = chatTopics.find(function (entry) { return entry[0].test(question); });
-    var reply = topic ? topic[1] : "This sample can answer questions about pending work, team productivity, or job expenses. Try one of the examples below.";
-    stopChatDemo();
-    var exchange = document.createElement("div");
-    exchange.className = "erp-chat-exchange erp-chat-sequence is-playing";
-    var prompt = document.createElement("p");
-    prompt.className = "erp-chat-question";
-    prompt.textContent = question;
-    var answer = typeof reply === "string" ? document.createElement("p") : reply.cloneNode(true);
-    if (typeof reply === "string") answer.textContent = reply;
-    answer.className = "erp-chat-reply";
-    exchange.append(prompt, chatTyping.cloneNode(true), answer);
-    erpChat.appendChild(exchange);
-
-    erpChat.scrollTop = erpChat.scrollHeight;
-  }
-  $("erp-chat-prompts").addEventListener("click", function (event) {
-    var prompt = event.target.closest("button[data-question]");
-    if (prompt) askERP(prompt.dataset.question);
-  });
-  $("erp-chat-form").addEventListener("submit", function (event) {
-    event.preventDefault();
-    var question = chatInput.value.trim();
-    if (!question) return;
-    askERP(question);
-    chatInput.value = "";
-    chatInput.focus();
-  });
   /* modules: grouped */
   var mg = {
     Production: [["Manufacturing", "Planning, scheduling and live work-in-progress."], ["PD management", "Product development from concept to production."], ["Subcontracting", "Outside manufacturing with component tracking and quality gates."], ["Quality control", "Digital checklists and non-conformance tracking."]],
@@ -1307,7 +815,7 @@ details.card[open] p { animation: pop .35s ease; }
     }, 420);
   }, 2800);
   var rvs = [];
-  document.querySelectorAll(".frame section:not(.hero, #agents, #costs) > .wrap").forEach(function (w) {
+  document.querySelectorAll(".frame section:not(.hero) > .wrap").forEach(function (w) {
     Array.prototype.forEach.call(w.children, function (k, i) { k.classList.add("rv"); k.style.setProperty("--i", i); rvs.push(k); });
   });
   if (window.IntersectionObserver) {
