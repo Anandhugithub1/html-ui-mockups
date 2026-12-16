@@ -499,7 +499,7 @@ details.card[open] p { animation: pop .35s ease; }
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var frame = $("frame");
-  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduce = false; /* shortcut: always animate, even when the OS asks for reduced motion (as in the design artifact); to respect it, restore matchMedia("(prefers-reduced-motion: reduce)").matches */
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
   function chips(el, defs, cur) {
     el.innerHTML = defs.map(function (c) { return '<button type="button" data-v="' + c[0] + '" aria-pressed="' + (c[0] === cur) + '">' + esc(c[1]) + "</button>"; }).join("");
