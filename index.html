@@ -433,6 +433,19 @@ h1.t { font-size: 34px; margin-top: 12px; } h2.t { font-size: 28px; margin-top: 
   .erp-chat[data-chat-stage] .erp-chat-intro.is-current .erp-chat-typing i,
   .erp-chat[data-chat-stage] .erp-chat-intro.is-current .erp-chat-status li { animation: none; }
 }
+.erp-chat-reply::before { content: "Agent"; display: block; margin-bottom: 3px; font-size: 11px; font-weight: 500; color: var(--teal-d); }
+.erp-chat-status { gap: 0; }
+.erp-chat-status li { padding: 6px 0; border-top: 1px solid #eef2f6; }
+.erp-chat-src { margin: 8px 0 0; font-size: 11px; color: var(--faint); }
+@keyframes erp-chat-pill { from { opacity: 0; transform: scale(.5); } }
+.erp-chat[data-chat-stage="reply"] .erp-chat-intro.is-current .erp-chat-status .pill,
+.erp-chat-sequence.is-playing .erp-chat-status .pill { animation: erp-chat-pill .4s calc(var(--reply-delay, 0ms) + 330ms + var(--status-delay, 0ms)) cubic-bezier(.2, 1.6, .4, 1) both; }
+.erp-chat[data-chat-stage="reply"] .erp-chat-intro.is-current .erp-chat-src,
+.erp-chat-sequence.is-playing .erp-chat-src { animation: erp-chat-in .3s calc(var(--reply-delay, 0ms) + 600ms) ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .erp-chat[data-chat-stage="reply"] .erp-chat-intro.is-current :is(.erp-chat-status .pill, .erp-chat-src),
+  .erp-chat-sequence.is-playing :is(.erp-chat-status .pill, .erp-chat-src) { animation: none; }
+}
 .tree { margin-top: 20px; display: grid; gap: 8px; }
 .tree p { padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font-size: 15px; color: var(--body); }
 .tree b { color: var(--ink); font-weight: 600; }
@@ -706,6 +719,11 @@ details.card[open] p { animation: pop .35s ease; }
   <div>
     <h2 class="t">Ask your ERP.</h2>
     <p class="lead">Find out what needs attention, see how the team is doing, or ask what a job cost.</p>
+    <div class="tree">
+      <p><b>Pending work:</b> what is late, stuck or over a limit</p>
+      <p><b>Productivity:</b> output by department, week on week</p>
+      <p><b>Job expenses:</b> labor, plating and metal cost per work order</p>
+    </div>
   </div>
   <div class="win erp-chat">
     <div class="top">
@@ -717,12 +735,26 @@ details.card[open] p { animation: pop .35s ease; }
         <p class="erp-chat-question">What needs attention today?</p>
         <span class="erp-chat-typing" aria-hidden="true"><i></i><i></i><i></i></span>
         <div class="erp-chat-reply">
-          <strong>3 work orders need attention</strong>
+          <strong>3 things need you today</strong>
           <ul class="erp-chat-status" role="list">
-            <li><span>WO-0412</span><span class="pill s-bench">At the bench</span></li>
-            <li><span>WO-0411</span><span class="pill s-qc">Quality check</span></li>
-            <li><span>WO-0409</span><span class="pill s-ship">Ready to ship</span></li>
+            <li><span>WO-0411 waiting at plating</span><span class="pill s-bench">2 days</span></li>
+            <li><span>Worker 15, gold loss</span><span class="pill s-over">1.88% · over 1.0%</span></li>
+            <li><span>Platinum stock</span><span class="pill s-over">Below minimum</span></li>
           </ul>
+          <p class="erp-chat-src">From work orders, metal loss and stock levels</p>
+        </div>
+      </div>
+      <div class="erp-chat-intro erp-chat-sequence" hidden>
+        <p class="erp-chat-question">How productive was the team this shift?</p>
+        <span class="erp-chat-typing" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="erp-chat-reply">
+          <strong>Finishing completed 38 pieces this shift</strong>
+          <ul class="erp-chat-status" role="list" aria-label="Output by department">
+            <li><span>Finishing</span><span class="pill s-ok">+12%</span></li>
+            <li><span>Casting</span><span class="pill s-over">6 hours behind</span></li>
+            <li><span>Stone setting</span><span class="pill s-ok">On plan</span></li>
+          </ul>
+          <p class="erp-chat-src">From production entries and attendance</p>
         </div>
       </div>
       <div class="erp-chat-intro erp-chat-sequence" hidden>
@@ -734,6 +766,7 @@ details.card[open] p { animation: pop .35s ease; }
             <li><span>Labor · 6 hours at ฿120</span><strong>฿720</strong></li>
             <li><span>Plating · 45 cm² at 3 µm</span><strong>฿108</strong></li>
           </ul>
+          <p class="erp-chat-src">From WO-0412 labor and plating entries</p>
         </div>
       </div>
     </div>
@@ -744,7 +777,7 @@ details.card[open] p { animation: pop .35s ease; }
     </div>
     <form class="erp-chat-form" id="erp-chat-form">
       <div class="erp-chat-composer">
-        <input id="erp-chat-input" type="text" aria-label="Ask the ERP agent" placeholder="Ask a question" maxlength="180" required>
+        <input id="erp-chat-input" type="text" aria-label="Ask the ERP agent" placeholder="Ask anything about your factory…" maxlength="180" required>
         <div class="erp-chat-draft" aria-hidden="true"><span id="erp-chat-draft-text"></span></div>
       </div>
       <button class="btn" type="submit">Send</button>
@@ -1138,7 +1171,8 @@ details.card[open] p { animation: pop .35s ease; }
   var chatInput = $("erp-chat-input");
   var chatScenes = Array.from(erpChat.querySelectorAll(".erp-chat-intro"));
   var pendingReply = chatScenes[0].querySelector(".erp-chat-reply");
-  var costReply = chatScenes[1].querySelector(".erp-chat-reply");
+  var prodReply = chatScenes[1].querySelector(".erp-chat-reply");
+  var costReply = chatScenes[2].querySelector(".erp-chat-reply");
   var chatTyping = chatScenes[0].querySelector(".erp-chat-typing");
   var chatPanel = erpChat.closest(".erp-chat");
   var chatDraft = $("erp-chat-draft-text");
@@ -1192,7 +1226,7 @@ details.card[open] p { animation: pop .35s ease; }
 
   function playChatDemo() {
     stopChatDemo();
-    chatScenes[1].hidden = true;
+    chatScenes.slice(1).forEach(function (scene) { scene.hidden = true; });
     erpChat.scrollTop = 0;
     playChatScene(0);
   }
@@ -1210,7 +1244,7 @@ details.card[open] p { animation: pop .35s ease; }
 
   var chatTopics = [
     [/\b(costs?|expenses?|spent|spend|labor|labour|plating)\b/i, costReply],
-    [/\b(productiv\w*|output|shift|complet\w*|finished|performance|efficient|efficiency)\b/i, "The team completed 8 of 10 work orders in the sample shift. Two stayed open for the next shift."],
+    [/\b(productiv\w*|output|shift|complet\w*|finished|performance|efficient|efficiency)\b/i, prodReply],
     [/\b(pending|attention|open|left|outstanding|backlog|due|tasks?|to[- ]?do|priorit\w*)\b/i, pendingReply]
   ];
   function askERP(question) {
