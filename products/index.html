@@ -50,8 +50,14 @@ h2{font-size:clamp(30px,4vw,40px);line-height:1.1;letter-spacing:-.02em;font-wei
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--slate)}
 .chip i{width:8px;height:8px;border-radius:50%}
-h1{font-size:clamp(38px,5.2vw,58px);line-height:1.04;letter-spacing:-.03em;font-weight:600}
-.ul{background:linear-gradient(var(--teal-line),var(--teal-line)) 0 90%/100% .26em no-repeat;animation:ul 1s .6s cubic-bezier(.2,.7,.2,1) both}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.06;letter-spacing:-.045em;font-weight:650;text-wrap:balance}
+.wd{display:inline-block;animation:wordin .8s cubic-bezier(.2,.8,.2,1) both}
+.grad{background:linear-gradient(90deg,#0a5563 0%,#0f6e7f 30%,#81641f 55%,#0f6e7f 80%,#0a5563 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wordin .8s cubic-bezier(.2,.8,.2,1) both,sheen 9s linear 1.2s infinite}
+.hero{position:relative}.hero .wrap{position:relative;z-index:1}
+.aur{position:absolute;inset:-25%;pointer-events:none;animation:drift 20s ease-in-out infinite alternate;background:radial-gradient(38% 38% at 18% 30%,rgba(15,110,127,.20),transparent 70%),radial-gradient(34% 34% at 82% 18%,rgba(200,162,74,.22),transparent 70%),radial-gradient(40% 40% at 62% 92%,rgba(15,110,127,.14),transparent 70%)}
+@keyframes drift{from{transform:translate3d(-3%,-2%,0) rotate(-2deg) scale(1)}to{transform:translate3d(3%,3%,0) rotate(3deg) scale(1.08)}}
+@keyframes wordin{from{opacity:0;transform:translateY(.5em);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes sheen{from{background-position:0 0}to{background-position:-220% 0}}
 .hero-r{flex:1 1 420px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .agent{grid-column:span 2;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 40px -28px rgba(11,31,46,.5)}
 .agent-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -120,7 +126,6 @@ footer{background:#fff;border-top:1px solid var(--line)}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.seen{opacity:1;transform:none}
 @keyframes up{from{opacity:0;transform:translateY(22px)}}
-@keyframes ul{from{background-size:0 .26em}}
 @keyframes float{50%{transform:translateY(-8px)}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(20,99,58,.45)}100%{box-shadow:0 0 0 9px rgba(20,99,58,0)}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -146,11 +151,12 @@ footer{background:#fff;border-top:1px solid var(--line)}
 
 <main>
 <section class="hero" id="top">
+<div class="aur" aria-hidden="true"></div>
 <div class="wrap">
 <div class="hero-l">
 <div class="chips in" id="chips"></div>
-<h1 class="in d1">Helpful software and <span class="ul">AI products</span>, built by XerpyAI</h1>
-<p class="in d2" style="font-size:19px;color:var(--body);max-width:540px">From an agentic ERP that runs a jewelry factory to a dating app people use every day. One team, more than one product.</p>
+<h1><span class="wd" style="animation-delay:100ms">Helpful</span> <span class="wd" style="animation-delay:180ms">products,</span> <span class="wd grad" style="animation-delay:260ms">built</span> <span class="wd grad" style="animation-delay:340ms">by</span> <span class="wd grad" style="animation-delay:420ms">XerpyAI.</span></h1>
+<p class="in d2" style="font-size:18px;color:var(--body);max-width:30em">From an agentic ERP that runs a jewelry factory to a dating app people use every day. One team, more than one product.</p>
 <div class="in d3" style="display:flex;flex-wrap:wrap;gap:10px">
 <a class="btn teal" href="#erp">Jewelry ERP</a>
 <a class="btn ghost" href="#pom">Pass or Match</a>
