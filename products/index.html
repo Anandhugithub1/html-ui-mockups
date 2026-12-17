@@ -7,15 +7,13 @@
 <meta name="description" content="Products built by XerpyAI: the agentic Jewelry ERP and the Pass or Match dating app.">
 <link rel="stylesheet" href="../theme.css">
 <style>
-:root{color-scheme:light;--canvas:#f7f9fb;--bg:#fff;--hero:#e4edf2;--ink:#0b1f2e;--body:#44566a;--faint:#5b6b7c;--line:#dde5ec;--teal:#0f6e7f;--teal-d:#0a5563;--teal-bg:#e3f3f6;--teal-line:#bfe3ea;--gold:#7a5a12;--gold-bg:#fbf0d2;--gold-line:#e9ddbe;--green:#14633a;--green-bg:#e4f6ec;--slate:#334155;--slate-bg:#eef2f6;--pink:#b0136c;--pink-b:#c2177a;--pink-bg:#fdf1f7;--pink-line:#f3d3e5}
-:root[data-theme=dark]{color-scheme:light}
+:root{color-scheme:light;--canvas:#f7f9fb;--bg:#fff;--hero:#e4edf2;--ink:#0b1f2e;--body:#44566a;--faint:#5b6b7c;--line:#dde5ec;--teal:#0f6e7f;--teal-d:#0a5563;--teal-bg:#e3f3f6;--teal-line:#bfe3ea;--gold:#7a5a12;--gold-bg:#fbf0d2;--gold-line:#e9ddbe;--green:#14633a;--green-bg:#e4f6ec;--slate:#334155;--slate-bg:#eef2f6;--pink:#b0136c;--pink-b:#c2177a;--pink-bg:#fdf1f7;--pink-line:#f3d3e5;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.55 var(--font,"DM Sans",system-ui,sans-serif);overflow-x:clip}
 h1,h2,h3,p{margin:0}
 a{color:var(--teal-d)}a:hover{color:var(--ink)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
-.wrap{max-width:1180px;margin:0 auto;padding-inline:24px}
 .hd{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);transition:box-shadow .3s}
 .hd.sh{box-shadow:0 8px 24px -18px rgba(11,31,46,.5)}
 .hw{max-width:1152px;margin:0 auto;padding-inline:20px;height:64px;display:flex;align-items:center;gap:24px}
@@ -30,37 +28,29 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offse
 .hmnav{border-top:1px solid var(--line);background:#fff;padding:6px 20px 10px}.hmnav[hidden]{display:none}.hmnav a{display:block;padding:12px 0;color:var(--body)}
 @media(min-width:600px){.hlogin{display:block}}
 @media(min-width:900px){.hlinks{display:flex}.hmenu,.hmnav{display:none}}
-.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:11px 20px;border-radius:8px;font-weight:500;text-decoration:none;transition:transform .2s,background-color .2s,box-shadow .2s;border:1px solid transparent;font-size:15px}
-.btn:hover{transform:translateY(-2px)}
-.dark{background:var(--ink);color:#fff}.dark:hover{color:#fff;background:#16334a}
-.teal{background:var(--teal);color:#fff}.teal:hover{color:#fff;background:var(--teal-d)}
-.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
-.pinkb{background:var(--pink-b);color:#fff;border-radius:999px}.pinkb:hover{color:#fff;background:var(--pink)}
-.arr{display:inline-block;transition:transform .2s}.btn:hover .arr,.lift:hover .arr{transform:translateX(5px)}
-.lift{transition:transform .25s,box-shadow .25s,border-color .25s}.lift:hover{transform:translateY(-5px);box-shadow:0 18px 34px -18px rgba(11,31,46,.45);border-color:var(--teal-line)}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:8px}
-.eyebrow{font-size:13px;font-weight:600;color:var(--teal)}
-h2{font-size:clamp(30px,4vw,40px);line-height:1.1;letter-spacing:-.02em;font-weight:600}
-.lead{font-size:17px;color:var(--body)}
-.muted{color:var(--body);font-size:15px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:24px}
+.sec{padding-block:88px 0}
+.sh2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.03em;font-weight:650;text-wrap:balance}
+.sub{color:var(--body);font-size:17px;max-width:36em;margin-top:8px}
+.more{font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.arr{display:inline-block;transition:transform .25s var(--ease)}a:hover .arr{transform:translateX(5px)}
 /* hero */
-.hero{background:var(--hero);border-bottom:1px solid var(--line);overflow:hidden}
-.hero .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-block:72px 80px}
-.hero-l{flex:1 1 460px;display:flex;flex-direction:column;gap:22px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--slate)}
-.chip i{width:8px;height:8px;border-radius:50%}
-h1{font-size:clamp(34px,4.6vw,52px);line-height:1.06;letter-spacing:-.045em;font-weight:650;text-wrap:balance}
-.wd{display:inline-block;animation:wordin .8s cubic-bezier(.2,.8,.2,1) both}
-.grad{background:linear-gradient(90deg,#0a5563 0%,#0f6e7f 30%,#81641f 55%,#0f6e7f 80%,#0a5563 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wordin .8s cubic-bezier(.2,.8,.2,1) both,sheen 9s linear 1.2s infinite}
-.hero{position:relative}.hero .wrap{position:relative;z-index:1}
-.aur{position:absolute;inset:-25%;pointer-events:none;animation:drift 20s ease-in-out infinite alternate;background:radial-gradient(38% 38% at 18% 30%,rgba(15,110,127,.20),transparent 70%),radial-gradient(34% 34% at 82% 18%,rgba(200,162,74,.22),transparent 70%),radial-gradient(40% 40% at 62% 92%,rgba(15,110,127,.14),transparent 70%)}
-@keyframes drift{from{transform:translate3d(-3%,-2%,0) rotate(-2deg) scale(1)}to{transform:translate3d(3%,3%,0) rotate(3deg) scale(1.08)}}
-@keyframes wordin{from{opacity:0;transform:translateY(.5em);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-@keyframes sheen{from{background-position:0 0}to{background-position:-220% 0}}
-.hero-r{flex:1 1 420px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.agent{grid-column:span 2;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 40px -28px rgba(11,31,46,.5)}
-.agent-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hero{position:relative;overflow:hidden;background:var(--hero);border-bottom:1px solid var(--line);text-align:center}
+.aur{position:absolute;inset:-25%;pointer-events:none;animation:drift 20s ease-in-out infinite alternate;background:radial-gradient(38% 38% at 18% 30%,rgba(15,110,127,.20),transparent 70%),radial-gradient(34% 34% at 82% 18%,rgba(200,162,74,.22),transparent 70%),radial-gradient(40% 40% at 62% 92%,rgba(194,23,122,.10),transparent 70%)}
+.hero .wrap{position:relative;z-index:1;padding-block:72px 0;display:flex;flex-direction:column;align-items:center;gap:22px}
+h1{font-size:clamp(36px,5.6vw,64px);line-height:1.04;letter-spacing:-.045em;font-weight:650;text-wrap:balance;max-width:14em}
+.wd{display:inline-block;animation:wordin .8s var(--ease) both}
+.grad{background:linear-gradient(90deg,#0a5563 0%,#0f6e7f 30%,#81641f 55%,#0f6e7f 80%,#0a5563 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wordin .8s var(--ease) both,sheen 9s linear 1.2s infinite}
+.lead{font-size:18px;color:var(--body);max-width:34em}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.pills a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;transition:background-color .25s,color .25s,border-color .25s,transform .25s var(--ease)}
+.pills a:hover{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-2px)}
+.pills svg{width:16px;height:16px}
+.show{position:relative;width:100%;max-width:1100px;margin-top:28px;height:430px;transform:scale(var(--s,.94));transform-origin:50% 0;transition:transform .1s linear}
+.panel{position:absolute;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 60px -36px rgba(11,31,46,.55);text-align:left}
+.erp{left:2%;top:40px;width:46%;padding:22px;display:flex;flex-direction:column;gap:12px}
+.erp-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;background:var(--green-bg);color:var(--green);padding:3px 10px;border-radius:999px}
 .pill i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
 .run{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--faint);transition:color .3s}
@@ -70,66 +60,118 @@ h1{font-size:clamp(34px,4.6vw,52px);line-height:1.06;letter-spacing:-.045em;font
 .run.go b::before{width:13px;height:13px;border-color:var(--teal-line);border-top-color:var(--teal);animation:spin .8s linear infinite}
 .run.ok b::before{content:none}.run svg{display:none}.run.ok svg{display:block;animation:pop .35s both}
 .bar{height:4px;background:var(--slate-bg);border-radius:4px;overflow:hidden}.bar div{height:100%;width:0;background:var(--teal);transition:width .6s}
-.peek{grid-column:span 2;position:relative;display:block;border-radius:16px;overflow:hidden;border:1px solid var(--pink-line);background:var(--pink-bg);min-height:190px}
-.peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}.peek:hover img{transform:scale(1.05)}
-.fl{animation:float 6s ease-in-out infinite}.fl2{animation-delay:-3s}.fl3{animation-delay:-1.5s}
-.in{animation:up .8s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.32s}.d4{animation-delay:.45s}
-/* grids */
-.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;padding-top:40px}
-.quick .card{min-height:124px;gap:6px}.quick strong{font-size:17px}.go-l{margin-top:auto;color:var(--teal-d);font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;border-block:1px solid var(--line);padding-block:28px;margin-top:48px}
-.stats strong{display:block;font-size:44px;font-weight:600;letter-spacing:-.02em;color:var(--teal);line-height:1.1}
-.split{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;padding-block:72px}
-.split>div:first-child{flex:1 1 360px;display:flex;flex-direction:column;gap:16px}
-.caps{flex:1.4 1 480px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.ico{width:40px;height:40px;border-radius:10px;background:var(--teal-bg);color:var(--teal);display:grid;place-items:center;transition:transform .3s}
-.lift:hover .ico{transform:rotate(-8deg) scale(1.08)}
-.caps h3{font-size:18px;font-weight:600}
-/* pass or match */
-.pom{background:var(--pink-bg);border-block:1px solid var(--pink-line);overflow:hidden}
-.pom .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-block:80px}
-.pom-l{flex:1 1 380px;display:flex;flex-direction:column;gap:16px}
-.pom .eyebrow{color:var(--pink)}
-.heads{display:flex;flex-direction:column;gap:4px}
-.heads button{position:relative;overflow:hidden;text-align:left;min-height:44px;padding:10px 14px;border-radius:10px;border:0;background:transparent;color:var(--body);font:inherit;font-size:15px;cursor:pointer;transition:background-color .3s,color .3s}
-.heads button:hover{background:rgba(255,255,255,.6)}
-.heads button[aria-pressed=true]{background:#fff;color:var(--pink);font-weight:600}
-.heads button span{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--pink-b);transform:scaleX(0);transform-origin:left}
-.heads button.run-bar span{animation:grow var(--dur) linear both}
-.stage-w{flex:1 1 480px;display:flex;flex-direction:column;align-items:center;gap:16px}
-.stage{position:relative;width:100%;max-width:560px;height:560px}
-.poster{position:absolute;top:8px;left:50%;width:300px;margin-left:-150px;padding:0;border:0;background:none;cursor:pointer;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s}
-.poster img{display:block;width:300px;aspect-ratio:9/16;border-radius:22px;border:1px solid var(--pink-line);box-shadow:0 30px 50px -28px rgba(120,20,80,.55)}
-.ctrl{display:flex;gap:10px;align-items:center}
-.ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--pink-line);background:#fff;color:var(--pink);cursor:pointer;display:grid;place-items:center;transition:transform .2s}
-.ctrl button:hover{transform:scale(1.08)}
-.ctrl .count{min-width:56px;text-align:center;color:var(--pink);font-weight:500;font-size:14px}
-/* explore + directory */
-.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px}
-.duo a{border-radius:16px;padding:32px;min-height:220px;gap:10px}
-.duo .t{font-size:26px;font-weight:600}
-.dir-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.filters button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;transition:background-color .25s,color .25s}
-.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.dir{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.dir .card{min-height:170px;animation:up .45s both}
-.tag{align-self:flex-start;font-size:12px;background:var(--slate-bg);color:var(--slate);padding:3px 10px;border-radius:999px}
-footer{background:#fff;border-top:1px solid var(--line)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px;padding-block:48px}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
+.mini div{background:var(--canvas);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--faint)}
+.mini strong{display:block;font-size:20px;color:var(--ink);font-weight:600}
+.ph{width:200px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:1px solid var(--pink-line);box-shadow:0 30px 50px -30px rgba(120,20,80,.6);position:absolute}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph1{right:22%;top:10px;animation:float 7s ease-in-out infinite;z-index:2}
+.ph2{right:6%;top:60px;transform:rotate(6deg);animation:float2 7s ease-in-out -3.5s infinite}
+.chipf{position:absolute;left:44%;top:300px;z-index:3;display:inline-flex;align-items:center;gap:8px;background:var(--pink-b);color:#fff;border-radius:999px;padding:10px 16px;font-weight:600;font-size:14px;box-shadow:0 14px 28px -14px rgba(194,23,122,.8);animation:bob 4s ease-in-out infinite}
+/* tall tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:3/4;border-radius:20px;overflow:hidden;text-decoration:none;color:#fff;padding:20px;isolation:isolate}
+.tile .bg{position:absolute;inset:0;z-index:-1;transition:transform .7s var(--ease)}
+.tile:hover .bg{transform:scale(1.06)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 45%,rgba(11,31,46,.72))}
+.tile strong{font-size:20px;font-weight:600;line-height:1.2}
+.tile span{font-size:14px;opacity:.9;display:flex;flex-wrap:wrap;align-items:center;gap:6px;overflow-wrap:anywhere}
+.tile:hover .arr{transform:translateX(5px)}
+.tile .ic{position:absolute;top:20px;left:20px;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);display:grid;place-items:center}
+.tile .ic svg{width:24px;height:24px}
+/* feature cards */
+.feat{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(11,31,46,.45);border-color:var(--teal-line)}
+.card .media{background:var(--teal-bg);display:grid;place-items:center;position:relative;overflow:hidden}
+.card .txt{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:19px;font-weight:600}
+.card p{color:var(--body);font-size:14px}
+.card .cta{margin-top:6px;color:var(--teal-d);font-size:14px;font-weight:500}
+.big .media{height:320px}
+.side{display:grid;gap:16px}
+.side .card{flex-direction:row}
+.side .media{width:38%;flex:none;min-height:130px}
+.ico{width:56px;height:56px;border-radius:16px;background:#fff;color:var(--teal);display:grid;place-items:center;box-shadow:0 10px 24px -14px rgba(15,110,127,.6);transition:transform .4s var(--ease)}
+.card:hover .ico{transform:rotate(-8deg) scale(1.1)}
+.flow{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:18px}
+.node{width:64px;height:64px;border-radius:18px;background:#fff;display:grid;place-items:center;color:var(--teal);box-shadow:0 10px 24px -14px rgba(15,110,127,.6);font-size:12px;font-weight:600;text-align:center;line-height:1.2}
+.node.hub{width:96px;height:96px;border-radius:50%;background:var(--teal);color:#fff;font-size:14px}
+.node.hub::before{content:"";position:absolute;width:96px;height:96px;border-radius:50%;border:2px solid var(--teal);animation:ring 2.4s ease-out infinite}
+.line{width:46px;height:2px;background:repeating-linear-gradient(90deg,var(--teal) 0 6px,transparent 6px 12px);background-size:24px 2px;animation:dash 1s linear infinite}
+.line.r{animation-direction:reverse}
+/* carousel */
+.pom{background:var(--pink-bg);border-block:1px solid var(--pink-line);margin-top:88px;padding-block:80px;overflow:hidden}
+.pom h2 span{color:var(--pink)}
+.ctrls{display:flex;align-items:center;gap:10px}
+.ctrls button{width:44px;height:44px;border-radius:50%;border:1px solid var(--pink-line);background:#fff;color:var(--pink);cursor:pointer;display:grid;place-items:center;transition:transform .2s,background-color .2s}
+.ctrls button:hover{transform:scale(1.08)}
+.ctrls .count{min-width:52px;text-align:center;color:var(--pink);font-weight:500;font-size:14px}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(24px,calc((100vw - 1180px)/2 + 24px));padding:10px max(24px,calc((100vw - 1180px)/2 + 24px)) 30px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:none;width:280px;scroll-snap-align:start;display:flex;flex-direction:column;gap:12px;transition:transform .5s var(--ease),opacity .5s}
+.slide .pic{border-radius:22px;overflow:hidden;aspect-ratio:9/16;border:1px solid var(--pink-line);box-shadow:0 26px 44px -30px rgba(120,20,80,.6);background:#fff}
+.slide img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s var(--ease)}
+.slide:hover img{transform:scale(1.04)}
+.slide h3{font-size:17px;font-weight:600}
+.slide.on .pic{outline:3px solid var(--pink-b);outline-offset:3px}
+.prog{height:3px;background:var(--pink-line);border-radius:3px;overflow:hidden;max-width:1132px;margin:0 auto}
+.prog div{height:100%;background:var(--pink-b);width:0}
+.prog.run div{animation:fill var(--dur) linear both}
+.pinkb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:11px 20px;border-radius:999px;background:var(--pink-b);color:#fff;text-decoration:none;font-weight:500;transition:transform .2s,background-color .2s}
+.pinkb:hover{color:#fff;background:var(--pink);transform:translateY(-2px)}
+/* duo */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.wide{position:relative;border-radius:24px;overflow:hidden;min-height:320px;padding:36px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;text-decoration:none;isolation:isolate}
+.wide .bg{position:absolute;inset:0;z-index:-1;transition:transform .8s var(--ease)}
+.wide:hover .bg{transform:scale(1.05)}
+.wide strong{font-size:28px;font-weight:650;letter-spacing:-.02em}
+.wide.t{background:var(--ink);color:#fff}.wide.t .bg{background:radial-gradient(60% 80% at 85% 10%,rgba(15,110,127,.75),transparent 70%),radial-gradient(40% 60% at 10% 0%,rgba(200,162,74,.35),transparent 70%)}
+.wide.p{background:var(--pink-bg);color:var(--ink);border:1px solid var(--pink-line)}
+.wide.p .bg img{position:absolute;right:-30px;top:-40px;width:230px;border-radius:20px;transform:rotate(8deg);box-shadow:0 26px 40px -24px rgba(120,20,80,.6)}
+.wide .go{display:inline-flex;align-items:center;gap:6px;font-weight:500;margin-top:8px}
+.wide.t .go{color:var(--teal-line)}.wide.p .go{color:var(--pink)}
+/* directory */
+.filt{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.filt span{color:var(--faint);font-size:14px;margin-right:4px}
+.filt button{position:relative;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;transition:background-color .25s,color .25s,border-color .25s}
+.filt button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dir{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.row{display:flex;align-items:center;gap:16px;padding:16px;border-radius:16px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);animation:up .45s var(--ease) both;transition:border-color .25s,box-shadow .25s,transform .25s var(--ease)}
+.row:hover{border-color:var(--teal-line);box-shadow:0 14px 28px -20px rgba(11,31,46,.5);transform:translateY(-3px)}
+.row .sq{width:48px;height:48px;border-radius:14px;flex:none;display:grid;place-items:center;color:#fff}
+.row .sq svg{width:24px;height:24px}
+.row strong{display:block;font-weight:600}
+.row small{color:var(--faint);font-size:13px}
+.row .arr{margin-left:auto;color:var(--teal-d)}
+.row:hover .arr{transform:translateX(5px)}
+/* footer */
+footer{background:#fff;border-top:1px solid var(--line);margin-top:96px}
+.cols{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:32px;padding-block:48px}
 .cols div{display:flex;flex-direction:column;gap:8px}
-.copy{padding-block:16px 32px;color:var(--faint);font-size:13px;border-top:1px solid var(--line)}
+.cols strong{font-size:14px}
+.cols a{text-decoration:none;color:var(--body);font-size:15px}.cols a:hover{color:var(--teal-d)}
+.copy{padding-block:16px 32px;color:var(--faint);font-size:13px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 /* reveal */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.seen{opacity:1;transform:none}
+.in{animation:up .8s var(--ease) both;animation-delay:var(--d,0ms)}
 @keyframes up{from{opacity:0;transform:translateY(22px)}}
-@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes wordin{from{opacity:0;transform:translateY(.5em);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes sheen{from{background-position:0 0}to{background-position:-220% 0}}
+@keyframes drift{from{transform:translate3d(-3%,-2%,0) rotate(-2deg) scale(1)}to{transform:translate3d(3%,3%,0) rotate(3deg) scale(1.08)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes float2{0%,100%{transform:rotate(6deg)}50%{transform:rotate(6deg) translateY(-12px)}}
+@keyframes bob{50%{transform:translateY(-8px) scale(1.04)}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(20,99,58,.45)}100%{box-shadow:0 0 0 9px rgba(20,99,58,0)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
-@media(max-width:600px){.caps{grid-template-columns:minmax(0,1fr)}.stage{height:470px}.poster,.poster img{width:250px}.poster{margin-left:-125px}.hero .wrap{padding-block:48px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@keyframes fill{from{width:0}to{width:100%}}
+@keyframes ring{from{transform:scale(1);opacity:.6}to{transform:scale(1.5);opacity:0}}
+@keyframes dash{to{background-position:24px 0}}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.feat,.duo{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.show{height:400px}.erp{width:64%}.ph1{right:4%}.ph2{display:none}.chipf{left:auto;right:6%;top:330px}}
+@media(max-width:600px){.show{height:auto;display:flex;flex-direction:column;align-items:center;gap:16px}.panel,.ph,.chipf{position:relative;left:auto;right:auto;top:auto}.erp{width:100%}.ph1{width:180px}.chipf{display:none}.side .card{flex-direction:column}.side .media{width:100%}.slide{width:230px}.sec{padding-block:64px 0}.hero .wrap{padding-top:48px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}.show{transform:none}}
 </style>
 </head>
 <body>
@@ -150,122 +192,124 @@ footer{background:#fff;border-top:1px solid var(--line)}
 <section class="hero" id="top">
 <div class="aur" aria-hidden="true"></div>
 <div class="wrap">
-<div class="hero-l">
-<div class="chips in" id="chips"></div>
 <h1><span class="wd" style="animation-delay:100ms">Helpful</span> <span class="wd" style="animation-delay:180ms">products,</span> <span class="wd grad" style="animation-delay:260ms">built</span> <span class="wd grad" style="animation-delay:340ms">by</span> <span class="wd grad" style="animation-delay:420ms">XerpyAI.</span></h1>
-<p class="in d2" style="font-size:18px;color:var(--body);max-width:30em">From an agentic ERP that runs a jewelry factory to a dating app people use every day. One team, more than one product.</p>
-<div class="in d3" style="display:flex;flex-wrap:wrap;gap:10px">
-<a class="btn teal" href="#erp">Jewelry ERP</a>
-<a class="btn ghost" href="#pom">Pass or Match</a>
-<a class="btn" href="#products" style="padding-inline:8px">See all products <span class="arr">→</span></a>
-</div>
-</div>
-<div class="hero-r in d4">
-<div class="agent fl">
-<div class="agent-h"><strong style="font-weight:600">XerpyAI Jewelry ERP</strong><span class="pill"><i></i><span id="status">Agent running</span></span></div>
+<p class="lead in" style="--d:600ms">From an agentic ERP that runs a jewelry factory to a dating app people use every day. One team, more than one product.</p>
+<nav class="pills in" style="--d:800ms" aria-label="Jump to">
+<a href="#erp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 8V4H8M6 8h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/></svg>Run your factory with AI</a>
+<a href="#pom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 12 5.5 5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>Meet people near you</a>
+<a href="#start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Get started</a>
+<a href="#products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>All products</a>
+</nav>
+<div class="in" style="--d:900ms;width:100%;display:flex;justify-content:center"><div class="show" id="show" aria-hidden="true">
+<div class="panel erp">
+<div class="erp-h"><strong style="font-weight:600">XerpyAI Jewelry ERP</strong><span class="pill"><i></i><span id="status">Agent running</span></span></div>
 <div id="runs"></div>
 <div class="bar"><div id="prog"></div></div>
+<div class="mini"><div><strong>6</strong>agent jobs</div><div><strong>17</strong>modules</div><div><strong>1</strong>tap to approve</div></div>
+</div>
+<div class="ph ph2"><img src="posters/p6.jpg" alt=""></div>
+<div class="ph ph1"><img src="posters/p1.jpg" alt=""></div>
+<div class="chipf"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 12 5.5 5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>It's a match!</div>
+</div>
+</div>
 </div>
 </section>
 
-<div class="wrap">
-<div class="quick" id="quick"></div>
-<div class="stats rv" id="stats"></div>
-
-<section class="split" id="erp">
-<div class="rv">
-<span class="eyebrow">Product · Enterprise</span>
-<h2>XerpyAI Jewelry ERP</h2>
-<p class="lead">An agentic ERP for jewelry and manufacturing. AI agents place orders, follow up with departments and watch metal loss, so your team runs the factory instead of the spreadsheets.</p>
-<a class="btn dark" href="/" style="align-self:flex-start">Explore Jewelry ERP <span class="arr">→</span></a>
+<div class="wrap sec" id="start">
+<div class="sh2 rv"><div><h2>Get started with XerpyAI</h2><p class="sub">Sign in, book a demo or open the app.</p></div></div>
+<div class="tiles" id="tiles"></div>
 </div>
-<div class="caps" id="caps"></div>
-</section>
+
+<div class="wrap sec" id="erp">
+<div class="sh2 rv"><div><h2>Run your factory with AI agents</h2><p class="sub">XerpyAI Jewelry ERP: agents place orders, chase departments and keep stock and metal in check. Your team only approves.</p></div><a class="more" href="/">Explore Jewelry ERP <span class="arr">→</span></a></div>
+<div class="feat">
+<a class="card big rv" href="/#agents">
+<div class="media"><div class="flow" aria-hidden="true">
+<div class="node">Supplier</div><div class="line r"></div><div class="node hub" style="position:relative">Agent</div><div class="line"></div><div class="node">Casting</div>
+</div></div>
+<div class="txt"><h3>AI agents that do the follow-ups</h3><p>Orders placed, departments chased and approvals collected, step by step, while you watch.</p><span class="cta">See the agents work <span class="arr">→</span></span></div>
+</a>
+<div class="side" id="side"></div>
+</div>
 </div>
 
 <section class="pom" id="pom">
 <div class="wrap">
-<div class="pom-l rv">
-<span class="eyebrow">Product · Consumer</span>
-<h2>Pass or Match</h2>
-<p class="lead">A dating app from XerpyAI. Local circles, shared plans and real dates, with people near you.</p>
-<div class="heads" id="heads" role="group" aria-label="Pass or Match highlights"></div>
-<a class="btn pinkb" href="https://passormatch.com/" style="align-self:flex-start;margin-top:4px">Visit Pass or Match <span class="arr">→</span></a>
-</div>
-<div class="stage-w rv">
-<div class="stage" id="stage" aria-live="polite"></div>
-<div class="ctrl">
-<button type="button" id="prev" aria-label="Previous poster"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+<div class="sh2 rv"><div><h2>Meet people on <span>Pass or Match</span></h2><p class="sub">Local circles, shared plans and real dates, with people near you.</p></div>
+<div class="ctrls">
+<button type="button" id="play" aria-label="Pause autoplay"><svg id="pi" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
+<button type="button" id="prev" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
 <span class="count" id="count">1 / 7</span>
-<button type="button" id="next" aria-label="Next poster"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+<button type="button" id="next" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+</div></div>
 </div>
-</div>
+<div class="track" id="track" tabindex="0" aria-label="Pass or Match highlights"></div>
+<div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+<div class="prog" id="bar"><div></div></div>
+<a class="pinkb rv" href="https://passormatch.com/" style="align-self:flex-start">Visit Pass or Match <span class="arr">→</span></a>
 </div>
 </section>
 
-<div class="wrap">
-<section style="padding-block:72px 24px;display:flex;flex-direction:column;gap:24px">
-<h2 class="rv" style="font-size:32px">Explore by product</h2>
+<div class="wrap sec">
+<div class="sh2 rv"><h2>Explore by product</h2></div>
 <div class="duo">
-<a class="card lift rv" href="/" style="background:var(--teal-bg);border-color:var(--teal-line)">
-<span class="eyebrow" style="color:var(--teal-d)">For jewelry makers and factories</span>
-<span class="t">All things Jewelry ERP</span>
-<span class="muted">AI agents, stock control, metal loss, Ask your ERP, 17 modules and integrations.</span>
-<span style="margin-top:auto;color:var(--teal-d);font-weight:500">Go to Jewelry ERP <span class="arr">→</span></span>
-</a>
-<a class="card lift rv" href="https://passormatch.com/" style="background:var(--pink-bg);border-color:var(--pink-line)">
-<span class="eyebrow" style="color:var(--pink)">For people</span>
-<span class="t">Meet Pass or Match</span>
-<span class="muted">Local circles, shared plans and real dates. The dating app built by the XerpyAI team.</span>
-<span style="margin-top:auto;color:var(--pink);font-weight:500">Open passormatch.com <span class="arr">→</span></span>
-</a>
+<a class="wide t rv" href="/"><div class="bg"></div><span style="font-size:13px;font-weight:600;color:var(--teal-line)">For jewelry makers and factories</span><strong>All things Jewelry ERP</strong><span style="color:#dde5ec">AI agents, stock control, Ask AI, 17 modules and integrations.</span><span class="go">Go to Jewelry ERP <span class="arr">→</span></span></a>
+<a class="wide p rv" href="https://passormatch.com/"><div class="bg"><img src="posters/p4.jpg" alt=""></div><span style="font-size:13px;font-weight:600;color:var(--pink)">For people</span><strong style="max-width:9em">Meet Pass or Match</strong><span style="color:var(--body);max-width:20em">The dating app built by the XerpyAI team.</span><span class="go">Open passormatch.com <span class="arr">→</span></span></a>
 </div>
-</section>
+</div>
 
-<section id="products" style="padding-block:56px 80px;display:flex;flex-direction:column;gap:20px">
-<div class="dir-h rv">
-<h2 style="font-size:32px">All XerpyAI products</h2>
-<div class="filters" id="filters" role="group" aria-label="Filter products"></div>
-</div>
+<div class="wrap sec" id="products">
+<div class="sh2 rv"><h2>XerpyAI products</h2>
+<div class="filt" id="filt" role="group" aria-label="Filter products"><span>Filter by:</span></div></div>
 <div class="dir" id="dir"></div>
-</section>
 </div>
 </main>
 
 <footer>
 <div class="wrap cols">
-<div><span class="logo" style="font-size:20px">Xerpy<span>AI</span></span><span style="color:var(--faint);font-size:14px">Software and AI products.</span></div>
-<div><strong>Products</strong><a href="/">Jewelry ERP</a><a href="https://passormatch.com/">Pass or Match</a></div>
-<div><strong>Company</strong><a href="/">XerpyAI home</a><a href="mailto:developer@xerpyai.com?subject=Jewelry%20ERP%20demo">Request a demo</a></div>
-<div><strong>Support</strong><a href="https://ops.xerpyai.com/">Ops login</a><a href="mailto:developer@xerpyai.com">developer@xerpyai.com</a></div>
+<div><a class="hlogo" href="/" style="font-size:20px">Xerpy<b>AI</b></a><span style="color:var(--faint);font-size:14px;max-width:22em">Software and AI products: an agentic ERP for jewelry and manufacturing, and the Pass or Match dating app.</span></div>
+<div><strong>Products</strong><a href="/">Jewelry ERP</a><a href="https://passormatch.com/">Pass or Match</a><a href="https://ops.xerpyai.com/">XerpyAI Ops</a></div>
+<div><strong>Jewelry ERP</strong><a href="/#agents">AI agents</a><a href="/#stock">Stock control</a><a href="/#modules">Modules</a><a href="/#faq">FAQ</a></div>
+<div><strong>Contact</strong><a href="mailto:developer@xerpyai.com?subject=Jewelry%20ERP%20demo">Request a demo</a><a href="mailto:developer@xerpyai.com">developer@xerpyai.com</a></div>
 </div>
-<div class="wrap copy">© 2026 XerpyAI</div>
+<div class="wrap copy"><span>© 2026 XerpyAI</span><span>Product availability may vary by region.</span></div>
 </footer>
 
 <script>
 {
 const $ = (i) => document.getElementById(i);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-const chips = [['Jewelry ERP','#0f6e7f'],['AI agents','#14633a'],['Metal loss control','#7a5a12'],['Pass or Match','#c2177a'],['Ops portal','#334155']];
-$('chips').innerHTML = chips.map(([l,c]) => `<span class="chip"><i style="background:${c}"></i>${l}</span>`).join('');
-
-const quick = [['Jewelry ERP','Run the factory with AI agents.','Explore','/'],['Pass or Match','Our dating app.','Visit','https://passormatch.com/'],['Customer login','Already on XerpyAI ERP?','Sign in','https://ops.xerpyai.com/'],['Talk to us','See the ERP on your own data.','Request a demo','mailto:developer@xerpyai.com?subject=Jewelry%20ERP%20demo']];
-$('quick').innerHTML = quick.map(([t,x,c,h]) => `<a class="card lift rv" href="${h}"><strong>${t}</strong><span class="muted" style="font-size:14px">${x}</span><span class="go-l">${c} <span class="arr">→</span></span></a>`).join('');
-
-const stats = [[2,'','Products live'],[6,'','AI agent jobs in the ERP'],[17,'','ERP modules']];
-$('stats').innerHTML = stats.map(([v,s,l]) => `<div><strong data-n="${v}">${v}${s}</strong><span class="muted" style="font-size:14px">${l}</span></div>`).join('');
-
 const ic = {
-  bot:'M12 8V4H8M4 12h16M6 8h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zM9 15h.01M15 15h.01',
-  scale:'M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0zM19 7l-3 7a4 4 0 0 0 6 0zM8 21h8',
+  key:'M15 7a4 4 0 1 1-3.9 4.9L3 20v-3h3v-3h3l1.1-1.1A4 4 0 0 1 15 7z',
+  cal:'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+  heart:'M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 12 5.5 5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z',
+  mail:'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6',
+  box:'M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8',
   chat:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
-  grid:'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z'
+  grid:'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',
+  bot:'M12 8V4H8M6 8h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zM9 14h.01M15 14h.01'
 };
-const caps = [['bot','AI agents','Place and track orders, follow up with departments, chase approvals.'],['scale','Metal loss control','Weight in and out at every stage, flagged when it drifts.'],['chat','Ask your ERP','Plain questions, answers with the source shown.'],['grid','17 modules','Stock, production, costing, sales and more in one system.']];
-$('caps').innerHTML = caps.map(([i,t,x]) => `<div class="card lift rv"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ic[i]}"/></svg></span><h3>${t}</h3><p class="muted" style="font-size:14px">${x}</p></div>`).join('');
+const svg = (k, c = 'currentColor') => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ic[k]}"/></svg>`;
+
+/* tall tiles */
+const tiles = [
+  ['key','Customer login','Sign in to XerpyAI Ops','https://ops.xerpyai.com/','background:radial-gradient(70% 60% at 80% 10%,#0f6e7f,transparent 70%),#0b1f2e'],
+  ['cal','Request a demo','See the ERP on your own data','mailto:developer@xerpyai.com?subject=Jewelry%20ERP%20demo','background:radial-gradient(70% 60% at 20% 10%,#81641f,transparent 70%),#0a5563'],
+  ['heart','Pass or Match','Open the dating app','https://passormatch.com/','background:url(posters/p2.jpg) center 62%/cover'],
+  ['mail','Talk to us','developer@xerpyai.com','mailto:developer@xerpyai.com','background:radial-gradient(70% 60% at 80% 90%,#c2177a,transparent 70%),#334155']
+];
+$('tiles').innerHTML = tiles.map(([k,t,x,h,bg]) => `<a class="tile rv" href="${h}"><div class="bg" style="${bg}"></div><span class="ic">${svg(k,'#fff')}</span><strong>${t}</strong><span>${x} <b class="arr">→</b></span></a>`).join('');
+
+/* side feature cards */
+const side = [
+  ['box','Stock control','Gold, stones and findings, tracked by weight at every stage.','/#stock'],
+  ['chat','Ask AI','Ask the ERP in plain words and see the answer with its source.','/#costs'],
+  ['grid','17 modules','Production, costing, sales and more, in one system.','/#modules']
+];
+$('side').innerHTML = side.map(([k,t,x,h]) => `<a class="card rv" href="${h}"><div class="media"><span class="ico">${svg(k)}</span></div><div class="txt"><h3>${t}</h3><p>${x}</p><span class="cta">Learn more <span class="arr">→</span></span></div></a>`).join('');
 
 /* agent run */
-const runs = ['Placing orders with suppliers','Following up with casting and setting','Checking metal loss on open batches'];
+const runs = ['Placing orders with suppliers','Following up with casting and setting','Updating stock and production'];
 $('runs').innerHTML = runs.map((r) => `<div class="run"><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f6e7f" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></b>${r}</div>`).join('');
 const runEls = [...document.querySelectorAll('.run')];
 let step = 0;
@@ -276,88 +320,95 @@ const drawRun = () => {
   $('status').textContent = s >= 3 ? 'All done' : 'Agent running';
 };
 
-/* posters */
+/* poster carousel: native scroller + autoplay */
 const P = ['Real people. Real dates.','Make a weekend plan.','New in town? Meet locals.','Meet active people nearby.','Turn a post into a plan.','Match through Foodies.','Meet over a shared hobby.'];
-const DUR = 3800, n = P.length;
-let cur = 0, auto = true;
-$('heads').innerHTML = P.map((t, i) => `<button type="button" data-i="${i}" aria-pressed="false">${t}<span></span></button>`).join('');
-$('stage').innerHTML = P.map((t, i) => `<button type="button" class="poster" data-i="${i}" aria-label="Show poster: ${t}"><img src="posters/p${i + 1}.jpg" alt="Pass or Match: ${t}" ${i ? 'loading="lazy"' : ''}></button>`).join('');
-const heads = [...$('heads').children], posters = [...$('stage').children];
+const track = $('track'), n = P.length, DUR = 4000;
+track.innerHTML = P.map((t, i) => `<div class="slide" data-i="${i}"><div class="pic"><img src="posters/p${i + 1}.jpg" alt="Pass or Match: ${t}" loading="lazy" width="640" height="1138"></div></div>`).join('');
+const slides = [...track.children];
 document.documentElement.style.setProperty('--dur', DUR + 'ms');
-const show = (i) => {
+let cur = 0, playing = !reduce.matches, timer;
+const mark = (i) => {
   cur = (i + n) % n;
-  const w = innerWidth < 600 ? 100 : 130;
-  posters.forEach((p, k) => {
-    let d = (k - cur + n) % n; if (d > n / 2) d -= n;
-    const a = Math.abs(d);
-    p.style.transform = `translateX(${d * w}px) scale(${1 - a * 0.14}) rotate(${d * 5}deg)`;
-    p.style.opacity = a > 2 ? 0 : 1 - a * 0.3;
-    p.style.zIndex = 10 - a;
-    p.style.pointerEvents = a > 2 ? 'none' : 'auto';
-    p.tabIndex = a === 0 ? 0 : -1;
-  });
-  heads.forEach((h, k) => {
-    h.setAttribute('aria-pressed', String(k === cur));
-    h.classList.remove('run-bar');
-    if (k === cur && auto && !reduce.matches) { void h.offsetWidth; h.classList.add('run-bar'); }
-  });
+  slides.forEach((s, k) => s.classList.toggle('on', k === cur));
   $('count').textContent = `${cur + 1} / ${n}`;
+  const b = $('bar'); b.classList.remove('run');
+  if (playing) { void b.offsetWidth; b.classList.add('run'); }
 };
-const pick = (i) => { auto = false; show(i); };
-$('heads').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i); });
-$('stage').addEventListener('click', (e) => { const b = e.target.closest('.poster'); if (b) pick(+b.dataset.i); });
-$('prev').addEventListener('click', () => pick(cur - 1));
-$('next').addEventListener('click', () => pick(cur + 1));
-$('stage').parentElement.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowLeft') { pick(cur - 1); e.preventDefault(); }
-  if (e.key === 'ArrowRight') { pick(cur + 1); e.preventDefault(); }
+const go = (i) => {
+  mark(i);
+  const s = slides[cur];
+  track.scrollTo({ left: s.offsetLeft - track.firstElementChild.offsetLeft, behavior: reduce.matches ? 'auto' : 'smooth' });
+};
+const loop = () => { clearInterval(timer); if (playing) timer = setInterval(() => go(cur + 1), DUR); };
+const setPlay = (p) => {
+  playing = p;
+  $('play').setAttribute('aria-label', p ? 'Pause autoplay' : 'Resume autoplay');
+  $('pi').innerHTML = p ? '<path d="M7 5h3v14H7zM14 5h3v14h-3z"/>' : '<path d="M8 5v14l11-7z"/>';
+  mark(cur); loop();
+};
+$('play').addEventListener('click', () => setPlay(!playing));
+$('prev').addEventListener('click', () => { setPlay(false); go(cur - 1); });
+$('next').addEventListener('click', () => { setPlay(false); go(cur + 1); });
+track.addEventListener('click', (e) => { const s = e.target.closest('.slide'); if (s) { setPlay(false); go(+s.dataset.i); } });
+track.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') { e.preventDefault(); setPlay(false); go(cur + 1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); setPlay(false); go(cur - 1); }
 });
-addEventListener('resize', () => show(cur));
+track.addEventListener('pointerdown', () => { if (playing) setPlay(false); });
+/* pause when off screen */
+const vis = new IntersectionObserver(([e]) => { clearInterval(timer); if (e.isIntersecting) loop(); });
+vis.observe(track);
 
 /* directory */
 const products = [
-  ['Jewelry ERP','Enterprise & AI','Agentic ERP for jewelry and manufacturing.','/','xerpyai.com'],
-  ['Pass or Match','Consumer','A dating app from XerpyAI.','https://passormatch.com/','passormatch.com'],
-  ['XerpyAI Ops','Tools','Sign-in for ERP customers.','https://ops.xerpyai.com/','ops.xerpyai.com']
+  ['Jewelry ERP','Agentic ERP for jewelry and manufacturing','/','bot','#0f6e7f',['Featured','For business']],
+  ['Pass or Match','Dating app: local circles and real dates','https://passormatch.com/','heart','#c2177a',['Featured','For people']],
+  ['XerpyAI Ops','Sign-in for ERP customers','https://ops.xerpyai.com/','key','#334155',['For business']],
+  ['Ask AI','Plain-language answers from your ERP','/#costs','chat','#81641f',['For business']]
 ];
-const cats = ['All','Enterprise & AI','Consumer','Tools'];
-let cat = 'All';
+const cats = ['Featured','For business','For people'];
+let cat = 'Featured';
+$('filt').insertAdjacentHTML('beforeend', cats.map((c) => `<button type="button" data-c="${c}">${c}</button>`).join(''));
 const drawDir = () => {
-  $('filters').innerHTML = cats.map((c) => `<button type="button" data-c="${c}" aria-pressed="${c === cat}">${c}</button>`).join('');
-  $('dir').innerHTML = products.filter((p) => cat === 'All' || p[1] === cat).map(([nm,c,x,h,w], i) => `<a class="card lift" href="${h}" style="animation-delay:${i * 70}ms"><span class="tag">${c}</span><span style="font-size:19px;font-weight:600">${nm}</span><span class="muted" style="font-size:14px">${x}</span><span class="go-l">${w} <span class="arr">→</span></span></a>`).join('');
+  $('filt').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c === cat)));
+  $('dir').innerHTML = products.filter((p) => p[5].includes(cat)).map(([nm,x,h,k,c], i) => `<a class="row" href="${h}" style="animation-delay:${i * 70}ms"><span class="sq" style="background:${c}">${svg(k,'#fff')}</span><span><strong>${nm}</strong><small>${x}</small></span><span class="arr">→</span></a>`).join('');
 };
-$('filters').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { cat = b.dataset.c; drawDir(); } });
+$('filt').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { cat = b.dataset.c; drawDir(); } });
 drawDir();
 
-/* timers: stop under reduced motion */
-let t1, t2;
+/* timers */
+let t1;
 const start = () => {
-  clearInterval(t1); clearInterval(t2);
-  if (reduce.matches) { step = 3; drawRun(); show(cur); return; }
-  step = 0; drawRun(); show(cur);
+  clearInterval(t1);
+  if (reduce.matches) { step = 3; drawRun(); setPlay(false); return; }
+  step = 0; drawRun();
   t1 = setInterval(() => { step = (step + 1) % 5; drawRun(); }, 1300);
-  t2 = setInterval(() => { if (auto) show(cur + 1); }, DUR);
 };
 reduce.addEventListener('change', start);
-start();
+start(); mark(0);
 
-/* count-up + reveal on scroll */
-const countUp = (el) => {
-  const to = +el.dataset.n; if (reduce.matches) return;
-  const t0 = performance.now();
-  const tick = (t) => { const k = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(to * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(tick); };
-  requestAnimationFrame(tick);
-};
+/* reveal on scroll, staggered */
 const io = new IntersectionObserver((es) => es.forEach((e) => {
   if (!e.isIntersecting) return;
-  e.target.classList.add('seen');
-  e.target.querySelectorAll('[data-n]').forEach(countUp);
-  io.unobserve(e.target);
-}), { threshold: 0.15 });
-document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+  e.target.classList.add('seen'); io.unobserve(e.target);
+}), { threshold: 0.12 });
+document.querySelectorAll('.rv').forEach((el) => {
+  const sib = [...el.parentElement.children].filter((c) => c.classList.contains('rv'));
+  el.style.transitionDelay = (sib.indexOf(el) % 4) * 90 + 'ms';
+  io.observe(el);
+});
 
-/* header shadow + mobile menu */
-addEventListener('scroll', () => $('hdr').classList.toggle('sh', scrollY > 8), { passive: true });
+/* hero showcase grows as you scroll */
+const show = $('show');
+const onScroll = () => {
+  $('hdr').classList.toggle('sh', scrollY > 8);
+  if (reduce.matches) return;
+  const k = Math.min(1, Math.max(0, scrollY / 320));
+  show.style.setProperty('--s', (0.94 + 0.06 * k).toFixed(3));
+};
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* mobile menu */
 const mb = $('menuBtn'), mn = $('mnav');
 mb.addEventListener('click', () => { const o = mn.hidden; mn.hidden = !o; mb.setAttribute('aria-expanded', String(o)); });
 }
