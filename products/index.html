@@ -79,8 +79,8 @@ h1{font-size:clamp(36px,5.6vw,64px);line-height:1.04;letter-spacing:-.045em;font
 .card .cta{margin-top:6px;color:var(--teal-d);font-size:14px;font-weight:500}
 .big .media{height:320px}
 .side{display:grid;gap:16px}
-.side .card{flex-direction:row}
-.side .media{width:38%;flex:none;min-height:130px}
+.side .card{flex-direction:row;align-items:flex-start;gap:16px;padding:20px 22px}.side .txt{padding:0}
+.ico.sm{width:48px;height:48px;border-radius:14px;flex:none;background:var(--teal-bg);box-shadow:none}
 .ico{width:56px;height:56px;border-radius:16px;background:#fff;color:var(--teal);display:grid;place-items:center;box-shadow:0 10px 24px -14px rgba(15,110,127,.6);transition:transform .4s var(--ease)}
 .card:hover .ico{transform:rotate(-8deg) scale(1.1)}
 .flow{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:18px}
@@ -159,7 +159,7 @@ footer{background:#fff;border-top:1px solid var(--line);margin-top:96px}
 @keyframes ring{from{transform:scale(1);opacity:.6}to{transform:scale(1.5);opacity:0}}
 @keyframes dash{to{background-position:24px 0}}
 @media(max-width:900px){.feat,.duo{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.show{height:400px}.erp{width:64%}.ph1{right:4%}.ph2{display:none}.chipf{left:auto;right:6%;top:330px}}
-@media(max-width:600px){.show{height:auto;display:flex;flex-direction:column;align-items:center;gap:16px}.panel,.ph,.chipf{position:relative;left:auto;right:auto;top:auto}.erp{width:100%}.ph1{width:180px}.chipf{display:none}.side .card{flex-direction:column}.side .media{width:100%}.slide{width:230px}.sec{padding-block:64px 0}.hero .wrap{padding-top:48px}}
+@media(max-width:600px){.show{height:auto;display:flex;flex-direction:column;align-items:center;gap:16px}.panel,.ph,.chipf{position:relative;left:auto;right:auto;top:auto}.erp{width:100%}.ph1{width:180px}.chipf{display:none}.big .media{height:200px}.node{width:52px;height:52px;font-size:11px}.node.hub,.node.hub::before{width:76px;height:76px}.line{width:24px}.wide{min-height:240px;padding:28px}.wide.p .bg img{width:150px;right:-20px;top:-20px}.hw{gap:12px;padding-inline:16px}.hbtn{padding:10px 14px;font-size:14px}.wrap{padding-inline:20px}.slide{width:230px}.sec{padding-block:64px 0}.hero .wrap{padding-top:48px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}.show{transform:none}}
 </style>
 </head>
@@ -278,7 +278,7 @@ const side = [
   ['chat','Ask AI','Ask the ERP in plain words and see the answer with its source.','/#costs'],
   ['grid','17 modules','Production, costing, sales and more, in one system.','/#modules']
 ];
-$('side').innerHTML = side.map(([k,t,x,h]) => `<a class="card rv" href="${h}"><div class="media"><span class="ico">${svg(k)}</span></div><div class="txt"><h3>${t}</h3><p>${x}</p><span class="cta">Learn more <span class="arr">→</span></span></div></a>`).join('');
+$('side').innerHTML = side.map(([k,t,x,h]) => `<a class="card rv" href="${h}"><span class="ico sm">${svg(k)}</span><div class="txt"><h3>${t}</h3><p>${x}</p><span class="cta">Learn more <span class="arr">→</span></span></div></a>`).join('');
 
 /* agent run */
 const runs = ['Placing orders with suppliers','Following up with casting and setting','Updating stock and production'];
