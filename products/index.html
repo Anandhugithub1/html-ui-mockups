@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products | XerpyAI</title>
+  <link rel="stylesheet" href="../theme.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font: 15px/1.55 var(--font); }
+    .wrap { width: min(100% - 40px, 1112px); margin-inline: auto; }
+    header { background: var(--bg); border-bottom: 1px solid var(--line); }
+    header a { color: var(--body); }
+    header .wrap { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    a { color: var(--teal-d); }
+    a:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+    .logo { color: var(--ink); font-size: 21px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; }
+    .logo span { color: var(--teal); }
+    .hero { background: var(--hero-bg); border-bottom: 1px solid var(--line); padding-block: clamp(36px, 7vw, 64px); }
+    .product-list { padding-block: clamp(28px, 6vw, 56px); }
+    h1 { margin: 0; font-size: clamp(34px, 5vw, 44px); font-weight: 600; letter-spacing: -.025em; line-height: 1.1; }
+    article { max-width: 540px; padding: 24px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+    h2 { margin: 0; font-size: 1.35rem; }
+    p { margin: 8px 0 20px; color: var(--body); }
+    .button { display: inline-flex; align-items: center; min-height: 44px; padding: 11px 18px; border-radius: 8px; background: var(--ink); color: var(--bg); font-weight: 500; text-decoration: none; }
+    .button:hover { background: var(--teal-d); }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="logo" href="/" aria-label="XerpyAI home">Xerpy<span>AI</span></a>
+      <a href="/">Jewelry ERP</a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap"><h1>Products</h1></div>
+    </div>
+    <div class="wrap product-list">
+      <article>
+        <h2>Pass or Match</h2>
+        <p>A dating app. A product by XerpyAI.</p>
+        <a class="button" href="https://passormatch.com/">Visit Pass or Match</a>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
