@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xerpyai.com/sitemap.xml

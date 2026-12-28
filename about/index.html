@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | XerpyAI</title>
+<meta name="description" content="About XerpyAI: the team behind the agentic Jewelry ERP and the Pass or Match dating app.">
+<link rel="stylesheet" href="../theme.css">
+<style>
+:root{color-scheme:light;--canvas:#f7f9fb;--bg:#fff;--hero:#e4edf2;--ink:#0b1f2e;--body:#44566a;--faint:#5b6b7c;--line:#dde5ec;--teal:#0f6e7f;--teal-d:#0a5563;--teal-bg:#e3f3f6;--teal-line:#bfe3ea;--gold:#7a5a12;--gold-bg:#fbf0d2;--gold-line:#e9ddbe;--green:#14633a;--green-bg:#e4f6ec;--slate:#334155;--slate-bg:#eef2f6;--pink:#b0136c;--pink-b:#c2177a;--pink-bg:#fdf1f7;--pink-line:#f3d3e5;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.55 var(--font,"DM Sans",system-ui,sans-serif);overflow-x:clip}
+h1,h2,h3,p{margin:0}
+a{color:var(--teal-d)}a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.hd{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);transition:box-shadow .3s}
+.hd.sh{box-shadow:0 8px 24px -18px rgba(11,31,46,.5)}
+.hw{max-width:1152px;margin:0 auto;padding-inline:20px;height:64px;display:flex;align-items:center;gap:24px}
+.hlogo{font-weight:600;font-size:21px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}.hlogo b{color:var(--teal);font-weight:600}
+.hlinks{display:none;gap:22px;font-size:15px;color:var(--body);flex-grow:1}
+.hlinks a,.hmnav a{color:inherit;text-decoration:none;transition:color .15s}.hlinks a:hover{color:var(--teal-d)}
+.hlinks a[aria-current],.hmnav a[aria-current]{color:var(--teal-d);font-weight:500}
+.hright{margin-left:auto;display:flex;align-items:center;gap:10px}
+.hlogin{display:none;font-size:15px;color:var(--body);text-decoration:none}
+.hbtn{display:inline-flex;align-items:center;border-radius:8px;background:var(--ink);color:#fff;padding:11px 18px;min-height:44px;font-size:15px;font-weight:500;text-decoration:none;transition:background .15s}.hbtn:hover{background:var(--teal-d);color:#fff}
+.hmenu{width:44px;height:44px;border:1px solid #b9c7d3;border-radius:8px;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.hmnav{border-top:1px solid var(--line);background:#fff;padding:6px 20px 10px}.hmnav[hidden]{display:none}.hmnav a{display:block;padding:12px 0;color:var(--body)}
+@media(min-width:600px){.hlogin{display:block}}
+@media(min-width:900px){.hlinks{display:flex}.hmenu,.hmnav{display:none}}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:24px}
+.sec{padding-block:88px 0}
+.sh2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.03em;font-weight:650;text-wrap:balance}
+.sub{color:var(--body);font-size:17px;max-width:36em;margin-top:8px}
+.more{font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.arr{display:inline-block;transition:transform .25s var(--ease)}a:hover .arr{transform:translateX(5px)}
+<link rel="canonical" href="https://xerpyai.com/about/">
+/* footer */
+footer{background:#fff;border-top:1px solid var(--line);margin-top:96px}
+.cols{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:32px;padding-block:48px}
+.cols div{display:flex;flex-direction:column;gap:8px}
+.cols strong{font-size:14px}
+.cols a{text-decoration:none;color:var(--body);font-size:15px}.cols a:hover{color:var(--teal-d)}
+.ab{padding-block:72px 0}
+.ab h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-.03em;font-weight:650;max-width:16em;text-wrap:balance}
+.ab .lead{color:var(--body);font-size:18px;max-width:38em;margin-top:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.card h2{font-size:24px}.card p{color:var(--body)}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}.wrap{padding-inline:20px}.cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}.cols a{padding-block:6px;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<header class="hd" id="hdr">
+<div class="hw">
+<a class="hlogo" href="/" aria-label="XerpyAI home">Xerpy<b>AI</b></a>
+<nav class="hlinks" aria-label="Main"><a href="/#agents">AI agents</a><a href="/#stock">Stock control</a><a href="/#costs">Ask AI</a><a href="/#modules">Modules</a><a href="/#integrations">Integrations</a><a href="/#faq">FAQ</a><a href="/products/">Products</a></nav>
+<div class="hright">
+<a class="hlogin" href="https://ops.xerpyai.com/" target="_blank" rel="noopener">Login</a>
+<a class="hbtn" href="/#demo">Request a demo</a>
+<button class="hmenu" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b1f2e" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+<nav class="hmnav" id="mnav" aria-label="Mobile" hidden><a href="/#agents">AI agents</a><a href="/#stock">Stock control</a><a href="/#costs">Ask AI</a><a href="/#modules">Modules</a><a href="/#integrations">Integrations</a><a href="/#faq">FAQ</a><a href="/products/">Products</a></nav>
+</header>
+
+<main class="wrap ab">
+<h1>About XerpyAI</h1>
+<p class="lead">XerpyAI builds software and AI products. Our main product is an agentic ERP for jewelry and manufacturing: AI agents place orders, follow up with departments and suppliers, track stock and metal, and enter production data, and the team approves the result. We also build Pass or Match, a dating app for meeting people nearby.</p>
+<div class="grid2">
+<div class="card"><h2>Jewelry ERP</h2><p>17 modules covering production, costing, sales and stock, with metal tracked by weight at every stage. Works with LINE and WhatsApp, and with QR, barcode and Bluetooth tags.</p><a class="more" href="/">See the Jewelry ERP <span class="arr">→</span></a></div>
+<div class="card"><h2>Pass or Match</h2><p>A dating app built by the XerpyAI team: local circles, shared plans and real dates with people nearby.</p><a class="more" href="https://passormatch.com/">Visit Pass or Match <span class="arr">→</span></a></div>
+</div>
+<div class="card" style="margin-top:20px"><h2>Contact</h2><p>For a demo or any question, email <a href="mailto:developer@xerpyai.com">developer@xerpyai.com</a>. ERP customers sign in at <a href="https://ops.xerpyai.com/">ops.xerpyai.com</a>.</p></div>
+</main>
+
+<footer>
+<div class="wrap cols">
+<div><a class="hlogo" href="/" style="font-size:20px">Xerpy<b>AI</b></a><span style="color:var(--faint);font-size:14px;max-width:22em">Software and AI products: an agentic ERP for jewelry and manufacturing, and the Pass or Match dating app.</span></div>
+<div><strong>Products</strong><a href="/">Jewelry ERP</a><a href="https://passormatch.com/">Pass or Match</a><a href="https://ops.xerpyai.com/">XerpyAI Ops</a></div>
+<div><strong>Jewelry ERP</strong><a href="/#agents">AI agents</a><a href="/#stock">Stock control</a><a href="/#modules">Modules</a><a href="/#faq">FAQ</a></div>
+<div><strong>Company</strong><a href="/about/">About</a><a href="mailto:developer@xerpyai.com?subject=Jewelry%20ERP%20demo">Request a demo</a><a href="mailto:developer@xerpyai.com">developer@xerpyai.com</a></div>
+</div>
+<div class="wrap copy"><span>© 2026 XerpyAI</span><span>Product availability may vary by region.</span></div>
+</footer>
+
+<script>
+{
+const mb = document.getElementById('menuBtn'), mn = document.getElementById('mnav');
+mb.addEventListener('click', () => { const o = mn.hidden; mn.hidden = !o; mb.setAttribute('aria-expanded', String(o)); });
+}
+</script>
+</body>
+</html>

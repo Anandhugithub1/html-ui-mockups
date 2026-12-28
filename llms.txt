@@ -1,0 +1,14 @@
+# XerpyAI
+
+> XerpyAI builds an agentic ERP for jewelry and manufacturing: AI agents place orders, follow up with departments and suppliers, track stock and metal by weight, and enter production data, and the team approves the result. XerpyAI also builds the Pass or Match dating app.
+
+## Pages
+
+- [Jewelry ERP](https://xerpyai.com/): AI agents, stock control, Ask AI, 17 modules, integrations and FAQ
+- [Products](https://xerpyai.com/products/): all XerpyAI products
+- [About](https://xerpyai.com/about/): who we are and how to contact us
+
+## Contact
+
+- Demo requests: developer@xerpyai.com
+- Customer sign-in: https://ops.xerpyai.com/
