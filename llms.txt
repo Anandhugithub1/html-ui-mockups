@@ -1,6 +1,6 @@
 # XerpyAI
 
-> XerpyAI is an AI-agent ERP for jewelry manufacturers in Thailand. AI agents place orders, follow up with departments and suppliers, track stock and metal by weight, and enter production data, and the team approves the result. XerpyAI also builds the Pass or Match dating app.
+> XerpyAI is an AI-agent ERP for jewelry manufacturers. AI agents place orders, follow up with departments and suppliers, track stock and metal by weight, and enter production data, and the team approves the result. XerpyAI also builds the Pass or Match dating app.
 
 ## Pages
 
